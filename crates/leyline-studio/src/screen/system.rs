@@ -2,8 +2,8 @@
 //!
 //! Linux reads colord over D-Bus, which answers under X11 and Wayland alike,
 //! then, in an X11 session only, the root window's `_ICC_PROFILE`. Windows
-//! and macOS answer nothing yet: each platform's reading lands with its own
-//! check on real hardware.
+//! asks GDI for the ICM profile of the monitor's display device. macOS
+//! answers nothing until it is measured on a Mac (ADR 0174 §4).
 
 use std::path::PathBuf;
 
@@ -14,6 +14,7 @@ pub(super) enum Located {
     File(PathBuf),
     /// The profile's bytes, as an X11 property holds them; `name` is what
     /// the preferences line shows.
+    #[cfg(target_os = "linux")]
     Bytes { name: String, icc: Vec<u8> },
 }
 
@@ -26,13 +27,18 @@ pub(super) fn profile(monitor: Option<&str>) -> Option<Located> {
             .map(Located::File)
             .or_else(linux::x11_root_profile)
     }
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(windows)]
+    {
+        windows::icm_profile(monitor).map(Located::File)
+    }
+    #[cfg(not(any(target_os = "linux", windows)))]
     {
         let _ = monitor;
         None
     }
 }
 
+#[cfg(any(target_os = "linux", test))]
 /// One display colord knows: the output name it recorded, and its default
 /// profile's object path.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -41,6 +47,7 @@ struct Display {
     default_profile: Option<String>,
 }
 
+#[cfg(any(target_os = "linux", test))]
 /// Which display's profile applies to `monitor`.
 ///
 /// The one whose recorded output name matches; failing a name (the window
@@ -140,6 +147,71 @@ mod linux {
     }
 }
 
+#[cfg(windows)]
+#[allow(
+    unsafe_code,
+    reason = "three Win32 calls with no safe wrapper: a display DC, its ICM profile, and the DC's release (ADR 0174 §4)"
+)]
+mod windows {
+    use std::path::PathBuf;
+
+    use windows_sys::Win32::Graphics::Gdi::{CreateDCW, DeleteDC, GetDC, HDC, ReleaseDC};
+    use windows_sys::Win32::UI::ColorSystem::GetICMProfileW;
+
+    /// The profile Windows assigns to `monitor` (winit's name for it, the
+    /// `\\.\DISPLAYn` device), or to the primary screen when there is no
+    /// name yet.
+    pub(super) fn icm_profile(monitor: Option<&str>) -> Option<PathBuf> {
+        match monitor {
+            Some(device) => {
+                let wide: Vec<u16> = device.encode_utf16().chain([0]).collect();
+                // SAFETY: `wide` is NUL-terminated and outlives the call; the
+                // port and the device mode may be null for a display device.
+                let dc = unsafe {
+                    CreateDCW(
+                        wide.as_ptr(),
+                        wide.as_ptr(),
+                        std::ptr::null(),
+                        std::ptr::null(),
+                    )
+                };
+                if dc.is_null() {
+                    return None;
+                }
+                let profile = profile_of(dc);
+                // SAFETY: `dc` came from `CreateDCW` above and is deleted once.
+                unsafe { DeleteDC(dc) };
+                profile
+            }
+            None => {
+                // SAFETY: a null window asks for the whole screen's DC.
+                let dc = unsafe { GetDC(std::ptr::null_mut()) };
+                if dc.is_null() {
+                    return None;
+                }
+                let profile = profile_of(dc);
+                // SAFETY: `dc` came from `GetDC(null)` and is released once.
+                unsafe { ReleaseDC(std::ptr::null_mut(), dc) };
+                profile
+            }
+        }
+    }
+
+    fn profile_of(dc: HDC) -> Option<PathBuf> {
+        let mut buffer = [0u16; 1024];
+        let mut length = u32::try_from(buffer.len()).ok()?;
+        // SAFETY: `length` holds the buffer's size in characters, as the
+        // function requires, and `buffer` lives across the call.
+        let found = unsafe { GetICMProfileW(dc, &mut length, buffer.as_mut_ptr()) };
+        if found == 0 {
+            return None;
+        }
+        let end = buffer.iter().position(|&c| c == 0).unwrap_or(buffer.len());
+        let path = PathBuf::from(String::from_utf16_lossy(&buffer[..end]));
+        (!path.as_os_str().is_empty()).then_some(path)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -173,6 +245,20 @@ mod tests {
             display(Some("HDMI-1"), Some("/p/b")),
         ];
         assert_eq!(choose(None, &two), None);
+    }
+
+    /// Windows always answers: a screen nobody profiled still carries the
+    /// system's sRGB profile. Run on Windows itself, never under Wine
+    /// (`windows-cross-build-setup`).
+    #[cfg(windows)]
+    #[test]
+    fn windows_names_an_existing_profile_for_the_primary_screen() {
+        let primary = windows::icm_profile(None);
+        eprintln!("primary screen: {primary:?}");
+        assert!(primary.as_ref().is_some_and(|path| path.exists()));
+        let first = windows::icm_profile(Some(r"\\.\DISPLAY1"));
+        eprintln!("DISPLAY1: {first:?}");
+        assert!(first.is_some_and(|path| path.exists()));
     }
 
     #[test]

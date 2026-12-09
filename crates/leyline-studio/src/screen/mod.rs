@@ -116,6 +116,7 @@ pub(crate) fn apply(choice: &Choice, monitor: Option<&str>) -> Status {
         Choice::File(path) => path.clone(),
         Choice::Automatic => match system::profile(monitor) {
             Some(system::Located::File(path)) => path,
+            #[cfg(target_os = "linux")]
             Some(system::Located::Bytes { name, icc }) => {
                 return match DisplayTransform::from_icc_bytes(&icc) {
                     Ok(transform) => {

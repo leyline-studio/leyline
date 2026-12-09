@@ -3750,6 +3750,7 @@ dependencies = [
  "slint-build",
  "sys-locale",
  "tempfile",
+ "windows-sys 0.59.0",
  "x11rb",
  "zbus",
 ]

@@ -37,6 +37,9 @@ tempfile.workspace = true
 zbus.workspace = true
 x11rb.workspace = true
 
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
 [build-dependencies]
 slint-build.workspace = true
 embed-resource = "3.0"
