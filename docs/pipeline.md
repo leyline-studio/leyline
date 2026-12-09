@@ -661,6 +661,13 @@ prevent. What remains — driver versions, vendor differences — sits in this
 section for the same reason libm does. The preview path is unaffected, having
 never been inside §5.1.
 
+**What Studio shows on screen is outside §5 altogether.** Since
+[ADR 0174](adr/0174-the-screen-s-profile.md), Studio converts every
+photograph it draws from sRGB to the screen's profile. That conversion is a
+way of looking, like the soft proof: it reaches no revision, no preview-cache
+entry, no export and no `verify`, so two machines with different screens
+show different bytes and still hold the same photograph.
+
 **The decoder is not covered by the last-bit clause above.** LibRaw is not libm: between its releases, AHD interpolation, highlight recovery and per-camera white levels have moved by amounts a photographer can see. So it sits in §5.1 as a *condition*, not here as an accepted drift ([ADR 0086](adr/0086-decoder-in-the-promise.md)) — and what §5.1 promises about it is not identical pixels across versions but that a change is **told**, never silent. Two things follow, and both are limits worth stating plainly. The reference renders are built on **synthetic images**, so the decode path has never been under a frozen reference: what guards it is a pinned version string, plus a decode manifest that anyone with RAW files of their own can fill (`crates/leyline-raw/tests/decodes.json`), and this repository ships ten entries from its author's corpus. Every deliverable carries the same decoder, built from one pinned tag — LibRaw 0.22.2 since [ADR 0086](adr/0086-decoder-in-the-promise.md) §7 — while a build from source takes whatever the machine provides, which `make check` accepts only when it is in the validated set.
 
 A practical consequence: the toolchain is **pinned to an exact version** in `rust-toolchain.toml`. Changing it is a deliberate act, which requires replaying the reference renders and recording any drift observed — never the side effect of a bug fix.

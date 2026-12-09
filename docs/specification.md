@@ -84,6 +84,7 @@ These features were scoped as post-V1 candidates in [`v2-scope.md`](v2-scope.md)
 | The loupe rendered at the screen's resolution, `Small` staying the develop view's truth | [ADR 0166](adr/0166-the-loupe-at-the-screens-resolution.md) |
 | A GPU for the preview alone (`leyline-gpu`, wgpu): optional, falls back to the CPU, never used for export, print or `verify` | [ADR 0156](adr/0156-a-gpu-for-the-preview-alone.md) |
 | macOS dmg, self-contained and signed ad hoc, Apple silicon only — **experimental** | [ADR 0155](adr/0155-an-experimental-macos-dmg.md) |
+| The screen's profile: photographs drawn in the monitor's profile, view only (*Automatic* on Linux through colord or X11 and on Windows through GDI, *sRGB*, *File…*); not on macOS until measured | [ADR 0174](adr/0174-the-screen-s-profile.md), [measured-findings](measured-findings.md) §B7 |
 
 Masked local adjustments and their range masks have been exposed in all three clients since [ADR 0049](adr/0049-local-adjustments-clients.md): drawing tools and an editor in Studio, the stored `LocalAdjustment` JSON payload in the CLI. What ADR 0049 left out of scope: the overlay of the coverage the engine computes (the "red mask") is **delivered** ([ADR 0071](adr/0071-mask-overlay.md)); the range eyedropper ([ADR 0093](adr/0093-range-mask-eyedropper.md)) and the drag handles on a geometry already drawn ([ADR 0097](adr/0097-mask-geometry-handles.md)) are **delivered** too: nothing of ADR 0049 remains out of scope.
 
@@ -97,7 +98,6 @@ The word *experimental* is literal: the colorimetric accuracy of the DCP matrix 
 |---|---|
 | Image watermark (a logo) | Cut by [ADR 0034](adr/0034-softproofing-watermark-print.md): the asset-reference problem is not settled |
 | Extending a backdrop (stands, wall beside a too-narrow backdrop) | Decided by [ADR 0172](adr/0172-extending-a-backdrop.md): stage `backdrop` v1 at rank 32; engine and CLI built, detection sequence fixed by [ADR 0173](adr/0173-detecting-before-the-backdrop.md); Studio tool and a reliable subject mask still to come (§6) |
-| The screen's profile (previews accurate on a wide-gamut or non-sRGB screen) | Decided by [ADR 0174](adr/0174-the-screen-s-profile.md): a view transform in Studio alone, automatic on Linux and Windows, a file anywhere. Built: the conversion, *File…*, *Automatic* on Linux (colord, X11) and Windows (GDI's ICM profile, checked on a real machine). To come: the drag-path measurement |
 
 ---
 

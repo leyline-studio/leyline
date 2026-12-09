@@ -15,6 +15,11 @@ use lcms2::{
 
 use crate::ColorError;
 
+/// Pixels converted per band by [`DisplayTransform::apply`]: large enough
+/// that scheduling is noise, small enough that a 1024 px preview still
+/// spreads over several cores.
+const BAND_PIXELS: usize = 64 * 1024;
+
 /// sRGB → the screen's profile, precomputed once (ADR 0174 §1).
 ///
 /// Relative colorimetric with black-point compensation: the sRGB colors the
@@ -92,13 +97,21 @@ impl DisplayTransform {
     ///
     /// Panics for a length that is not a multiple of 3, like
     /// [`crate::OutputTransform::apply`] and for the same reason.
+    ///
+    /// In bands across threads: a 2048 px preview, the size a GPU drag
+    /// shows, took 23 ms on one core, more than a frame at 60 Hz (ADR 0174
+    /// slice 4, `docs/measured-findings.md`). The transform holds no cache,
+    /// so the bands share it.
     pub fn apply(&self, rgb8: &mut [u8]) {
+        use rayon::prelude::*;
         assert!(
             rgb8.len().is_multiple_of(3),
             "an RGB8 buffer's length is always a multiple of 3"
         );
         let pixels: &mut [[u8; 3]] = bytemuck::cast_slice_mut(rgb8);
-        self.transform.transform_in_place(pixels);
+        pixels
+            .par_chunks_mut(BAND_PIXELS)
+            .for_each(|band| self.transform.transform_in_place(band));
     }
 }
 
@@ -173,6 +186,22 @@ mod tests {
         let mut white = [255u8, 255, 255];
         transform.apply(&mut white);
         assert!(white.iter().all(|&v| v >= 254), "white moved: {white:?}");
+    }
+
+    #[test]
+    fn bands_convert_exactly_like_one_pixel_at_a_time() {
+        let transform = DisplayTransform::from_icc_bytes(&display_p3()).unwrap();
+        let pixels = BAND_PIXELS * 2 + 7;
+        let original: Vec<u8> = (0..pixels * 3)
+            .map(|i| (i.wrapping_mul(2_654_435_761) >> 13) as u8)
+            .collect();
+        let mut banded = original.clone();
+        transform.apply(&mut banded);
+        for (index, pixel) in original.chunks_exact(3).enumerate().step_by(997) {
+            let mut alone = [pixel[0], pixel[1], pixel[2]];
+            transform.apply(&mut alone);
+            assert_eq!(alone, banded[index * 3..index * 3 + 3], "pixel {index}");
+        }
     }
 
     #[test]

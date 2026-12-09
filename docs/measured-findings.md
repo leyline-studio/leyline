@@ -830,6 +830,27 @@ too thin to stand in for it.
   `LEYLINE_TEST_CATALOG=/copy/of/catalog.db cargo test -p leyline-engine --lib
   gpu_coverage_of_a_real_catalog -- --ignored --nocapture`, always on a copy.
 
+## B7 — The screen's profile on the drag path — **measured on 2026-12-10**
+
+[ADR 0174](adr/0174-the-screen-s-profile.md) slice 4 asked whether the CPU
+conversion to the screen's profile costs more than a frame at 60 Hz on the
+drag path, where it runs after the GPU readback. Measured with an Adobe RGB
+display profile (Ghostscript's `a98.icc`), release build, 16 threads, mean of
+20 conversions of a noise image:
+
+| Preview | One core | Bands across threads |
+|---|---|---|
+| 1024 px (`Small`) | 6.0 ms | 1.5 ms |
+| 2048 px (`Medium`, a GPU drag) | 23.4 ms | 3.9 ms |
+| 2560 px | 35.9 ms | 5.4 ms |
+| 3840 px | 83.0 ms | 11.4 ms |
+
+On one core, a GPU drag at 2048 px paid more than a frame for the
+conversion alone. In bands of 64 Ki pixels sharing the cache-less transform,
+every size a drag shows is well under a frame. So the 3D LUT in the GPU
+output pass that the ADR held in reserve is not needed, and is not written.
+With no profile in effect, nothing is converted and nothing is paid.
+
 ---
 
 # 4. Axis C — Optional local AI
