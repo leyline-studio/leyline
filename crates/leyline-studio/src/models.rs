@@ -50,13 +50,10 @@ pub(crate) fn print_outcome(report: &PrintReport) -> BatchOutcome<'_> {
 /// going through a file — used only for the before/after comparison's
 /// "before" half, which [`leyline_sdk::Library::preview_before`]
 /// deliberately never writes to the preview cache.
+///
+/// Drawn in the screen's profile, like every photograph (ADR 0174 §2).
 pub(crate) fn rgb8_to_slint_image(image: &leyline_sdk::Rgb8) -> slint::Image {
-    let buffer = slint::SharedPixelBuffer::<slint::Rgb8Pixel>::clone_from_slice(
-        image.data(),
-        image.width(),
-        image.height(),
-    );
-    slint::Image::from_rgb8(buffer)
+    crate::screen::rgb8_image(image.data(), image.width(), image.height())
 }
 
 /// The tone-curve graph's canvas size, pixels square — matches the fixed

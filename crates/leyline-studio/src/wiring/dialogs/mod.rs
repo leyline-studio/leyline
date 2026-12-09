@@ -13,6 +13,7 @@ pub(crate) mod print;
 pub(crate) mod rename;
 pub(crate) mod report;
 pub(crate) mod roots;
+pub(crate) mod screen_profile;
 pub(crate) mod tether;
 pub(crate) mod verify;
 pub(crate) mod watch;

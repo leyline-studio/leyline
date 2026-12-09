@@ -46,6 +46,7 @@ mod masks;
 mod models;
 mod panic_file;
 mod preferences;
+mod screen;
 mod undo;
 mod updates;
 mod wiring;
@@ -504,6 +505,8 @@ fn run() -> Result<(), Startup> {
     // unmatched or undetectable locale simply keeps the English strings
     // `@tr(...)` is written in, so a failed lookup is not an error to surface.
     apply_startup_language(&preferences, system_language().as_deref());
+    // Before the first thumbnail is decoded (ADR 0174 §5).
+    wiring::dialogs::screen_profile::apply_startup_screen_profile(&window, &preferences);
     LibraryState::get(&window).set_library_name(SharedString::from(info.name.as_str()));
     // Surfaced in Help ▸ About Leyline (ADR 0020): the no-argument fallback
     // picks a real, disk-backed location on the user's behalf, so it must
@@ -577,6 +580,7 @@ fn run() -> Result<(), Startup> {
     wire_undo(&app, &window);
     wire_dialogs(&app, &window);
     wire_preferences(&window, &preferences);
+    wiring::dialogs::screen_profile::wire_screen_profile(&app, &window, &preferences);
     wire_collections(&app, &window);
     wire_collection_management(&app, &window);
     wire_folders(&app, &window);
@@ -612,6 +616,7 @@ fn run() -> Result<(), Startup> {
     }
     // Kept alive until the event loop ends: dropping the timer stops it.
     let _events = event_pump(&app, &window);
+    let _screen_watch = wiring::dialogs::screen_profile::watch_monitor(&app, &window, &preferences);
 
     // The second-launch question, and the one automatic update check of
     // this launch (ADR 0078 §4, ADR 0077 §2). Both are no-ops until

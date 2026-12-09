@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-11-11 23:07+0000\n"
+"POT-Creation-Date: 2026-12-09 22:43+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -656,20 +656,61 @@ msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/preferences.slint:93
 msgctxt "PreferencesDialog"
+msgid "Screen profile"
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/preferences.slint:101
+msgctxt "PreferencesDialog"
+msgid "Automatic"
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/preferences.slint:108
+msgctxt "PreferencesDialog"
+msgid "sRGB (no conversion)"
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/preferences.slint:115
+msgctxt "PreferencesDialog"
+msgid "File…"
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/preferences.slint:124
+msgctxt "PreferencesDialog"
+msgid "Photographs are drawn in {}."
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/preferences.slint:126
+msgctxt "PreferencesDialog"
+msgid "{} cannot be used as a screen profile; photographs are drawn as sRGB."
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/preferences.slint:128
+msgctxt "PreferencesDialog"
+msgid ""
+"The system gives no profile for this screen; photographs are drawn as sRGB."
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/preferences.slint:129
+msgctxt "PreferencesDialog"
+msgid "Photographs are drawn as sRGB, unconverted."
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/preferences.slint:136
+msgctxt "PreferencesDialog"
 msgid "Updates"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/preferences.slint:99
+#: crates/leyline-studio/ui/dialogs/preferences.slint:142
 msgctxt "PreferencesDialog"
 msgid "Checking for updates"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/preferences.slint:99
+#: crates/leyline-studio/ui/dialogs/preferences.slint:142
 msgctxt "PreferencesDialog"
 msgid "Not checking for updates"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/preferences.slint:107
+#: crates/leyline-studio/ui/dialogs/preferences.slint:150
 msgctxt "PreferencesDialog"
 msgid ""
 "Once a day at most, at startup. Only the installed version and the platform "
@@ -677,7 +718,7 @@ msgid ""
 "you or your photos is sent. Installing an update always takes a click."
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/preferences.slint:117
+#: crates/leyline-studio/ui/dialogs/preferences.slint:160
 msgctxt "PreferencesDialog"
 msgid "Close"
 msgstr ""

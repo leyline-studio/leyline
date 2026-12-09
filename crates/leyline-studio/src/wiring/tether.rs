@@ -12,7 +12,7 @@ use std::rc::Rc;
 use crate::app::App;
 use crate::ui::{StudioWindow, TetherControl, TetherState};
 use leyline_sdk::TetherSetting;
-use slint::{ComponentHandle, Global, Image, ModelRc, SharedString, VecModel};
+use slint::{ComponentHandle, Global, ModelRc, SharedString, VecModel};
 
 /// The picker id the develop-settings field uses. Not a [`TetherSetting`]:
 /// it is Leyline's own choice, not one of the camera's.
@@ -157,10 +157,9 @@ pub(crate) fn refresh_live_frame(app: &App, window: &StudioWindow) {
         return;
     };
     let rgb = decoded.to_rgb8();
-    let buffer = slint::SharedPixelBuffer::<slint::Rgb8Pixel>::clone_from_slice(
+    TetherState::get(window).set_live_frame(crate::screen::rgb8_image(
         rgb.as_raw(),
         rgb.width(),
         rgb.height(),
-    );
-    TetherState::get(window).set_live_frame(Image::from_rgb8(buffer));
+    ));
 }

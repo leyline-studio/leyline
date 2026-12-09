@@ -32,6 +32,17 @@ export global PreferencesState {
     in property <color> proof-ground;
     in-out property <bool> update-check;
     callback set-update-check(bool);
+
+    // The screen's profile (ADR 0174 §4): 0 Automatic, 1 sRGB, 2 a file.
+    // Choosing 2 opens the file picker on the Rust side; a cancelled picker
+    // leaves the previous choice.
+    in-out property <int> screen-profile;
+    callback choose-screen-profile(int);
+    // How the choice went, as one of "in-use", "srgb", "none-found",
+    // "unusable" — a word, so the sentence stays translatable (ADR 0078 §3).
+    in-out property <string> screen-profile-status;
+    // The profile's file name, for "in-use" and "unusable".
+    in-out property <string> screen-profile-name;
     // The second-launch question (ADR 0078 §4). Any way out of that dialog
     // — the button, Escape, a click on the backdrop — reports `false`, and
     // Rust stores the first answer it gets and ignores later ones.

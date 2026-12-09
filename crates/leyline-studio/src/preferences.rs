@@ -74,6 +74,17 @@ pub(crate) struct Preferences {
     /// print is looked at on paper (ADR 0117 §2).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(crate) proof_background: Option<String>,
+    /// The *Screen profile* choice (ADR 0174 §4): `"srgb"` or `"file"`.
+    /// **Absent** means Automatic, the default.
+    ///
+    /// A property of the screen, never of a photograph: it changes what
+    /// Studio draws and no stored pixel, revision or export.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) screen_profile: Option<String>,
+    /// The profile named by hand, kept when another choice is made so that
+    /// coming back to *File* does not ask for it again.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) screen_profile_file: Option<PathBuf>,
     /// Unix seconds of the last *successful* check — a failed one leaves
     /// this alone, so being offline for a week does not consume the day's
     /// allowance.
@@ -556,6 +567,8 @@ mod tests {
             launches: 2,
             viewer_background: Some("grey".to_owned()),
             proof_background: Some("white".to_owned()),
+            screen_profile: Some("file".to_owned()),
+            screen_profile_file: Some(PathBuf::from("/profiles/screen.icc")),
             // Opaque to this file by design (ADR 0128 §3), which is exactly
             // what this test checks: it goes out and comes back untouched.
             develop_view: Some(3),

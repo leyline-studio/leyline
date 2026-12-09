@@ -221,7 +221,7 @@ pub(crate) fn load_window(app: &mut App, window: &StudioWindow) -> Result<(), St
             .cached_preview(item.asset_id, PreviewKind::Thumbnail)
             .ok()
             .flatten()
-            .and_then(|file| slint::Image::load_from_path(&file.path).ok());
+            .and_then(|file| crate::screen::image_from_path(&file.path).ok());
         if thumbnail.is_none() {
             missing.push(index);
         }
@@ -325,10 +325,8 @@ pub(crate) fn preview_image(app: &mut App, asset: leyline_sdk::AssetId) -> slint
         .library
         .preview(asset, PreviewKind::Small)
         .map_err(|e| e.to_string())
-        .and_then(|file| {
-            slint::Image::load_from_path(&file.path)
-                .map_err(|_| format!("cannot load preview {}", file.path.display()))
-        }) {
+        .and_then(|file| crate::screen::image_from_path(&file.path))
+    {
         Ok(image) => image,
         Err(error) => {
             eprintln!("error: {error}");
@@ -392,9 +390,9 @@ fn show_loupe(app: &mut App, window: &StudioWindow, asset: leyline_sdk::AssetId)
 
 /// Loads a cache file into the loupe, or leaves it blank on failure.
 fn set_loupe_image(window: &StudioWindow, path: &std::path::Path) {
-    match slint::Image::load_from_path(path) {
+    match crate::screen::image_from_path(path) {
         Ok(image) => GridState::get(window).set_loupe_image(image),
-        Err(_) => eprintln!("error: cannot load preview {}", path.display()),
+        Err(error) => eprintln!("error: {error}"),
     }
 }
 

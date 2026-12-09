@@ -572,7 +572,7 @@ pub(crate) fn set_thumbnail_cell(app: &mut App, asset: AssetId) {
     let Ok(Some(file)) = app.library.cached_preview(asset, PreviewKind::Thumbnail) else {
         return;
     };
-    let Ok(image) = slint::Image::load_from_path(&file.path) else {
+    let Ok(image) = crate::screen::image_from_path(&file.path) else {
         return;
     };
     if let Some(mut cell) = app.cells.row_data(index) {

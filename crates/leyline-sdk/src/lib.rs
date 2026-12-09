@@ -64,7 +64,7 @@ pub use leyline_catalog::{
     ShotFacets, ShotRange, SmartRules, Sort, VersionInfo, justify, step_vertical,
 };
 
-pub use leyline_color::RenderingIntent;
+pub use leyline_color::{DisplayTransform, RenderingIntent};
 pub use leyline_export::{
     CaptionSource, ContactSheetSettings, DEFAULT_AVIF_SPEED, ExportFormat, ExportMetadata,
     ExportSettings, Margins, Orientation, PaperSize, PrintSettings, Watermark, WatermarkAnchor,

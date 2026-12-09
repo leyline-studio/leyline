@@ -515,9 +515,5 @@ fn overlay_for(app: &App, asset: leyline_sdk::AssetId, selected: i32) -> Option<
         coverage.data(),
         (coverage.width(), coverage.height()),
     )
-    .then(|| {
-        let mut buffer = slint::SharedPixelBuffer::<slint::Rgb8Pixel>::new(size.0, size.1);
-        buffer.make_mut_bytes().copy_from_slice(base.as_raw());
-        slint::Image::from_rgb8(buffer)
-    })
+    .then(|| crate::screen::rgb8_image(base.as_raw(), size.0, size.1))
 }

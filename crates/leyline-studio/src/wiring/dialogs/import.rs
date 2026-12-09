@@ -264,11 +264,8 @@ fn thumbnail_image(candidate: &ImportCandidate) -> slint::Image {
     let Ok(decoded) = image::load_from_memory(bytes) else {
         return slint::Image::default();
     };
-    let rgba = decoded.into_rgba8();
-    let buffer = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(
-        rgba.as_raw(),
-        rgba.width(),
-        rgba.height(),
-    );
-    slint::Image::from_rgba8(buffer)
+    // An embedded preview is a JPEG: nothing is lost dropping an alpha it
+    // never had, and the screen's conversion works on RGB (ADR 0174 §2).
+    let rgb = decoded.into_rgb8();
+    crate::screen::rgb8_image(rgb.as_raw(), rgb.width(), rgb.height())
 }

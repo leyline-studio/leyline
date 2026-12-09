@@ -33,6 +33,10 @@ image.workspace = true
 # and dropped (ADR 0073 §2): nothing of it belongs in the library.
 tempfile.workspace = true
 
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus.workspace = true
+x11rb.workspace = true
+
 [build-dependencies]
 slint-build.workspace = true
 embed-resource = "3.0"

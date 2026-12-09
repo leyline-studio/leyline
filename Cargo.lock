@@ -3750,6 +3750,8 @@ dependencies = [
  "slint-build",
  "sys-locale",
  "tempfile",
+ "x11rb",
+ "zbus",
 ]
 
 [[package]]

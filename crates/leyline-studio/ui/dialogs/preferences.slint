@@ -90,6 +90,49 @@ export component PreferencesDialog inherits VerticalLayout {
     }
 
     SubHeading {
+        label: @tr("Screen profile");
+    }
+    // ADR 0174: photographs are drawn in the screen's profile. Three
+    // choices on one row, like the grounds above.
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: start;
+        FilterChip {
+            text: @tr("Automatic");
+            active: PreferencesState.screen-profile == 0;
+            clicked => {
+                PreferencesState.choose-screen-profile(0);
+            }
+        }
+        FilterChip {
+            text: @tr("sRGB (no conversion)");
+            active: PreferencesState.screen-profile == 1;
+            clicked => {
+                PreferencesState.choose-screen-profile(1);
+            }
+        }
+        FilterChip {
+            text: @tr("File…");
+            active: PreferencesState.screen-profile == 2;
+            clicked => {
+                PreferencesState.choose-screen-profile(2);
+            }
+        }
+    }
+    Text {
+        text: PreferencesState.screen-profile-status == "in-use"
+            ? @tr("Photographs are drawn in {}.", PreferencesState.screen-profile-name)
+            : PreferencesState.screen-profile-status == "unusable"
+            ? @tr("{} cannot be used as a screen profile; photographs are drawn as sRGB.", PreferencesState.screen-profile-name)
+            : PreferencesState.screen-profile-status == "none-found"
+            ? @tr("The system gives no profile for this screen; photographs are drawn as sRGB.")
+            : @tr("Photographs are drawn as sRGB, unconverted.");
+        color: Theme.text-dim;
+        font-size: 11px;
+        wrap: word-wrap;
+    }
+
+    SubHeading {
         label: @tr("Updates");
     }
     HorizontalLayout {
