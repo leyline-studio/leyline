@@ -38,6 +38,7 @@ mod capture;
 mod collections;
 mod develop;
 mod export;
+mod geotag;
 mod keywords;
 mod library;
 mod presets;
@@ -49,6 +50,7 @@ use capture::*;
 use collections::*;
 use develop::*;
 use export::*;
+use geotag::*;
 use keywords::*;
 use library::*;
 use presets::*;
@@ -136,6 +138,8 @@ fn run(args: &[String]) -> Result<(), String> {
         Some("collection-rename") => collection_rename(&args[1..]),
         Some("collection-move") => collection_move(&args[1..]),
         Some("collection-delete") => collection_delete(&args[1..]),
+        Some("geotag") => geotag(&args[1..]),
+        Some("geotag-clear") => geotag_clear(&args[1..]),
         Some("keywords-export") => keywords_export(&args[1..]),
         Some("keywords-import") => keywords_import(&args[1..]),
         Some("print") => print_cmd(&args[1..]),

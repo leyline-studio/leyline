@@ -1073,6 +1073,25 @@ export global Tr {
     public pure function save-failed(error: string) -> string {
         return @tr("Save failed: {}", error);
     }
+    // The outcome of Photo ▸ Geotag from GPX Track… (ADR 0176 §5).
+    public pure function geotag-report(written: bool, placed: int, already: int, undated: int, outside: int) -> string {
+        if (written) {
+            return @tr("{} placed on the track, {} already had a position, {} undated, {} outside the track.", placed, already, undated, outside);
+        }
+        return @tr("{} would be placed on the track, {} already have a position, {} undated, {} outside the track.", placed, already, undated, outside);
+    }
+    public pure function geotag-clock-as-utc(n: int) -> string {
+        return @tr("{} of them recorded no time zone and no offset was given: their clock was read as UTC.", n);
+    }
+    public pure function choose-gpx-first() -> string {
+        return @tr("Choose a GPX file first.");
+    }
+    public pure function geotag-bad-offset(text: string) -> string {
+        return @tr("Cannot read “{}” as an offset: write it like +02:00.", text);
+    }
+    public pure function positions-cleared(n: int) -> string {
+        return @tr("{} placed positions removed. Positions recorded by the camera are kept.", n);
+    }
     // The outcome of Library ▸ Import Keyword List… (ADR 0175 §2).
     public pure function keyword-list-imported(created: int, existing: int, synonyms: int, categories: int, skipped: int) -> string {
         return @tr("Keyword list: {} created, {} already there, {} synonyms skipped, {} bracketed keywords made ordinary, {} lines skipped.", created, existing, synonyms, categories, skipped);

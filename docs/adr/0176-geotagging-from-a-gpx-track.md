@@ -1,6 +1,6 @@
 # ADR 0176 — Geotagging from a GPX track
 
-**Status:** Accepted — 2026-12. Delivered so far: the parser, the matcher, `asset_positions`, `Library::geotag` and `clear_positions`, the map and exports. The CLI and Studio surfaces of §6 are still to come.
+**Status:** Accepted — 2026-12.
 
 ## Context
 
@@ -66,9 +66,11 @@ in that case.
      [--collection <id>] [--replace] [--write]`. Without `--write` it is a dry
      run. `leyline geotag-clear <library> [--collection <id>]` removes placed
      positions.
-   - Studio: *Photo ▸ Geotag from GPX Track…* on the selection (or the whole
-     grid when nothing is selected), with the offset asked in a dialog and the
-     report in the status line.
+   - Studio: *Photo ▸ Geotag from GPX Track…* on the selection (`Ctrl+A` for
+     the whole grid): a dialog asks for the file, the offset and whether to
+     replace, and offers *Preview* (the dry run) and *Place*; the report is
+     its result line. *Photo ▸ Clear GPX Positions* removes placed positions
+     from the selection.
 
 ## Consequences
 

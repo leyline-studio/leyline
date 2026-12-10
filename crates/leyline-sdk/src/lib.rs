@@ -29,21 +29,24 @@ pub use leyline_core::{
     Vignette, WHITE_BALANCE_PRESETS, WhiteBalance, WhiteBalancePreset,
 };
 
+/// GPX tracks, for geotagging (ADR 0176).
+pub use leyline_engine::gpx;
 pub use leyline_engine::{
     AutoTone, CatalogRead, CatalogWrite, ContactSheetRecipe, ContactSheetReport,
     ContactSheetRequest, CullEntry, CullOptions, CullProposal, DEFAULT_AMEND_WINDOW,
     DEFAULT_BURST_DISTANCE, DEFAULT_SESSION, DifferenceSuspect, EditSession, Event, ExportMatch,
     ExportRecipe, ExportReport, ExportRequest, ExportVerdict, ExportedVersion, FailedApply,
-    FailedExport, FailedPrint, FailedRename, FailedReprocess, Flow, GuideLine, ImportCandidate,
-    ImportOptions, ImportReport, ImportedCameraProfile, ImportedFile, ImportedLut, JobResult,
-    KEYSTONE_MIN_GUIDES, KeystoneSolution, KeywordListImport, Library, Param, PresetApplyReport,
-    Preview, PreviewFile, PrintRecipe, PrintReport, PrintRequest, PrintedVersion, RangeSample,
-    RejectReason, RemovalReport, RenameReport, RenamedAsset, ReprocessReport, ReproduceVerdict,
-    Reproduction, Rgb8, RootStatus, STUDIO_LOCK_FILE, ScanOptions, ScanReport, SkippedFile,
-    SoftProof, Source, SourceColor, StudioLock, TCA_MIN_SAMPLES, TcaEstimate, TetherOptions, Value,
-    Verdict, WatchError, WatchSessionEvent, WatchedFile, changed_settings, decoder_version,
-    install_panic_hook, install_panic_hook_recording, neutral_settings, overlay,
-    parametric_curve_samples, session_folder, settings_with,
+    FailedExport, FailedPrint, FailedRename, FailedReprocess, Flow, GeotagOptions, GeotagOutcome,
+    GeotagReport, GuideLine, ImportCandidate, ImportOptions, ImportReport, ImportedCameraProfile,
+    ImportedFile, ImportedLut, JobResult, KEYSTONE_MIN_GUIDES, KeystoneSolution, KeywordListImport,
+    Library, Param, PresetApplyReport, Preview, PreviewFile, PrintRecipe, PrintReport,
+    PrintRequest, PrintedVersion, RangeSample, RejectReason, RemovalReport, RenameReport,
+    RenamedAsset, ReprocessReport, ReproduceVerdict, Reproduction, Rgb8, RootStatus,
+    STUDIO_LOCK_FILE, ScanOptions, ScanReport, SkippedFile, SoftProof, Source, SourceColor,
+    StudioLock, TCA_MIN_SAMPLES, TcaEstimate, TetherOptions, Value, Verdict, WatchError,
+    WatchSessionEvent, WatchedFile, changed_settings, decoder_version, install_panic_hook,
+    install_panic_hook_recording, neutral_settings, overlay, parametric_curve_samples,
+    session_folder, settings_with,
 };
 
 /// The measures assisted culling is built on (ADR 0084 §4) — focus,
@@ -59,9 +62,10 @@ pub use leyline_cull as cull;
 pub use leyline_catalog::{
     AssetDescription, CameraInfo, CollectionNode, ContactSheetPreset, ExportPreset, ExportRecord,
     FolderNode, GridItem, GridQuery, GridShape, JustifiedCell, JustifiedLayout, JustifiedRow,
-    JustifyFrame, KeywordNode, LIBRARY_ROOT, LensInfo, LibraryInfo, MapPin, Metadata, Preset,
-    PresetFolder, PrintPreset, RatingRule, Rational, RegisteredAsset, RevisionRow, Root,
-    ShotFacets, ShotRange, SmartRules, Sort, VersionInfo, justify, step_vertical,
+    JustifyFrame, KeywordNode, LIBRARY_ROOT, LensInfo, LibraryInfo, MapPin, Metadata,
+    PlacedPosition, Preset, PresetFolder, PrintPreset, RatingRule, Rational, RegisteredAsset,
+    RevisionRow, Root, ShotFacets, ShotRange, SmartRules, Sort, VersionInfo, justify,
+    step_vertical,
 };
 
 pub use leyline_color::{DisplayTransform, RenderingIntent};

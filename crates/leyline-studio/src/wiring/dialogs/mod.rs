@@ -7,6 +7,7 @@
 
 pub(crate) mod contact_sheet;
 pub(crate) mod export;
+pub(crate) mod geotag;
 pub(crate) mod import;
 pub(crate) mod preferences;
 pub(crate) mod print;
@@ -28,6 +29,7 @@ use crate::ui::StudioWindow;
 pub(crate) fn wire_dialogs(app: &Rc<RefCell<App>>, window: &StudioWindow) {
     import::wire_import(app, window);
     export::wire_export(app, window);
+    geotag::wire_geotag(app, window);
     print::wire_print(app, window);
     contact_sheet::wire_contact_sheet(app, window);
     tether::wire_tether(app, window);

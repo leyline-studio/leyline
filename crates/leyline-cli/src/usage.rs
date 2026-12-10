@@ -136,6 +136,15 @@ Usage:
   leyline collection-delete <library> <collection-id>
                                     with everything under it; no version and
                                     no file is touched
+  leyline geotag <library> <track.gpx> [--offset ±HH:MM] [--collection <id>]
+                [--replace] [--write]
+                                    places photographs on a GPX track by their
+                                    capture time; a dry run without --write;
+                                    --offset is the camera clock's zone for
+                                    files that recorded none (ADR 0176)
+  leyline geotag-clear <library> [--collection <id>]
+                                    removes positions placed from tracks; the
+                                    files' own positions come back
   leyline keywords-export <library> [<file>]
                                     the keyword tree in Lightroom's text format
                                     (one tab per level), to stdout without a

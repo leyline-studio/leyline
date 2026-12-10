@@ -228,6 +228,16 @@ export global DialogState {
     // Renaming files on disk (ADR 0100): the template last used, and the
     // call that applies it to the grid selection.
     in-out property <string> rename-template: "{name}";
+    // Photo ▸ Geotag from GPX Track… (ADR 0176 §6). The offset is kept as
+    // typed: Rust reads it, and refuses what it cannot.
+    in-out property <string> geotag-track-text: "";
+    in-out property <string> geotag-offset-text: "";
+    in-out property <bool> geotag-replace: false;
+    callback open-geotag();
+    callback browse-geotag-track();
+    // `true` writes; `false` only reports (ADR 0176 §5).
+    callback run-geotag(bool);
+    callback clear-positions();
     callback open-rename();
     callback run-rename(string);
     // Pick a folder and add it as a root, or tell the library where a root

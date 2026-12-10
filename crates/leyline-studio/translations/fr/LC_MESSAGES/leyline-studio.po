@@ -5135,3 +5135,63 @@ msgstr "Liste de mots-clés : {} créés, {} déjà présents, {} synonymes igno
 msgctxt "Tr"
 msgid "{} keywords written to {}."
 msgstr "{} mots-clés écrits dans {}."
+
+msgctxt "GeotagDialog"
+msgid "Geotag from GPX track"
+msgstr "Géomarquer depuis une trace GPX"
+
+msgctxt "GeotagDialog"
+msgid "Places the selected photos on the track by their capture time. A photo between two points at most 5 minutes apart is interpolated; otherwise the nearest point within 1 minute is used, or nothing."
+msgstr "Place les photos sélectionnées sur la trace d'après leur heure de prise de vue. Une photo entre deux points distants d'au plus 5 minutes est interpolée ; sinon le point le plus proche à moins d'une minute est pris, ou rien."
+
+msgctxt "GeotagDialog"
+msgid "Camera clock offset from UTC, for files that recorded no time zone (e.g. +02:00). Empty: the clock is read as UTC."
+msgstr "Décalage de l'horloge de l'appareil par rapport à UTC, pour les fichiers sans fuseau (ex. +02:00). Vide : l'horloge est lue comme UTC."
+
+msgctxt "GeotagDialog"
+msgid "Replace existing positions"
+msgstr "Remplacer les positions existantes"
+
+msgctxt "GeotagDialog"
+msgid "Positions recorded by the camera are kept and come back with Photo ▸ Clear GPX Positions."
+msgstr "Les positions enregistrées par l'appareil sont conservées et reviennent avec Photo ▸ Effacer les positions GPX."
+
+msgctxt "GeotagDialog"
+msgid "Preview"
+msgstr "Aperçu"
+
+msgctxt "GeotagDialog"
+msgid "Place"
+msgstr "Placer"
+
+msgctxt "MenuBar"
+msgid "Geotag from GPX Track…"
+msgstr "Géomarquer depuis une trace GPX…"
+
+msgctxt "MenuBar"
+msgid "Clear GPX Positions"
+msgstr "Effacer les positions GPX"
+
+msgctxt "Tr"
+msgid "{} placed on the track, {} already had a position, {} undated, {} outside the track."
+msgstr "{} placées sur la trace, {} avaient déjà une position, {} sans date, {} hors de la trace."
+
+msgctxt "Tr"
+msgid "{} would be placed on the track, {} already have a position, {} undated, {} outside the track."
+msgstr "{} seraient placées sur la trace, {} ont déjà une position, {} sans date, {} hors de la trace."
+
+msgctxt "Tr"
+msgid "{} of them recorded no time zone and no offset was given: their clock was read as UTC."
+msgstr "{} d'entre elles n'indiquent aucun fuseau et aucun décalage n'a été donné : leur horloge a été lue comme UTC."
+
+msgctxt "Tr"
+msgid "Cannot read “{}” as an offset: write it like +02:00."
+msgstr "Impossible de lire « {} » comme un décalage : écrivez-le comme +02:00."
+
+msgctxt "Tr"
+msgid "{} placed positions removed. Positions recorded by the camera are kept."
+msgstr "{} positions placées retirées. Les positions enregistrées par l'appareil sont conservées."
+
+msgctxt "Tr"
+msgid "Choose a GPX file first."
+msgstr "Choisissez d'abord un fichier GPX."

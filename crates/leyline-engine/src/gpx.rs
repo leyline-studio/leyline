@@ -154,6 +154,28 @@ fn parse_time(text: &str) -> Option<i64> {
     Some(seconds * 1_000 + millis)
 }
 
+/// A UTC offset as a photographer types it: `+02:00`, `-0330`, `+5`. The
+/// sign is required, so that "2" is never read as either direction. Minutes
+/// east of UTC.
+#[must_use]
+pub fn parse_utc_offset(text: &str) -> Option<i32> {
+    let text = text.trim();
+    let (sign, rest) = match text.as_bytes().first() {
+        Some(b'+') => (1, &text[1..]),
+        Some(b'-') => (-1, &text[1..]),
+        _ => return None,
+    };
+    let (hours, minutes) = match rest.split_once(':') {
+        Some(parts) => parts,
+        None if rest.len() == 4 => rest.split_at(2),
+        None => (rest, "0"),
+    };
+    let hours: i32 = hours.parse().ok()?;
+    let minutes: i32 = minutes.parse().ok()?;
+    ((0..=14).contains(&hours) && (0..60).contains(&minutes))
+        .then_some(sign * (hours * 60 + minutes))
+}
+
 impl Track {
     /// The timed points, sorted by time.
     #[must_use]
@@ -234,6 +256,15 @@ mod tests {
         assert_eq!(parse_time("1970-01-01T00:00:00"), Some(0));
         assert_eq!(parse_time("1970-13-01T00:00:00Z"), None);
         assert_eq!(parse_time("yesterday"), None);
+    }
+
+    #[test]
+    fn offsets_are_read_in_the_usual_shapes() {
+        assert_eq!(parse_utc_offset("+02:00"), Some(120));
+        assert_eq!(parse_utc_offset("-0330"), Some(-210));
+        assert_eq!(parse_utc_offset("+5"), Some(300));
+        assert_eq!(parse_utc_offset("02:00"), None);
+        assert_eq!(parse_utc_offset("+25:00"), None);
     }
 
     #[test]

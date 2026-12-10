@@ -571,6 +571,26 @@ export component MenuBar inherits Rectangle {
                 }
             }
             MenuSep { }
+            // Positions from a tracker's GPX file (ADR 0176).
+            MenuRow {
+                title: @tr("Geotag from GPX Track…");
+                enabled: GridState.selected >= 0;
+                activated => {
+                    root.open-menu = "";
+                    root.reset-submenus();
+                    DialogState.open-geotag();
+                }
+            }
+            MenuRow {
+                title: @tr("Clear GPX Positions");
+                enabled: GridState.selected >= 0;
+                activated => {
+                    root.open-menu = "";
+                    root.reset-submenus();
+                    DialogState.clear-positions();
+                }
+            }
+            MenuSep { }
             // Two entries, never one with a modifier (ADR 0060): confusing
             // "stop cataloguing this" with "destroy this file" is the
             // mistake a photo tool cannot afford even once, so the two acts

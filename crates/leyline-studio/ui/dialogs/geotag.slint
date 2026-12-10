@@ -1,0 +1,108 @@
+// Photo ▸ Geotag from GPX Track… (ADR 0176 §6): the selection placed on a
+// track by capture time. Preview first, then place; the result line under
+// the dialog says what happened.
+//
+// One of the dialogs hosted by `panels/dialogs.slint` (ADR 0045 §3).
+
+import { Theme } from "../theme.slint";
+import { DialogState } from "../state/dialog.slint";
+import { FilterChip } from "../widgets/controls.slint";
+
+component Field inherits Rectangle {
+    in-out property <string> text;
+    height: 28px;
+    background: Theme.surface;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: Theme.border;
+    TextInput {
+        x: 8px;
+        width: parent.width - 16px;
+        height: 100%;
+        text <=> root.text;
+        color: Theme.text;
+        font-size: 12px;
+        vertical-alignment: center;
+        single-line: true;
+    }
+}
+
+export component GeotagDialog inherits VerticalLayout {
+    spacing: 12px;
+    Text {
+        text: @tr("Geotag from GPX track");
+        color: Theme.text;
+        font-size: 15px;
+        font-weight: 600;
+    }
+    Text {
+        text: @tr("Places the selected photos on the track by their capture time. A photo between two points at most 5 minutes apart is interpolated; otherwise the nearest point within 1 minute is used, or nothing.");
+        color: Theme.text-dim;
+        font-size: 12px;
+        wrap: word-wrap;
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        Field {
+            horizontal-stretch: 1;
+            text <=> DialogState.geotag-track-text;
+        }
+        FilterChip {
+            text: @tr("Browse…");
+            active: false;
+            clicked => {
+                DialogState.browse-geotag-track();
+            }
+        }
+    }
+    Text {
+        // The offset is asked, never guessed from this computer's zone
+        // (ADR 0176 §2): that is where the photographer is now, not where
+        // the camera was.
+        text: @tr("Camera clock offset from UTC, for files that recorded no time zone (e.g. +02:00). Empty: the clock is read as UTC.");
+        color: Theme.text-dim;
+        font-size: 12px;
+        wrap: word-wrap;
+    }
+    Field {
+        text <=> DialogState.geotag-offset-text;
+    }
+    FilterChip {
+        text: @tr("Replace existing positions");
+        active: DialogState.geotag-replace;
+        clicked => {
+            DialogState.geotag-replace = !DialogState.geotag-replace;
+        }
+    }
+    Text {
+        text: @tr("Positions recorded by the camera are kept and come back with Photo ▸ Clear GPX Positions.");
+        color: Theme.text-dim;
+        font-size: 11px;
+        wrap: word-wrap;
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: end;
+        FilterChip {
+            text: @tr("Cancel");
+            active: false;
+            clicked => {
+                DialogState.dialog = "";
+            }
+        }
+        FilterChip {
+            text: @tr("Preview");
+            active: false;
+            clicked => {
+                DialogState.run-geotag(false);
+            }
+        }
+        FilterChip {
+            text: @tr("Place");
+            active: true;
+            clicked => {
+                DialogState.run-geotag(true);
+            }
+        }
+    }
+}
