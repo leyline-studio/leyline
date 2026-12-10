@@ -57,13 +57,14 @@ fn monitor_name(window: &StudioWindow) -> Option<String> {
 const MONITOR_WATCH: std::time::Duration = std::time::Duration::from_secs(2);
 
 /// Draws again every photograph a view is showing: the grid's cells, the
-/// loupe (which follows the selection) and develop.
+/// loupe (which follows the selection), compare or survey, and develop.
 fn redraw_photographs(app: &mut App, window: &StudioWindow) {
     if let Err(error) = crate::wiring::grid::reload(app, window) {
         report_error(window, &error);
     }
     let selected = GridState::get(window).get_selected();
     crate::wiring::grid::show_details(app, window, selected);
+    crate::wiring::views::redraw_open_view(app, window);
     if let Err(error) = crate::wiring::develop::refresh_develop(app, window) {
         report_error(window, &error);
     }

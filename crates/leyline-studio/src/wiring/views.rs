@@ -161,6 +161,18 @@ fn show_compare(app: &mut App, window: &StudioWindow) {
     GridState::get(window).set_compare_candidate_name(name);
 }
 
+/// Draws the open compare or survey view again, as when the screen's
+/// profile changes (ADR 0174 §5): their images were converted for the
+/// previous one.
+pub(crate) fn redraw_open_view(app: &mut App, window: &StudioWindow) {
+    if GridState::get(window).get_compare_mode() {
+        show_compare(app, window);
+    }
+    if GridState::get(window).get_survey_mode() {
+        show_survey(app, window);
+    }
+}
+
 /// Empties both sides, so a photo does not linger in memory — or on screen
 /// behind a later view — once compare is left.
 fn clear_compare(window: &StudioWindow) {
