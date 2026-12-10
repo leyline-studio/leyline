@@ -881,3 +881,39 @@ fn a_shape_without_dimensions_is_three_two_and_panoramas_are_clamped() {
         GridShape::MIN_ASPECT
     );
 }
+
+/// Two versions of one photograph in a manual collection share every
+/// asset-level sort key: the version decides, so the order does not change
+/// from one query to the next (LIGHTCRAFT-IDEAS, ties in `ORDER BY`).
+#[test]
+fn two_versions_of_one_photo_in_a_collection_keep_a_stable_order() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut catalog = new_catalog(&dir);
+    let photo = add(&mut catalog, "Trip", "genoa.CR3", Some(5_000));
+    let second = catalog
+        .create_version(photo.version, "Black and white", None)
+        .unwrap();
+    let album = catalog.create_collection(None, "Album").unwrap();
+    // Added newest first, so the collection's own rows run against the
+    // versions' order.
+    catalog.add_to_collection(album, &[second]).unwrap();
+    catalog.add_to_collection(album, &[photo.version]).unwrap();
+    for sort in [
+        Sort::CaptureDate { ascending: false },
+        Sort::CaptureDate { ascending: true },
+        Sort::Filename { ascending: true },
+        Sort::ImportedAt { ascending: false },
+        Sort::Rating { ascending: false },
+    ] {
+        let query = GridQuery {
+            collection: Some(album),
+            sort,
+            ..GridQuery::default()
+        };
+        assert_eq!(
+            versions(&catalog.grid(&query).unwrap()),
+            vec![photo.version, second],
+            "{sort:?}"
+        );
+    }
+}

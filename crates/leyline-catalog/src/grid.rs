@@ -709,7 +709,17 @@ fn core(query: &GridQuery, filter: &CollectionFilter) -> Result<(String, Vec<Sql
 /// which no index of `assets` could serve anyway.
 fn order_by(query: &GridQuery, filter: &CollectionFilter) -> Result<String> {
     let direction = |ascending| if ascending { "ASC" } else { "DESC" };
-    Ok(match query.sort {
+    // A manual collection is the one trunk where two rows can share an
+    // asset (two versions of one photograph): the version then decides, so
+    // the order is stated rather than left to SQLite. Elsewhere a row *is*
+    // an asset, and a key after `a.id` would only cost the index ADR 0081
+    // relies on.
+    let versions = if matches!(filter, CollectionFilter::Manual(_)) {
+        ", v.id"
+    } else {
+        ""
+    };
+    let clause = match query.sort {
         Sort::CaptureDate { ascending: true } => {
             " ORDER BY a.capture_date ASC NULLS LAST, a.id".to_owned()
         }
@@ -731,9 +741,10 @@ fn order_by(query: &GridQuery, filter: &CollectionFilter) -> Result<String> {
                     "collection order requires a manual collection filter".to_owned(),
                 ));
             }
-            " ORDER BY cv.position".to_owned()
+            return Ok(" ORDER BY cv.position".to_owned());
         }
-    })
+    };
+    Ok(format!("{clause}{versions}"))
 }
 
 /// Appends one continuous shot filter, on an indexed column of `metadata`
