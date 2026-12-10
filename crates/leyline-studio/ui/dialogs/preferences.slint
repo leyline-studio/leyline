@@ -126,6 +126,8 @@ export component PreferencesDialog inherits VerticalLayout {
             ? @tr("{} cannot be used as a screen profile; photographs are drawn as sRGB.", PreferencesState.screen-profile-name)
             : PreferencesState.screen-profile-status == "none-found"
             ? @tr("The system gives no profile for this screen; photographs are drawn as sRGB.")
+            : PreferencesState.screen-profile-status == "not-read"
+            ? @tr("Leyline does not read this system's screen profile yet; choose File… to name it. Photographs are drawn as sRGB.")
             : @tr("Photographs are drawn as sRGB, unconverted.");
         color: Theme.text-dim;
         font-size: 11px;

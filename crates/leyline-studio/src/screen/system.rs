@@ -7,6 +7,9 @@
 
 use std::path::PathBuf;
 
+/// Whether *Automatic* reads anything on this platform at all.
+pub(super) const READS_PROFILES: bool = cfg!(any(target_os = "linux", windows));
+
 /// A profile the system pointed at.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Located {

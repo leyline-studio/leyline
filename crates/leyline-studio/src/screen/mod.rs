@@ -77,9 +77,11 @@ pub(crate) enum Status {
     InUse(String),
     /// sRGB was chosen.
     Srgb,
-    /// Automatic, and the system gave no profile (or this platform is not
-    /// read yet).
+    /// Automatic, and the system gave no profile.
     NoneFound,
+    /// Automatic, on a platform whose profile Leyline does not read yet
+    /// (macOS, ADR 0174 §4): saying "the system gives none" would be false.
+    NotRead,
     /// The profile could not be used; Studio fell back to sRGB.
     Unusable(String),
 }
@@ -91,6 +93,7 @@ impl Status {
             Self::InUse(_) => "in-use",
             Self::Srgb => "srgb",
             Self::NoneFound => "none-found",
+            Self::NotRead => "not-read",
             Self::Unusable(_) => "unusable",
         }
     }
@@ -99,7 +102,7 @@ impl Status {
     pub(crate) fn name(&self) -> &str {
         match self {
             Self::InUse(name) | Self::Unusable(name) => name,
-            Self::Srgb | Self::NoneFound => "",
+            Self::Srgb | Self::NoneFound | Self::NotRead => "",
         }
     }
 }
@@ -133,7 +136,11 @@ pub(crate) fn apply(choice: &Choice, monitor: Option<&str>) -> Status {
             }
             None => {
                 set(None);
-                return Status::NoneFound;
+                return if system::READS_PROFILES {
+                    Status::NoneFound
+                } else {
+                    Status::NotRead
+                };
             }
         },
     };

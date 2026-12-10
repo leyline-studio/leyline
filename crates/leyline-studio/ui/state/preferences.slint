@@ -39,7 +39,7 @@ export global PreferencesState {
     in-out property <int> screen-profile;
     callback choose-screen-profile(int);
     // How the choice went, as one of "in-use", "srgb", "none-found",
-    // "unusable" — a word, so the sentence stays translatable (ADR 0078 §3).
+    // "not-read", "unusable" — a word, so the sentence stays translatable (ADR 0078 §3).
     in-out property <string> screen-profile-status;
     // The profile's file name, for "in-use" and "unusable".
     in-out property <string> screen-profile-name;

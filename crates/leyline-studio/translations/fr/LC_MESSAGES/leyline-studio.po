@@ -5115,3 +5115,7 @@ msgstr "Le système ne donne aucun profil pour cet écran ; les photos sont affi
 msgctxt "PreferencesDialog"
 msgid "Photographs are drawn as sRGB, unconverted."
 msgstr "Les photos sont affichées en sRGB, sans conversion."
+
+msgctxt "PreferencesDialog"
+msgid "Leyline does not read this system's screen profile yet; choose File… to name it. Photographs are drawn as sRGB."
+msgstr "Leyline ne lit pas encore le profil d'écran de ce système ; choisissez Fichier… pour le désigner. Les photos sont affichées en sRGB."
