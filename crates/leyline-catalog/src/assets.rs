@@ -322,6 +322,22 @@ impl Catalog {
             })
     }
 
+    /// The capture instant and the offset it was recorded with, read
+    /// together: placing a photograph on a track needs both and nothing else
+    /// (ADR 0176 §2).
+    pub fn capture_moment(&self, asset: AssetId) -> Result<(Option<i64>, Option<i32>)> {
+        self.conn
+            .query_row(
+                "SELECT capture_date, capture_offset_minutes FROM assets WHERE id = ?1",
+                [asset.get()],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
+            .map_err(|e| match e {
+                rusqlite::Error::QueryReturnedNoRows => LeylineError::AssetMissing(asset),
+                other => db_err(other),
+            })
+    }
+
     /// Which root holds this asset, and its path within that root
     /// (ADR 0085 §4).
     ///

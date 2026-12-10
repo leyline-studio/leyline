@@ -225,7 +225,7 @@ fn epoch_ms(when: &DateTime) -> Option<i64> {
 /// Days since 1970-01-01 for a Gregorian date (Howard Hinnant's algorithm,
 /// the inverse of Studio's `civil_from_days`). Written out rather than
 /// pulled from a date crate: this is the whole of what we need from one.
-fn days_from_civil(year: i64, month: u8, day: u8) -> i64 {
+pub(crate) fn days_from_civil(year: i64, month: u8, day: u8) -> i64 {
     // March-based years put the leap day last, which is what makes the rest
     // of the arithmetic branch-free.
     let year = year - i64::from(month <= 2);

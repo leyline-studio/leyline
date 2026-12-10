@@ -15,14 +15,23 @@ pub(crate) fn photo_metadata(catalog: &Catalog, asset: AssetId) -> Result<PhotoM
     let (keywords, keyword_paths) = crate::xmp::keyword_lists(catalog, &details.keywords)?;
     let offset = catalog.capture_offset_minutes(asset)?;
     let read = details.metadata.unwrap_or_default();
-    Ok(assemble(
+    let mut photo = assemble(
         &read,
         written,
         details.capture_date,
         offset,
         keywords,
         keyword_paths,
-    ))
+    );
+    // A position placed from a track wins over the file's (ADR 0176 §4).
+    if let Some(placed) = catalog.placed_position(asset)? {
+        photo.position = Some(GpsPosition {
+            latitude: placed.latitude,
+            longitude: placed.longitude,
+            altitude: placed.altitude,
+        });
+    }
+    Ok(photo)
 }
 
 /// The pure half of [`photo_metadata`], so the precedence and the

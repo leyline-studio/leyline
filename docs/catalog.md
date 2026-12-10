@@ -492,6 +492,30 @@ Where the two overlap — `metadata.artist` / `.copyright` against
 one wins for display, for search (§30) and for the XMP sidecar (§29). What the
 camera recorded stays answerable because it is never edited.
 
+## A placed position is not a fact either
+
+`metadata.gps_*` is the position the file recorded. A position placed from a
+GPX track ([ADR 0176](adr/0176-geotagging-from-a-gpx-track.md)) is a
+conclusion drawn from another device, and storing it in `metadata` would
+last only until the next re-read. Migration 16 therefore adds
+`asset_positions`:
+
+```sql
+CREATE TABLE asset_positions (
+    asset_id INTEGER PRIMARY KEY,           -- ON DELETE CASCADE
+    latitude REAL NOT NULL,                 -- [-90, 90]
+    longitude REAL NOT NULL,                -- [-180, 180]
+    altitude REAL,
+    source TEXT NOT NULL,                   -- 'gpx'
+    placed_at INTEGER NOT NULL
+);
+```
+
+Nothing that reads a file writes it. The placed position wins for the map and
+for exports; the file's stays in `metadata`, answerable, and comes back when
+the placed one is cleared. The "no fix" rule (a 0,0 pair is an absence)
+applies to the file's position only.
+
 ## RAW + JPEG: a companion file
 
 A camera set to RAW+JPEG writes **two files for one shot**. `companion_of` says which one is the rendering of the other: `NULL` — by far the most frequent case — means the asset is itself a photo; a value designates the **master**, always the RAW.

@@ -36,6 +36,7 @@ mod export_metadata;
 mod flow;
 #[cfg(feature = "gpu")]
 mod gpu_preview;
+pub mod gpx;
 mod import;
 mod keystone;
 mod library;
@@ -93,8 +94,8 @@ pub use leyline_preview::Rgb8;
 /// [ADR 0086]: https://github.com/leyline-studio/leyline/blob/main/docs/adr/0086-decoder-in-the-promise.md
 pub use leyline_raw::decoder_version;
 pub use library::{
-    CatalogRead, CatalogWrite, ImportedCameraProfile, ImportedLut, KeywordListImport, Library,
-    RemovalReport, RootStatus, SoftProof,
+    CatalogRead, CatalogWrite, GeotagOptions, GeotagOutcome, GeotagReport, ImportedCameraProfile,
+    ImportedLut, KeywordListImport, Library, RemovalReport, RootStatus, SoftProof,
 };
 pub use panic_net::{install_panic_hook, install_panic_hook_recording};
 pub use presets::{FailedApply, PresetApplyReport, apply_batch, capture, overlay};

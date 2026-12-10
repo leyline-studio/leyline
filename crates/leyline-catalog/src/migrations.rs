@@ -12,7 +12,7 @@ use leyline_core::Result;
 /// Migration scripts: index `n` migrates the database to `user_version` `n + 1`.
 const MIGRATIONS: &[&str] = &[
     SCHEMA_V1, SCHEMA_V2, SCHEMA_V3, SCHEMA_V4, SCHEMA_V5, SCHEMA_V6, SCHEMA_V7, SCHEMA_V8,
-    SCHEMA_V9, SCHEMA_V10, SCHEMA_V11, SCHEMA_V12, SCHEMA_V13, SCHEMA_V14, SCHEMA_V15,
+    SCHEMA_V9, SCHEMA_V10, SCHEMA_V11, SCHEMA_V12, SCHEMA_V13, SCHEMA_V14, SCHEMA_V15, SCHEMA_V16,
 ];
 
 /// The schema version produced by the newest migration.
@@ -748,4 +748,23 @@ CREATE INDEX idx_export_history_output ON export_history(output_checksum);
 /// stay NULL — unknown, never backfilled.
 const SCHEMA_V15: &str = "
 ALTER TABLE develop_revisions ADD COLUMN origin TEXT;
+";
+
+/// v16: positions placed from a GPX track (ADR 0176 §4). A table of its own
+/// rather than `metadata.gps_*`, which every re-read of the file replaces:
+/// nothing that reads a file writes this one. The EXIF position stays where
+/// it was, and the placed one wins while it exists.
+const SCHEMA_V16: &str = "
+CREATE TABLE asset_positions (
+    asset_id INTEGER PRIMARY KEY,
+    latitude REAL NOT NULL CHECK (latitude BETWEEN -90 AND 90),
+    longitude REAL NOT NULL CHECK (longitude BETWEEN -180 AND 180),
+    altitude REAL,
+    source TEXT NOT NULL,
+    placed_at INTEGER NOT NULL,
+
+    FOREIGN KEY(asset_id)
+        REFERENCES assets(id)
+        ON DELETE CASCADE
+);
 ";

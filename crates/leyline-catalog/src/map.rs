@@ -28,14 +28,20 @@ impl Catalog {
         let mut stmt = self
             .conn
             .prepare_cached(
+                // A position placed from a track wins over the file's
+                // (ADR 0176 §4); the "no fix" rule applies to the file's only,
+                // a placed 0,0 having been asked for.
                 "SELECT v.id AS version_id, a.id AS asset_id,
+                        p.latitude AS placed_latitude, p.longitude AS placed_longitude,
                         m.gps_latitude, m.gps_longitude
                  FROM develop_current c
                  JOIN develop_versions v ON v.id = c.version_id
                  JOIN assets a ON a.id = c.asset_id
-                 JOIN metadata m ON m.asset_id = a.id
-                 WHERE m.gps_latitude IS NOT NULL AND m.gps_longitude IS NOT NULL
-                   AND NOT (m.gps_latitude = 0 AND m.gps_longitude = 0)",
+                 LEFT JOIN metadata m ON m.asset_id = a.id
+                 LEFT JOIN asset_positions p ON p.asset_id = a.id
+                 WHERE p.asset_id IS NOT NULL
+                    OR (m.gps_latitude IS NOT NULL AND m.gps_longitude IS NOT NULL
+                        AND NOT (m.gps_latitude = 0 AND m.gps_longitude = 0))",
             )
             .map_err(db_err)?;
         let rows = stmt
@@ -43,8 +49,14 @@ impl Catalog {
                 Ok(MapPin {
                     version_id: VersionId::new(row.get("version_id")?),
                     asset_id: AssetId::new(row.get("asset_id")?),
-                    latitude: row.get("gps_latitude")?,
-                    longitude: row.get("gps_longitude")?,
+                    latitude: match row.get::<_, Option<f64>>("placed_latitude")? {
+                        Some(latitude) => latitude,
+                        None => row.get("gps_latitude")?,
+                    },
+                    longitude: match row.get::<_, Option<f64>>("placed_longitude")? {
+                        Some(longitude) => longitude,
+                        None => row.get("gps_longitude")?,
+                    },
                 })
             })
             .map_err(db_err)?;
