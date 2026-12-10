@@ -35,6 +35,10 @@ export global KeywordState {
     // The two ways of maintaining the tree, from the row's context menu.
     // Both open a dialog: Rust has to look up the current name, or count the
     // photographs a delete would untag.
+    // Library ▸ Import / Export Keyword List… (ADR 0175): Rust picks the
+    // file and reports in the status line.
+    callback import-list();
+    callback export-list();
     callback open-rename(int);
     callback open-delete(int);
 

@@ -38,6 +38,7 @@ mod capture;
 mod collections;
 mod develop;
 mod export;
+mod keywords;
 mod library;
 mod presets;
 mod print;
@@ -48,6 +49,7 @@ use capture::*;
 use collections::*;
 use develop::*;
 use export::*;
+use keywords::*;
 use library::*;
 use presets::*;
 use print::*;
@@ -134,6 +136,8 @@ fn run(args: &[String]) -> Result<(), String> {
         Some("collection-rename") => collection_rename(&args[1..]),
         Some("collection-move") => collection_move(&args[1..]),
         Some("collection-delete") => collection_delete(&args[1..]),
+        Some("keywords-export") => keywords_export(&args[1..]),
+        Some("keywords-import") => keywords_import(&args[1..]),
         Some("print") => print_cmd(&args[1..]),
         Some("print-preset") => print_preset(&args[1..]),
         Some("print-presets") => print_presets(&args[1..]),

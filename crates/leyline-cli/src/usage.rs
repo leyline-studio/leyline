@@ -136,6 +136,14 @@ Usage:
   leyline collection-delete <library> <collection-id>
                                     with everything under it; no version and
                                     no file is touched
+  leyline keywords-export <library> [<file>]
+                                    the keyword tree in Lightroom's text format
+                                    (one tab per level), to stdout without a
+                                    file (ADR 0175)
+  leyline keywords-import <library> <file>
+                                    merges a Lightroom keyword list: creates
+                                    what is missing, never renames or deletes;
+                                    synonyms are skipped and counted
   leyline facets <library>          the bodies, lenses and value ranges the
                                     library actually holds — what the filters
                                     above take

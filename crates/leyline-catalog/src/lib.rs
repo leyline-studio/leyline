@@ -28,6 +28,7 @@ mod exports;
 mod folders;
 mod grid;
 mod justify;
+mod keyword_list;
 mod keywords;
 mod map;
 mod metadata;
@@ -53,6 +54,7 @@ pub use grid::{GRID_COLUMNS, GridItem, GridQuery, GridShape, ShotRange, Sort};
 pub use justify::{
     JustifiedCell, JustifiedLayout, JustifiedRow, JustifyFrame, justify, step_vertical,
 };
+pub use keyword_list::{KeywordList, KeywordListError, parse_keyword_list, write_keyword_list};
 pub use keywords::KeywordNode;
 pub use map::MapPin;
 pub use metadata::{CameraInfo, LensInfo, Metadata, Rational, ShotFacets, gps_fix};

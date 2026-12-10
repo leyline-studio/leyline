@@ -1073,6 +1073,13 @@ export global Tr {
     public pure function save-failed(error: string) -> string {
         return @tr("Save failed: {}", error);
     }
+    // The outcome of Library ▸ Import Keyword List… (ADR 0175 §2).
+    public pure function keyword-list-imported(created: int, existing: int, synonyms: int, categories: int, skipped: int) -> string {
+        return @tr("Keyword list: {} created, {} already there, {} synonyms skipped, {} bracketed keywords made ordinary, {} lines skipped.", created, existing, synonyms, categories, skipped);
+    }
+    public pure function keyword-list-exported(count: int, file: string) -> string {
+        return @tr("{} keywords written to {}.", count, file);
+    }
     public pure function error-prefix(message: string) -> string {
         return @tr("Error: {}", message);
     }

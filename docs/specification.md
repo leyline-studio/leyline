@@ -85,6 +85,7 @@ These features were scoped as post-V1 candidates in [`v2-scope.md`](v2-scope.md)
 | A GPU for the preview alone (`leyline-gpu`, wgpu): optional, falls back to the CPU, never used for export, print or `verify` | [ADR 0156](adr/0156-a-gpu-for-the-preview-alone.md) |
 | macOS dmg, self-contained and signed ad hoc, Apple silicon only — **experimental** | [ADR 0155](adr/0155-an-experimental-macos-dmg.md) |
 | The screen's profile: photographs drawn in the monitor's profile, view only (*Automatic* on Linux through colord or X11 and on Windows through GDI, *sRGB*, *File…*); not on macOS until measured | [ADR 0174](adr/0174-the-screen-s-profile.md), [measured-findings](measured-findings.md) §B7 |
+| Keyword lists in Lightroom's text format, both ways: import merges and never deletes; synonyms skipped and counted | [ADR 0175](adr/0175-keyword-lists-in-lightroom-s-text-format.md) |
 
 Masked local adjustments and their range masks have been exposed in all three clients since [ADR 0049](adr/0049-local-adjustments-clients.md): drawing tools and an editor in Studio, the stored `LocalAdjustment` JSON payload in the CLI. What ADR 0049 left out of scope: the overlay of the coverage the engine computes (the "red mask") is **delivered** ([ADR 0071](adr/0071-mask-overlay.md)); the range eyedropper ([ADR 0093](adr/0093-range-mask-eyedropper.md)) and the drag handles on a geometry already drawn ([ADR 0097](adr/0097-mask-geometry-handles.md)) are **delivered** too: nothing of ADR 0049 remains out of scope.
 

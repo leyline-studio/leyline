@@ -5119,3 +5119,19 @@ msgstr "Les photos sont affichées en sRGB, sans conversion."
 msgctxt "PreferencesDialog"
 msgid "Leyline does not read this system's screen profile yet; choose File… to name it. Photographs are drawn as sRGB."
 msgstr "Leyline ne lit pas encore le profil d'écran de ce système ; choisissez Fichier… pour le désigner. Les photos sont affichées en sRGB."
+
+msgctxt "MenuBar"
+msgid "Import Keyword List…"
+msgstr "Importer une liste de mots-clés…"
+
+msgctxt "MenuBar"
+msgid "Export Keyword List…"
+msgstr "Exporter la liste de mots-clés…"
+
+msgctxt "Tr"
+msgid "Keyword list: {} created, {} already there, {} synonyms skipped, {} bracketed keywords made ordinary, {} lines skipped."
+msgstr "Liste de mots-clés : {} créés, {} déjà présents, {} synonymes ignorés, {} mots-clés entre crochets devenus ordinaires, {} lignes ignorées."
+
+msgctxt "Tr"
+msgid "{} keywords written to {}."
+msgstr "{} mots-clés écrits dans {}."

@@ -20,6 +20,7 @@ import { DevelopState } from "../state/develop.slint";
 import { DialogState } from "../state/dialog.slint";
 import { FilterState } from "../state/filter.slint";
 import { GridState } from "../state/grid.slint";
+import { KeywordState } from "../state/keyword.slint";
 import { LibraryState } from "../state/library.slint";
 import { MapState } from "../state/map.slint";
 import { PreferencesState } from "../state/preferences.slint";
@@ -290,6 +291,22 @@ export component MenuBar inherits Rectangle {
                 activated => {
                     CollectionState.remove-from-collection();
                     root.open-menu = "";
+                }
+            }
+            MenuSep { }
+            // Lightroom's keyword text format, both ways (ADR 0175).
+            MenuRow {
+                title: @tr("Import Keyword List…");
+                activated => {
+                    root.open-menu = "";
+                    KeywordState.import-list();
+                }
+            }
+            MenuRow {
+                title: @tr("Export Keyword List…");
+                activated => {
+                    root.open-menu = "";
+                    KeywordState.export-list();
                 }
             }
             MenuSep { }

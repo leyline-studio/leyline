@@ -586,6 +586,7 @@ fn run() -> Result<(), Startup> {
     wire_folders(&app, &window);
     wire_keywords(&app, &window);
     wire_keyword_panel(&app, &window);
+    wiring::keyword_list::wire_keyword_list(&app, &window);
     wire_presets(&app, &window);
     wire_map(&app, &window);
     wire_tether(&app, &window);
