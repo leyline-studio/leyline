@@ -227,6 +227,9 @@ export global DevelopState {
     // catalog order, with `dev-version-current` pointing at the one being
     // developed. The chips are the selector the context menu is not.
     in property <[string]> dev-versions;
+    // What each version holds differently from the one shown, in words and
+    // already translated; empty for the one shown (ADR 0183 §3).
+    in property <[string]> dev-version-differences;
     in property <int> dev-version-current: 0;
     // Switch to the version at that index; create a branch from what is
     // being looked at. Neither rewrites the graph — a switch moves a

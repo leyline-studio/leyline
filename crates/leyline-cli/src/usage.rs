@@ -233,6 +233,12 @@ Usage:
   leyline develop <library> <version-id> <param> <value...>
   leyline reprocess <library> <version-id>...
   leyline history <library> <version-id>
+  leyline diff <library> [<state>] <state>
+                                    the settings two develop states hold
+                                    differently, with both values (ADR 0183);
+                                    a state is a version id, or r<id> for a
+                                    revision of `history`; one state alone is
+                                    compared with the photo as imported
   leyline preset-save <library> <name> <version-id> --groups <g,g,...>
                                     groups: white_balance, tone, presence,
                                     tone_curve, color_mixer, color_grading,

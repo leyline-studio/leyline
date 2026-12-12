@@ -29,6 +29,30 @@ use leyline_core::Settings;
 /// setting anybody moved.
 #[must_use]
 pub fn changed_settings(before: &Settings, after: &Settings) -> Vec<String> {
+    setting_changes(before, after)
+        .into_iter()
+        .map(|change| change.key)
+        .collect()
+}
+
+/// One setting two develop states hold differently, with both values
+/// (ADR 0183 §1).
+#[derive(Debug, Clone, PartialEq)]
+pub struct SettingChange {
+    /// The `settings_json` key.
+    pub key: String,
+    /// The stored value on the first side; `None` when that document does not
+    /// carry the key, as it does not for a neutral curve or an empty list.
+    pub before: Option<serde_json::Value>,
+    /// The stored value on the second side, with the same convention.
+    pub after: Option<serde_json::Value>,
+}
+
+/// The settings that differ between two develop states and what each side
+/// holds, sorted by key. Compared exactly as [`changed_settings`] says, which
+/// is this list without its values.
+#[must_use]
+pub fn setting_changes(before: &Settings, after: &Settings) -> Vec<SettingChange> {
     let (Ok(before), Ok(after)) = (serde_json::to_value(before), serde_json::to_value(after))
     else {
         return Vec::new();
@@ -36,23 +60,17 @@ pub fn changed_settings(before: &Settings, after: &Settings) -> Vec<String> {
     let (Some(before), Some(after)) = (before.as_object(), after.as_object()) else {
         return Vec::new();
     };
-    let mut changed = Vec::new();
-    for (key, value) in after {
-        if key == "schema" {
-            continue;
-        }
-        if before.get(key) != Some(value) {
-            changed.push(key.clone());
-        }
-    }
-    // A setting that went back to neutral is gone from `after` and is just
-    // as much a change as one that appeared.
-    for key in before.keys() {
-        if key != "schema" && !after.contains_key(key) {
-            changed.push(key.clone());
-        }
-    }
-    changed
+    // The union of both documents' keys: a setting that went back to neutral
+    // is gone from `after` and is just as much a change as one that appeared.
+    let keys: std::collections::BTreeSet<&String> = before.keys().chain(after.keys()).collect();
+    keys.into_iter()
+        .filter(|key| key.as_str() != "schema" && before.get(*key) != after.get(*key))
+        .map(|key| SettingChange {
+            key: key.clone(),
+            before: before.get(key).cloned(),
+            after: after.get(key).cloned(),
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -112,5 +130,22 @@ mod tests {
             changed_settings(&before, &after),
             vec!["contrast", "exposure", "rotation"]
         );
+    }
+
+    /// ADR 0183 §1: both sides' values, and a neutral side is an absence.
+    #[test]
+    fn a_change_carries_both_values() {
+        let before = Settings::default();
+        let mut after = before.clone();
+        after.stages.insert("gains".to_owned(), 2);
+        let changes = setting_changes(&before, &after);
+        assert_eq!(changes.len(), 1);
+        assert_eq!(changes[0].key, "stages");
+        assert_eq!(changes[0].before, None);
+        assert_eq!(changes[0].after, Some(serde_json::json!({"gains": 2})));
+        // Read the other way round, the sides swap and nothing else.
+        let back = setting_changes(&after, &before);
+        assert_eq!(back[0].before, changes[0].after);
+        assert_eq!(back[0].after, None);
     }
 }

@@ -22,11 +22,28 @@ export component VersionsPanel inherits VerticalLayout {
     }
     VerticalLayout {
         spacing: 4px;
-        for name[index] in DevelopState.dev-versions: FilterChip {
-            text: name;
-            active: index == DevelopState.dev-version-current;
-            clicked => {
-                DevelopState.switch-version(index);
+        for name[index] in DevelopState.dev-versions: VerticalLayout {
+            spacing: 1px;
+            FilterChip {
+                text: name;
+                active: index == DevelopState.dev-version-current;
+                clicked => {
+                    DevelopState.switch-version(index);
+                }
+            }
+            // How it differs from the one on screen (ADR 0183 §3), in the
+            // history's words and at its size.
+            if DevelopState.dev-version-differences[index] != "": HorizontalLayout {
+                // Lined up with the name inside the chip above.
+                padding-left: 9px;
+                padding-top: 2px;
+                padding-bottom: 4px;
+                Text {
+                    text: DevelopState.dev-version-differences[index];
+                    color: Theme.text-dim;
+                    font-size: 10px;
+                    overflow: elide;
+                }
             }
         }
         HorizontalLayout {

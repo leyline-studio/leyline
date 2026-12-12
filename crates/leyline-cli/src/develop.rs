@@ -807,6 +807,73 @@ pub(crate) fn versions(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+/// What two develop states hold differently, value against value
+/// (ADR 0183 §2). One state alone is compared with the revision its
+/// photograph was imported at.
+pub(crate) fn diff(args: &[String]) -> Result<(), String> {
+    let (positional, _) = parse(args, &[])?;
+    let (root, first, second) = match positional.as_slice() {
+        [root, only] => (root, None, only),
+        [root, first, second] => (root, Some(first), second),
+        _ => {
+            return Err(
+                "usage: leyline diff <library> [<state>] <state>, a state being <version-id> or r<revision-id>"
+                    .to_owned(),
+            );
+        }
+    };
+    let library = open(root)?;
+    let catalog = library.catalog();
+    let revision = |written: &str| -> Result<leyline_sdk::RevisionId, String> {
+        match written.strip_prefix('r') {
+            Some(id) => id
+                .parse()
+                .map(leyline_sdk::RevisionId::new)
+                .map_err(|_| format!("bad revision {written:?}: expected r<number>")),
+            None => {
+                let id = written
+                    .parse()
+                    .map_err(|_| format!("bad version id {written:?}"))?;
+                catalog
+                    .version_head(VersionId::new(id))
+                    .map_err(|e| e.to_string())
+            }
+        }
+    };
+    let read = |id: leyline_sdk::RevisionId| catalog.revision(id).map_err(|e| e.to_string());
+    let after = read(revision(second)?)?;
+    let before = match first {
+        Some(first) => read(revision(first)?)?,
+        // Walked through the parents rather than read off a version's
+        // history: the state asked for may be a revision no version heads.
+        None => {
+            let mut row = after.clone();
+            while let Some(parent) = row.parent {
+                row = read(parent)?;
+            }
+            row
+        }
+    };
+    let parsed = |json: &str| Settings::parse(json).map_err(|e| e.to_string());
+    let changes = leyline_sdk::setting_changes(
+        &parsed(&before.settings_json)?,
+        &parsed(&after.settings_json)?,
+    );
+    println!("r{} -> r{}", before.revision, after.revision);
+    let value =
+        |side: &Option<serde_json::Value>| side.as_ref().map_or("-".to_owned(), |v| v.to_string());
+    for change in &changes {
+        println!(
+            "{}\t{}\t{}",
+            change.key,
+            value(&change.before),
+            value(&change.after)
+        );
+    }
+    println!("{} setting(s) differ", changes.len());
+    Ok(())
+}
+
 /// Branches a second development and makes it current (§3).
 pub(crate) fn version_create(args: &[String]) -> Result<(), String> {
     let (positional, _) = parse(args, &[])?;

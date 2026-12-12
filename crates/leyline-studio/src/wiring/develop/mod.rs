@@ -153,7 +153,10 @@ pub(crate) fn refresh_develop(app: &mut App, window: &StudioWindow) -> Result<()
     ));
     // The branches of this photo (ADR 0094 §2). Read at every refresh
     // rather than cached: creating one, or switching, is exactly a refresh.
-    if let Ok(versions) = app.library.catalog().versions(asset) {
+    // Bound first: the guard of a scrutinee lives through the whole body,
+    // and the differences below take the catalog again.
+    let versions = app.library.catalog().versions(asset);
+    if let Ok(versions) = versions {
         let names: Vec<SharedString> = versions
             .iter()
             .map(|info| version_name(window, &info.name))
@@ -168,6 +171,9 @@ pub(crate) fn refresh_develop(app: &mut App, window: &StudioWindow) -> Result<()
             .unwrap_or(0),
         );
         DevelopState::get(window).set_dev_versions(ModelRc::from(Rc::new(VecModel::from(names))));
+        let differences = version_differences(app, window, &versions, version, &settings);
+        DevelopState::get(window)
+            .set_dev_version_differences(ModelRc::from(Rc::new(VecModel::from(differences))));
         app.dev_versions = versions.iter().map(|info| info.version).collect();
     }
     if app.dev_history_version != Some(version) {
@@ -335,10 +341,6 @@ pub(crate) fn refresh_develop(app: &mut App, window: &StudioWindow) -> Result<()
 /// a column in the catalog would be a second copy of an answer the data
 /// already holds.
 fn history_rows(app: &App, window: &StudioWindow) -> Vec<HistoryRow> {
-    // How many changed settings a line names before it starts counting: two
-    // fit the panel's width at the sizes French produces, and « Exposition,
-    // Contraste + 3 » says more than six labels nobody can read.
-    const NAMED: usize = 2;
     let tr = Tr::get(window);
     // Each revision is compared with **its parent**, found by id rather than
     // by position: two revisions can share a timestamp — an amendment lands
@@ -369,48 +371,85 @@ fn history_rows(app: &App, window: &StudioWindow) -> Vec<HistoryRow> {
                     })
                     .unwrap_or_else(|| tr.invoke_history_nothing()),
                 (None, None, _) => tr.invoke_history_import(),
-                (None, Some(before), Some(after)) => {
-                    let mut changed = leyline_sdk::changed_settings(before, after);
-                    // `stages` moves whenever a stage becomes *active* —
-                    // editing the exposure adds `gains` to the map — so it
-                    // only means "reprocessed" when it moved **alone**
-                    // (ADR 0142 §2). Saying « Exposition, Retraitement » for
-                    // one slider would be true of the document and false
-                    // about what happened.
-                    if changed.len() > 1 {
-                        changed.retain(|key| key != "stages");
-                    }
-                    let mut named: Vec<SharedString> = changed
-                        .iter()
-                        .take(NAMED)
-                        .map(|key| tr.invoke_setting_label(SharedString::from(key.as_str())))
-                        .collect();
-                    // Sorted in the *display* language: the engine answers in
-                    // key order, which is alphabetical in English and
-                    // arbitrary to a French reader (ADR 0142 §1).
-                    named.sort();
-                    let shown = SharedString::from(
-                        named
-                            .iter()
-                            .map(SharedString::as_str)
-                            .collect::<Vec<_>>()
-                            .join(", "),
-                    );
-                    match changed.len() {
-                        0 => tr.invoke_history_nothing(),
-                        n if n > NAMED => tr.invoke_history_more(
-                            shown,
-                            i32::try_from(n - NAMED).unwrap_or(i32::MAX),
-                        ),
-                        _ => shown,
-                    }
-                }
+                (None, Some(before), Some(after)) => change_words(window, before, after),
                 _ => tr.invoke_history_nothing(),
             };
             HistoryRow {
                 what,
                 when: SharedString::from(format::capture_date(row.created_at)),
             }
+        })
+        .collect()
+}
+
+/// What `after` holds differently from `before`, as one line of words: the
+/// history's answer (ADR 0142 §2) and the versions' (ADR 0183 §3).
+fn change_words(
+    window: &StudioWindow,
+    before: &leyline_sdk::Settings,
+    after: &leyline_sdk::Settings,
+) -> SharedString {
+    // How many changed settings a line names before it starts counting: two
+    // fit the panel's width at the sizes French produces, and « Exposition,
+    // Contraste + 3 » says more than six labels nobody can read.
+    const NAMED: usize = 2;
+    let tr = Tr::get(window);
+    let mut changed = leyline_sdk::changed_settings(before, after);
+    // `stages` moves whenever a stage becomes *active* — editing the
+    // exposure adds `gains` to the map — so it only means "reprocessed" when
+    // it moved **alone** (ADR 0142 §2). Saying « Exposition, Retraitement »
+    // for one slider would be true of the document and false about what
+    // happened.
+    if changed.len() > 1 {
+        changed.retain(|key| key != "stages");
+    }
+    let mut named: Vec<SharedString> = changed
+        .iter()
+        .take(NAMED)
+        .map(|key| tr.invoke_setting_label(SharedString::from(key.as_str())))
+        .collect();
+    // Sorted in the *display* language: the engine answers in key order,
+    // which is alphabetical in English and arbitrary to a French reader
+    // (ADR 0142 §1).
+    named.sort();
+    let shown = SharedString::from(
+        named
+            .iter()
+            .map(SharedString::as_str)
+            .collect::<Vec<_>>()
+            .join(", "),
+    );
+    match changed.len() {
+        0 => tr.invoke_history_nothing(),
+        n if n > NAMED => {
+            tr.invoke_history_more(shown, i32::try_from(n - NAMED).unwrap_or(i32::MAX))
+        }
+        _ => shown,
+    }
+}
+
+/// How each version differs from the one shown, in words; empty for that one
+/// and for a version whose state cannot be read — a hint, never a reason to
+/// fail the refresh (ADR 0183 §3).
+fn version_differences(
+    app: &App,
+    window: &StudioWindow,
+    versions: &[leyline_sdk::VersionInfo],
+    shown: VersionId,
+    settings: &leyline_sdk::Settings,
+) -> Vec<SharedString> {
+    let catalog = app.library.catalog();
+    versions
+        .iter()
+        .map(|info| {
+            if info.version == shown {
+                return SharedString::default();
+            }
+            catalog
+                .revision(info.head)
+                .and_then(|row| leyline_sdk::Settings::parse(&row.settings_json))
+                .map(|other| change_words(window, settings, &other))
+                .unwrap_or_default()
         })
         .collect()
 }

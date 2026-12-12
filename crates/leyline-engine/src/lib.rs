@@ -74,7 +74,7 @@ pub use cull::{
     CullEntry, CullOptions, CullProposal, DEFAULT_BURST_DISTANCE, RejectReason, Verdict,
 };
 pub use decode_cache::DecodeCache;
-pub use diff::changed_settings;
+pub use diff::{SettingChange, changed_settings, setting_changes};
 pub use events::{Event, JobResult};
 pub use export::{
     ExportRecipe, ExportReport, ExportRequest, ExportedVersion, FailedExport, export_batch,

@@ -172,6 +172,7 @@ fn run(args: &[String]) -> Result<(), String> {
         Some("develop") => develop(&args[1..]),
         Some("reprocess") => reprocess(&args[1..]),
         Some("history") => history(&args[1..]),
+        Some("diff") => diff(&args[1..]),
         Some("preset-save") => preset_save(&args[1..]),
         Some("preset-list") => preset_list(&args[1..]),
         Some("preset-apply") => preset_apply(&args[1..]),

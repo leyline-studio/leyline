@@ -1590,3 +1590,39 @@ fn ls_lists_the_missing_photographs_alone() {
     assert!(text.contains("photo.png"), "{text}");
     assert!(text.contains("1 version(s)"), "{text}");
 }
+
+/// ADR 0183: two develop states compared, value against value.
+#[test]
+fn diff_names_what_two_states_hold_differently() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = library_with_a_photo(&dir);
+
+    // As imported, against itself.
+    let out = run(&["diff", &root, "1"]);
+    assert!(out.status.success(), "{}", stderr(&out));
+    assert!(
+        stdout(&out).contains("0 setting(s) differ"),
+        "{}",
+        stdout(&out)
+    );
+
+    let out = run(&["develop", &root, "1", "contrast", "25"]);
+    assert!(out.status.success(), "{}", stderr(&out));
+
+    // One state alone: against the import.
+    let text = stdout(&run(&["diff", &root, "1"]));
+    let line = text
+        .lines()
+        .find(|l| l.starts_with("contrast\t"))
+        .unwrap_or_else(|| panic!("{text}"));
+    assert!(line.ends_with("\t25"), "{line}");
+
+    // The same comparison, its first side written as a revision.
+    let import = text.split(' ').next().unwrap().to_owned();
+    assert!(import.starts_with('r'), "{text}");
+    assert_eq!(stdout(&run(&["diff", &root, &import, "1"])), text);
+
+    let out = run(&["diff", &root, "rx", "1"]);
+    assert!(!out.status.success());
+    assert!(stderr(&out).contains("rx"), "{}", stderr(&out));
+}

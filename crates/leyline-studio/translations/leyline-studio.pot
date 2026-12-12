@@ -3627,17 +3627,17 @@ msgctxt "VersionsPanel"
 msgid "Versions"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop_states.slint:35
+#: crates/leyline-studio/ui/panels/develop_states.slint:46
 msgctxt "VersionsPanel"
 msgid "New Version"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop_states.slint:49
+#: crates/leyline-studio/ui/panels/develop_states.slint:60
 msgctxt "HistoryPanel"
 msgid "History"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop_states.slint:77
+#: crates/leyline-studio/ui/panels/develop_states.slint:88
 msgctxt "HistoryPanel"
 msgid "{} (current)"
 msgstr ""

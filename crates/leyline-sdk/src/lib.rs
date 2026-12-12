@@ -54,7 +54,7 @@ pub use leyline_engine::{
     StudioLock, TCA_MIN_SAMPLES, TcaEstimate, TetherOptions, Value, Verdict, WatchError,
     WatchSessionEvent, WatchedFile, changed_settings, decoder_version, install_panic_hook,
     install_panic_hook_recording, neutral_settings, overlay, parametric_curve_samples,
-    session_folder, settings_with,
+    session_folder, setting_changes, settings_with,
 };
 pub use leyline_engine::{PlaceOutcome, PlacesOptions, PlacesReport};
 
