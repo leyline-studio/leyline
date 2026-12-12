@@ -3591,6 +3591,7 @@ version = "0.2.0"
 dependencies = [
  "blake3",
  "criterion",
+ "flate2",
  "fs4",
  "image",
  "image-webp",

@@ -1,0 +1,63 @@
+// Photo ▸ Fill Places from Position… (ADR 0179 §6): city, state and country
+// of the selection from each photo's position, offline. Preview first, then
+// fill; the result line under the dialog says what happened.
+//
+// One of the dialogs hosted by `panels/dialogs.slint` (ADR 0045 §3).
+
+import { Theme } from "../theme.slint";
+import { DialogState } from "../state/dialog.slint";
+import { FilterChip } from "../widgets/controls.slint";
+
+export component PlacesDialog inherits VerticalLayout {
+    spacing: 12px;
+    Text {
+        text: @tr("Fill places from position");
+        color: Theme.text;
+        font-size: 15px;
+        font-weight: 600;
+    }
+    Text {
+        text: @tr("Writes the city, state and country of the selected photos from their position: the nearest town within 25 km, looked up on this computer. A position placed from a track is used before the camera's.");
+        color: Theme.text-dim;
+        font-size: 12px;
+        wrap: word-wrap;
+    }
+    FilterChip {
+        text: @tr("Replace places already written");
+        active: DialogState.places-replace;
+        clicked => {
+            DialogState.places-replace = !DialogState.places-replace;
+        }
+    }
+    Text {
+        text: @tr("Place names from GeoNames (CC BY 4.0).");
+        color: Theme.text-dim;
+        font-size: 11px;
+        wrap: word-wrap;
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: end;
+        FilterChip {
+            text: @tr("Close");
+            active: false;
+            clicked => {
+                DialogState.dialog = "";
+            }
+        }
+        FilterChip {
+            text: @tr("Preview");
+            active: false;
+            clicked => {
+                DialogState.run-places(false);
+            }
+        }
+        FilterChip {
+            text: @tr("Fill");
+            active: true;
+            clicked => {
+                DialogState.run-places(true);
+            }
+        }
+    }
+}

@@ -31,6 +31,7 @@ These are compiled into the binaries and travel with them.
 |---|---|---|
 | **darktable noise profiles** (`data/noiseprofiles.json`), © the darktable contributors | Measured sensor noise, per camera and per ISO — the thresholds of the profiled denoising stages ([ADR 0072](docs/adr/0072-measured-noise-profile.md)). Reduced, never altered: fields dropped, numbers rounded, duplicate ISO entries resolved. The upstream commit it was taken from is pinned in the file's own header. | GPL-3.0-or-later |
 | **Natural Earth I** raster, rendered to zoom 0–5 tiles | The world basemap the map view starts from, when a build enables it ([ADR 0059](docs/adr/0059-bundled-world-basemap.md)). An imported map pack always takes precedence. | Public domain |
+| **GeoNames** *cities1000*, admin1 codes and country names (`crates/leyline-engine/data/places.tsv.gz`), © GeoNames, <https://www.geonames.org> | The offline gazetteer that names the town, region and country nearest a photograph's position ([ADR 0179](docs/adr/0179-place-names-from-a-position.md)). Reduced, not altered: fields dropped, coordinates rounded to four decimals; `build-places.py` beside it rebuilds it from the dump. | CC BY 4.0 |
 | **DejaVu Sans** | The font rasterised into text watermarks, embedded so the same watermark renders identically on every machine ([ADR 0051](docs/adr/0051-watermark-rasterization-and-soft-proof-surface.md)). | DejaVu Fonts License (Bitstream Vera derivative, permissive) |
 
 ## What is *not* here

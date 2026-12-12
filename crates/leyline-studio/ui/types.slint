@@ -1095,6 +1095,13 @@ export global Tr {
     public pure function positions-cleared(n: int) -> string {
         return @tr("{} placed positions removed. Positions recorded by the camera are kept.", n);
     }
+    // The outcome of Photo ▸ Fill Places from Position… (ADR 0179 §5).
+    public pure function places-report(written: bool, changed: int, no-position: int, nothing-nearby: int) -> string {
+        if (written) {
+            return @tr("{} described, {} without a position, {} with no town within 25 km.", changed, no-position, nothing-nearby);
+        }
+        return @tr("{} would be described, {} without a position, {} with no town within 25 km.", changed, no-position, nothing-nearby);
+    }
     // The outcome of Library ▸ Synchronise Folder… (ADR 0177 §5).
     public pure function sync-report(written: bool, missing: int, still: int, found: int, relinked: int, ambiguous: int, unreadable: int, new-files: int) -> string {
         if (written) {

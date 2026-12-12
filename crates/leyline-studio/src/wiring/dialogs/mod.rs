@@ -9,6 +9,7 @@ pub(crate) mod contact_sheet;
 pub(crate) mod export;
 pub(crate) mod geotag;
 pub(crate) mod import;
+pub(crate) mod places;
 pub(crate) mod preferences;
 pub(crate) mod print;
 pub(crate) mod rename;
@@ -32,6 +33,7 @@ pub(crate) fn wire_dialogs(app: &Rc<RefCell<App>>, window: &StudioWindow) {
     export::wire_export(app, window);
     geotag::wire_geotag(app, window);
     sync_folder::wire_sync_folder(app, window);
+    places::wire_places(app, window);
     print::wire_print(app, window);
     contact_sheet::wire_contact_sheet(app, window);
     tether::wire_tether(app, window);

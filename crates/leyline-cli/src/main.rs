@@ -42,6 +42,7 @@ mod folders;
 mod geotag;
 mod keywords;
 mod library;
+mod places;
 mod presets;
 mod print;
 mod sync;
@@ -56,6 +57,7 @@ use folders::*;
 use geotag::*;
 use keywords::*;
 use library::*;
+use places::*;
 use presets::*;
 use print::*;
 use sync::*;
@@ -147,6 +149,7 @@ fn run(args: &[String]) -> Result<(), String> {
         Some("collection-delete") => collection_delete(&args[1..]),
         Some("geotag") => geotag(&args[1..]),
         Some("geotag-clear") => geotag_clear(&args[1..]),
+        Some("places") => places(&args[1..]),
         Some("keywords-export") => keywords_export(&args[1..]),
         Some("keywords-import") => keywords_import(&args[1..]),
         Some("print") => print_cmd(&args[1..]),

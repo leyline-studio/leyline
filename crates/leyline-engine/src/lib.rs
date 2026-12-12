@@ -46,6 +46,7 @@ pub mod mask_coverage;
 mod mask_overlay;
 mod panic_net;
 mod pixels;
+pub mod places;
 mod presets;
 mod preview;
 mod print;
@@ -100,6 +101,7 @@ pub use library::{
     CatalogRead, CatalogWrite, GeotagOptions, GeotagOutcome, GeotagReport, ImportedCameraProfile,
     ImportedLut, KeywordListImport, Library, RemovalReport, RootStatus, SoftProof,
 };
+pub use library::{PlaceOutcome, PlacesOptions, PlacesReport};
 pub use panic_net::{install_panic_hook, install_panic_hook_recording};
 pub use presets::{FailedApply, PresetApplyReport, apply_batch, capture, overlay};
 pub use preview::{Preview, PreviewFile, preview};

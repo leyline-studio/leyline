@@ -66,8 +66,10 @@ pub use geotag::{GeotagOptions, GeotagOutcome, GeotagReport};
 pub use keyword_list::KeywordListImport;
 mod map;
 mod output;
+mod places;
 mod preview;
 mod sync;
+pub use places::{PlaceOutcome, PlacesOptions, PlacesReport};
 pub use sync::{AmbiguousMatch, RelinkedFile, SyncOptions, SyncReport, SyncedFile, UnreadableFile};
 
 /// Decoded images kept in memory for preview renders. Two covers the

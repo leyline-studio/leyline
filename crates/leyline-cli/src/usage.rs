@@ -156,6 +156,12 @@ Usage:
   leyline geotag-clear <library> [--collection <id>]
                                     removes positions placed from tracks; the
                                     files' own positions come back
+  leyline places <library> [--collection <id>] [--replace] [--write]
+                                    fills city, state and country from each
+                                    photo's position: the nearest town within
+                                    25 km, offline (GeoNames); empty fields
+                                    only unless --replace; a dry run without
+                                    --write (ADR 0179)
   leyline keywords-export <library> [<file>]
                                     the keyword tree in Lightroom's text format
                                     (one tab per level), to stdout without a

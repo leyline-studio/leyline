@@ -31,6 +31,8 @@ pub use leyline_core::{
 
 /// GPX tracks, for geotagging (ADR 0176).
 pub use leyline_engine::gpx;
+/// Place names from a position, offline (ADR 0179).
+pub use leyline_engine::places;
 /// Synchronising a folder with the disk (ADR 0177).
 pub use leyline_engine::{
     AmbiguousMatch, RelinkedFile, SyncOptions, SyncReport, SyncedFile, UnreadableFile,
@@ -52,6 +54,7 @@ pub use leyline_engine::{
     install_panic_hook_recording, neutral_settings, overlay, parametric_curve_samples,
     session_folder, settings_with,
 };
+pub use leyline_engine::{PlaceOutcome, PlacesOptions, PlacesReport};
 
 /// The measures assisted culling is built on (ADR 0084 §4) — focus,
 /// clipping, and the burst fingerprint. Re-exported as a module because a

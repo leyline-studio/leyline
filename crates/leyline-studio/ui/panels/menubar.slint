@@ -601,6 +601,16 @@ export component MenuBar inherits Rectangle {
                     DialogState.clear-positions();
                 }
             }
+            // Town names from those positions, offline (ADR 0179).
+            MenuRow {
+                title: @tr("Fill Places from Position…");
+                enabled: GridState.selected >= 0;
+                activated => {
+                    root.open-menu = "";
+                    root.reset-submenus();
+                    DialogState.open-places();
+                }
+            }
             MenuSep { }
             // Two entries, never one with a modifier (ADR 0060): confusing
             // "stop cataloguing this" with "destroy this file" is the

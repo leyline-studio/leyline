@@ -9,7 +9,10 @@ use super::*;
 
 /// The photographs a command acts on: a collection's, or the whole
 /// library's current versions. One entry per asset.
-fn target_assets(library: &Library, collection: Option<&str>) -> Result<Vec<AssetId>, String> {
+pub(crate) fn target_assets(
+    library: &Library,
+    collection: Option<&str>,
+) -> Result<Vec<AssetId>, String> {
     let mut query = GridQuery {
         collection: collection.map(collection_id).transpose()?,
         ..GridQuery::default()

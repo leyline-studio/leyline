@@ -5259,3 +5259,43 @@ msgstr "Bleue"
 msgctxt "LibraryColumn"
 msgid "Purple"
 msgstr "Violette"
+
+msgctxt "MenuBar"
+msgid "Fill Places from Position…"
+msgstr "Remplir les lieux depuis la position…"
+
+msgctxt "PlacesDialog"
+msgid "Fill places from position"
+msgstr "Remplir les lieux depuis la position"
+
+msgctxt "PlacesDialog"
+msgid "Writes the city, state and country of the selected photos from their position: the nearest town within 25 km, looked up on this computer. A position placed from a track is used before the camera's."
+msgstr "Écrit la ville, la région et le pays des photos sélectionnées à partir de leur position : la localité la plus proche dans un rayon de 25 km, cherchée sur cet ordinateur. Une position placée depuis une trace passe avant celle de l'appareil."
+
+msgctxt "PlacesDialog"
+msgid "Replace places already written"
+msgstr "Remplacer les lieux déjà écrits"
+
+msgctxt "PlacesDialog"
+msgid "Place names from GeoNames (CC BY 4.0)."
+msgstr "Noms de lieux issus de GeoNames (CC BY 4.0)."
+
+msgctxt "PlacesDialog"
+msgid "Close"
+msgstr "Fermer"
+
+msgctxt "PlacesDialog"
+msgid "Preview"
+msgstr "Aperçu"
+
+msgctxt "PlacesDialog"
+msgid "Fill"
+msgstr "Remplir"
+
+msgctxt "Tr"
+msgid "{} described, {} without a position, {} with no town within 25 km."
+msgstr "{} décrites, {} sans position, {} sans localité à moins de 25 km."
+
+msgctxt "Tr"
+msgid "{} would be described, {} without a position, {} with no town within 25 km."
+msgstr "{} seraient décrites, {} sans position, {} sans localité à moins de 25 km."

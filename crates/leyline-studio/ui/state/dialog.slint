@@ -238,6 +238,11 @@ export global DialogState {
     // `true` writes; `false` only reports (ADR 0176 §5).
     callback run-geotag(bool);
     callback clear-positions();
+    // Photo ▸ Fill Places from Position… (ADR 0179 §6).
+    in-out property <bool> places-replace: false;
+    callback open-places();
+    // `true` writes; `false` only reports (ADR 0179 §5).
+    callback run-places(bool);
     // Library ▸ Synchronise Folder… (ADR 0177 §6), on the folder the grid is
     // filtered to. Rust fills the name when it opens the dialog.
     in property <string> sync-folder-name: "";
