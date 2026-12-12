@@ -5138,7 +5138,7 @@ msgstr "{} mots-clés écrits dans {}."
 
 msgctxt "GeotagDialog"
 msgid "Geotag from GPX track"
-msgstr "Géomarquer depuis une trace GPX"
+msgstr "Géomarquer (trace GPX)"
 
 msgctxt "GeotagDialog"
 msgid "Places the selected photos on the track by their capture time. A photo between two points at most 5 minutes apart is interpolated; otherwise the nearest point within 1 minute is used, or nothing."
@@ -5166,7 +5166,7 @@ msgstr "Placer"
 
 msgctxt "MenuBar"
 msgid "Geotag from GPX Track…"
-msgstr "Géomarquer depuis une trace GPX…"
+msgstr "Géomarquer (trace GPX)…"
 
 msgctxt "MenuBar"
 msgid "Clear GPX Positions"
@@ -5254,11 +5254,11 @@ msgstr "Violette"
 
 msgctxt "MenuBar"
 msgid "Fill Places from Position…"
-msgstr "Remplir les lieux depuis la position…"
+msgstr "Remplir les lieux (position)…"
 
 msgctxt "PlacesDialog"
 msgid "Fill places from position"
-msgstr "Remplir les lieux depuis la position"
+msgstr "Remplir les lieux (position)"
 
 msgctxt "PlacesDialog"
 msgid "Writes the city, state and country of the selected photos from their position: the nearest town within 25 km, looked up on this computer. A position placed from a track is used before the camera's."
