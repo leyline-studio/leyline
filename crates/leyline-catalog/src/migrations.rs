@@ -13,6 +13,7 @@ use leyline_core::Result;
 const MIGRATIONS: &[&str] = &[
     SCHEMA_V1, SCHEMA_V2, SCHEMA_V3, SCHEMA_V4, SCHEMA_V5, SCHEMA_V6, SCHEMA_V7, SCHEMA_V8,
     SCHEMA_V9, SCHEMA_V10, SCHEMA_V11, SCHEMA_V12, SCHEMA_V13, SCHEMA_V14, SCHEMA_V15, SCHEMA_V16,
+    SCHEMA_V17,
 ];
 
 /// The schema version produced by the newest migration.
@@ -767,4 +768,10 @@ CREATE TABLE asset_positions (
         REFERENCES assets(id)
         ON DELETE CASCADE
 );
+";
+
+/// v17: a colour label on a folder (ADR 0178). The catalog's own note about
+/// the folder: never inherited by its photos, never written to disk.
+const SCHEMA_V17: &str = "
+ALTER TABLE folders ADD COLUMN color_label INTEGER CHECK (color_label BETWEEN 0 AND 4);
 ";

@@ -5231,3 +5231,31 @@ msgstr "{} marquées manquantes, {} toujours manquantes, {} retrouvées, {} reli
 msgctxt "Tr"
 msgid "{} would be marked missing, {} still missing, {} would be found again, {} would be relinked, {} with several copies, {} unreadable, {} new files not imported."
 msgstr "{} seraient marquées manquantes, {} toujours manquantes, {} seraient retrouvées, {} seraient reliées, {} en plusieurs exemplaires, {} illisibles, {} nouveaux fichiers non importés."
+
+msgctxt "LibraryColumn"
+msgid "Colour Label"
+msgstr "Étiquette de couleur"
+
+msgctxt "LibraryColumn"
+msgid "None"
+msgstr "Aucune"
+
+msgctxt "LibraryColumn"
+msgid "Red"
+msgstr "Rouge"
+
+msgctxt "LibraryColumn"
+msgid "Yellow"
+msgstr "Jaune"
+
+msgctxt "LibraryColumn"
+msgid "Green"
+msgstr "Verte"
+
+msgctxt "LibraryColumn"
+msgid "Blue"
+msgstr "Bleue"
+
+msgctxt "LibraryColumn"
+msgid "Purple"
+msgstr "Violette"

@@ -1548,3 +1548,28 @@ fn sync_relinks_a_moved_file_and_writes_only_when_asked() {
     );
     assert!(!stdout(&out).contains("moved"), "{}", stdout(&out));
 }
+
+/// ADR 0178: a folder carries a colour label of its own.
+#[test]
+fn folders_list_and_carry_a_colour_label() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = library_with_a_photo(&dir);
+
+    let out = run(&["folders", &root]);
+    assert!(out.status.success(), "{}", stderr(&out));
+    let line = stdout(&out)
+        .lines()
+        .find(|l| l.ends_with("\tPhotos"))
+        .map(str::to_owned)
+        .unwrap_or_else(|| panic!("{}", stdout(&out)));
+    let id = line.split('\t').next().unwrap().to_owned();
+    assert!(line.contains("\t-\t1\t"), "{line}");
+
+    let out = run(&["folder-label", &root, "green", &id]);
+    assert!(out.status.success(), "{}", stderr(&out));
+    assert!(stdout(&run(&["folders", &root])).contains(&format!("{id}\tgreen\t1\t")));
+
+    let out = run(&["folder-label", &root, "teal", &id]);
+    assert!(!out.status.success());
+    assert!(stderr(&out).contains("teal"), "{}", stderr(&out));
+}

@@ -123,3 +123,47 @@ fn the_root_exception_does_not_relax_any_other_path() {
         );
     }
 }
+
+/// ADR 0178: a folder's label is its own — set, read back with the tree,
+/// cleared, and never passed down to the photos inside.
+#[test]
+fn a_folder_label_is_the_folders_alone() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut catalog = Catalog::create(&dir.path().join("catalog.db"), "Labels").unwrap();
+    let shoot = catalog.ensure_folder("2026/Wedding").unwrap();
+    add_photo(&mut catalog, shoot, 1);
+
+    catalog
+        .set_folder_label(shoot, Some(leyline_core::ColorLabel::Green))
+        .unwrap();
+    let rows = catalog.folders().unwrap();
+    let labels: Vec<_> = rows
+        .iter()
+        .map(|row| (row.relative_path.as_str(), row.label))
+        .collect();
+    assert_eq!(
+        labels,
+        vec![
+            ("2026", None),
+            ("2026/Wedding", Some(leyline_core::ColorLabel::Green)),
+        ],
+        "a parent says nothing about its subfolders, nor they about it"
+    );
+    let versions = catalog.versions(leyline_core::AssetId::new(1)).unwrap();
+    assert_eq!(versions[0].color_label, None, "the photo keeps its own");
+
+    catalog.set_folder_label(shoot, None).unwrap();
+    assert!(
+        catalog
+            .folders()
+            .unwrap()
+            .iter()
+            .all(|row| row.label.is_none())
+    );
+
+    assert!(
+        catalog
+            .set_folder_label(leyline_core::FolderId::new(999), None)
+            .is_err()
+    );
+}

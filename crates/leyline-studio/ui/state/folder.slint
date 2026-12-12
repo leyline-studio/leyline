@@ -14,4 +14,8 @@ export global FolderState {
     // Index into `folders`, or -1 when the grid is not filtered to a folder.
     in-out property <int> active-folder: -1;
     callback select-folder(int);
+    // Sets the colour label of the folder at an index of `folders`: 0–4 in
+    // `ColorLabel` order, -1 to clear (ADR 0178). A note in the catalog, not a
+    // change to the folder on disk.
+    callback set-folder-label(int, int);
 }

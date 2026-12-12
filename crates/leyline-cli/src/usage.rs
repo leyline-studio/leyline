@@ -21,6 +21,11 @@ Usage:
                                     relinks a moved file by its bytes; reports
                                     new files without importing them; a dry
                                     run without --write (ADR 0177)
+  leyline folders <library>         every folder: id, colour label, photos,
+                                    root and path
+  leyline folder-label <library> <red|yellow|green|blue|purple|none> <folder-id>...
+                                    a folder's own label: not passed to its
+                                    photos, never written to disk (ADR 0178)
   leyline import <library> <source> [--reference] [--flat] [--no-pair]
                                     [--thumbnails] [--only <name>]...
                                     --only, repeatable, imports only those

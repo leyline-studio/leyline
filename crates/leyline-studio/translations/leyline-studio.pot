@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-11 23:38+0000\n"
+"POT-Creation-Date: 2026-12-12 13:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3587,52 +3587,87 @@ msgctxt "HistoryPanel"
 msgid "{} (current)"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/library_column.slint:32
+#: crates/leyline-studio/ui/panels/library_column.slint:33
 msgctxt "LibraryColumn"
 msgid "Catalog"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/library_column.slint:46
+#: crates/leyline-studio/ui/panels/library_column.slint:47
 msgctxt "LibraryColumn"
 msgid "All photos"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/library_column.slint:62
+#: crates/leyline-studio/ui/panels/library_column.slint:63
 msgctxt "LibraryColumn"
 msgid "Folders"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/library_column.slint:108
+#: crates/leyline-studio/ui/panels/library_column.slint:120
+msgctxt "LibraryColumn"
+msgid "Colour Label"
+msgstr ""
+
+#: crates/leyline-studio/ui/panels/library_column.slint:122
+msgctxt "LibraryColumn"
+msgid "None"
+msgstr ""
+
+#: crates/leyline-studio/ui/panels/library_column.slint:128
+msgctxt "LibraryColumn"
+msgid "Red"
+msgstr ""
+
+#: crates/leyline-studio/ui/panels/library_column.slint:134
+msgctxt "LibraryColumn"
+msgid "Yellow"
+msgstr ""
+
+#: crates/leyline-studio/ui/panels/library_column.slint:140
+msgctxt "LibraryColumn"
+msgid "Green"
+msgstr ""
+
+#: crates/leyline-studio/ui/panels/library_column.slint:146
+msgctxt "LibraryColumn"
+msgid "Blue"
+msgstr ""
+
+#: crates/leyline-studio/ui/panels/library_column.slint:152
+msgctxt "LibraryColumn"
+msgid "Purple"
+msgstr ""
+
+#: crates/leyline-studio/ui/panels/library_column.slint:164
 msgctxt "LibraryColumn"
 msgid "Collections"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/library_column.slint:169 crates/leyline-studio/ui/panels/library_column.slint:329
+#: crates/leyline-studio/ui/panels/library_column.slint:225 crates/leyline-studio/ui/panels/library_column.slint:385
 msgctxt "LibraryColumn"
 msgid "Rename…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/library_column.slint:175
+#: crates/leyline-studio/ui/panels/library_column.slint:231
 msgctxt "LibraryColumn"
 msgid "Move to…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/library_column.slint:182 crates/leyline-studio/ui/panels/library_column.slint:336
+#: crates/leyline-studio/ui/panels/library_column.slint:238 crates/leyline-studio/ui/panels/library_column.slint:392
 msgctxt "LibraryColumn"
 msgid "Delete…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/library_column.slint:200
+#: crates/leyline-studio/ui/panels/library_column.slint:256
 msgctxt "LibraryColumn"
 msgid "Keywords"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/library_column.slint:354
+#: crates/leyline-studio/ui/panels/library_column.slint:410
 msgctxt "LibraryColumn"
 msgid "Import…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/library_column.slint:362
+#: crates/leyline-studio/ui/panels/library_column.slint:418
 msgctxt "LibraryColumn"
 msgid "Export…"
 msgstr ""
@@ -4448,539 +4483,539 @@ msgctxt "StudioWindow"
 msgid "The import dialog opens — nothing is imported until you say so."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:444
+#: crates/leyline-studio/ui/types.slint:447
 msgctxt "Tr"
 msgid "en"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:452 crates/leyline-studio/ui/types.slint:519
+#: crates/leyline-studio/ui/types.slint:455 crates/leyline-studio/ui/types.slint:522
 msgctxt "Tr"
 msgid "White balance"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:455
+#: crates/leyline-studio/ui/types.slint:458
 msgctxt "Tr"
 msgid "Temperature"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:458 crates/leyline-studio/ui/types.slint:522
+#: crates/leyline-studio/ui/types.slint:461 crates/leyline-studio/ui/types.slint:525
 msgctxt "Tr"
 msgid "Exposure"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:461 crates/leyline-studio/ui/types.slint:525
+#: crates/leyline-studio/ui/types.slint:464 crates/leyline-studio/ui/types.slint:528
 msgctxt "Tr"
 msgid "Contrast"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:464 crates/leyline-studio/ui/types.slint:528
+#: crates/leyline-studio/ui/types.slint:467 crates/leyline-studio/ui/types.slint:531
 msgctxt "Tr"
 msgid "Highlights"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:467 crates/leyline-studio/ui/types.slint:531
+#: crates/leyline-studio/ui/types.slint:470 crates/leyline-studio/ui/types.slint:534
 msgctxt "Tr"
 msgid "Shadows"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:470 crates/leyline-studio/ui/types.slint:534
+#: crates/leyline-studio/ui/types.slint:473 crates/leyline-studio/ui/types.slint:537
 msgctxt "Tr"
 msgid "Whites"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:473 crates/leyline-studio/ui/types.slint:537
+#: crates/leyline-studio/ui/types.slint:476 crates/leyline-studio/ui/types.slint:540
 msgctxt "Tr"
 msgid "Blacks"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:476 crates/leyline-studio/ui/types.slint:549
+#: crates/leyline-studio/ui/types.slint:479 crates/leyline-studio/ui/types.slint:552
 msgctxt "Tr"
 msgid "Vibrance"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:479 crates/leyline-studio/ui/types.slint:552
+#: crates/leyline-studio/ui/types.slint:482 crates/leyline-studio/ui/types.slint:555
 msgctxt "Tr"
 msgid "Saturation"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:482 crates/leyline-studio/ui/types.slint:591
+#: crates/leyline-studio/ui/types.slint:485 crates/leyline-studio/ui/types.slint:594
 msgctxt "Tr"
 msgid "Lens correction"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:485 crates/leyline-studio/ui/types.slint:594
+#: crates/leyline-studio/ui/types.slint:488 crates/leyline-studio/ui/types.slint:597
 msgctxt "Tr"
 msgid "Noise reduction"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:488 crates/leyline-studio/ui/types.slint:597
+#: crates/leyline-studio/ui/types.slint:491 crates/leyline-studio/ui/types.slint:600
 msgctxt "Tr"
 msgid "Sharpening"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:491 crates/leyline-studio/ui/types.slint:615
+#: crates/leyline-studio/ui/types.slint:494 crates/leyline-studio/ui/types.slint:618
 msgctxt "Tr"
 msgid "Rotation"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:494 crates/leyline-studio/ui/types.slint:621
+#: crates/leyline-studio/ui/types.slint:497 crates/leyline-studio/ui/types.slint:624
 msgctxt "Tr"
 msgid "Crop"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:497
+#: crates/leyline-studio/ui/types.slint:500
 msgctxt "Tr"
 msgid "as shot"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:510
+#: crates/leyline-studio/ui/types.slint:513
 msgctxt "Tr"
 msgid "Reprocessed"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:513
+#: crates/leyline-studio/ui/types.slint:516
 msgctxt "Tr"
 msgid "Camera profile"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:516
+#: crates/leyline-studio/ui/types.slint:519
 msgctxt "Tr"
 msgid "Creative LUT"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:540
+#: crates/leyline-studio/ui/types.slint:543
 msgctxt "Tr"
 msgid "Clarity"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:543
+#: crates/leyline-studio/ui/types.slint:546
 msgctxt "Tr"
 msgid "Texture"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:546
+#: crates/leyline-studio/ui/types.slint:549
 msgctxt "Tr"
 msgid "Dehaze"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:555
+#: crates/leyline-studio/ui/types.slint:558
 msgctxt "Tr"
 msgid "Black and white"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:558
+#: crates/leyline-studio/ui/types.slint:561
 msgctxt "Tr"
 msgid "Parametric curve"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:561
+#: crates/leyline-studio/ui/types.slint:564
 msgctxt "Tr"
 msgid "Levels"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:564
+#: crates/leyline-studio/ui/types.slint:567
 msgctxt "Tr"
 msgid "Moiré"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:567
+#: crates/leyline-studio/ui/types.slint:570
 msgctxt "Tr"
 msgid "Tone curve"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:570
+#: crates/leyline-studio/ui/types.slint:573
 msgctxt "Tr"
 msgid "HSL mixer"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:573
+#: crates/leyline-studio/ui/types.slint:576
 msgctxt "Tr"
 msgid "Color grading"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:576
+#: crates/leyline-studio/ui/types.slint:579
 msgctxt "Tr"
 msgid "Spot removal"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:579
+#: crates/leyline-studio/ui/types.slint:582
 msgctxt "Tr"
 msgid "Reshape"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:582
+#: crates/leyline-studio/ui/types.slint:585
 msgctxt "Tr"
 msgid "Red eye"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:585
+#: crates/leyline-studio/ui/types.slint:588
 msgctxt "Tr"
 msgid "Backdrop"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:588
+#: crates/leyline-studio/ui/types.slint:591
 msgctxt "Tr"
 msgid "Local adjustments"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:600
+#: crates/leyline-studio/ui/types.slint:603
 msgctxt "Tr"
 msgid "Defringe"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:603
+#: crates/leyline-studio/ui/types.slint:606
 msgctxt "Tr"
 msgid "Highlight roll-off"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:606
+#: crates/leyline-studio/ui/types.slint:609
 msgctxt "Tr"
 msgid "Highlight reconstruction"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:609
+#: crates/leyline-studio/ui/types.slint:612
 msgctxt "Tr"
 msgid "Demosaic"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:612
+#: crates/leyline-studio/ui/types.slint:615
 msgctxt "Tr"
 msgid "Source colour space"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:618
+#: crates/leyline-studio/ui/types.slint:621
 msgctxt "Tr"
 msgid "Perspective"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:624
+#: crates/leyline-studio/ui/types.slint:627
 msgctxt "Tr"
 msgid "Vignette"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:627
+#: crates/leyline-studio/ui/types.slint:630
 msgctxt "Tr"
 msgid "Grain"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:634
+#: crates/leyline-studio/ui/types.slint:637
 msgctxt "Tr"
 msgid "No profile — the decoder's own colors"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:638
+#: crates/leyline-studio/ui/types.slint:641
 msgctxt "Tr"
 msgid "My presets"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:647
+#: crates/leyline-studio/ui/types.slint:650
 msgctxt "Tr"
 msgid "Shutter"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:650
+#: crates/leyline-studio/ui/types.slint:653
 msgctxt "Tr"
 msgid "Aperture"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:653 crates/leyline-studio/ui/types.slint:971
+#: crates/leyline-studio/ui/types.slint:656 crates/leyline-studio/ui/types.slint:974
 msgctxt "Tr"
 msgid "ISO"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:656
+#: crates/leyline-studio/ui/types.slint:659
 msgctxt "Tr"
 msgid "WB"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:661
+#: crates/leyline-studio/ui/types.slint:664
 msgctxt "Tr"
 msgid "{} shot"
 msgid_plural "{} shots"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:664
+#: crates/leyline-studio/ui/types.slint:667
 msgctxt "Tr"
 msgid "{} photo"
 msgid_plural "{} photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:670
+#: crates/leyline-studio/ui/types.slint:673
 msgctxt "Tr"
 msgid "{} of {} photos selected"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:673
+#: crates/leyline-studio/ui/types.slint:676
 msgctxt "Tr"
 msgid "Importing {}/{}…"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:676
+#: crates/leyline-studio/ui/types.slint:679
 msgctxt "Tr"
 msgid "Exporting {}/{}…"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:679
+#: crates/leyline-studio/ui/types.slint:682
 msgctxt "Tr"
 msgid "Import failed: {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:686
+#: crates/leyline-studio/ui/types.slint:689
 msgctxt "Tr"
 msgid "{} photo imported."
 msgid_plural "{} photos imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:689
+#: crates/leyline-studio/ui/types.slint:692
 msgctxt "Tr"
 msgid "{} imported, {} skipped ({})."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:697
+#: crates/leyline-studio/ui/types.slint:700
 msgctxt "Tr"
 msgid "Capture date"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:700
+#: crates/leyline-studio/ui/types.slint:703
 msgctxt "Tr"
 msgid "File name"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:703
+#: crates/leyline-studio/ui/types.slint:706
 msgctxt "Tr"
 msgid "Import date"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:705
+#: crates/leyline-studio/ui/types.slint:708
 msgctxt "Tr"
 msgid "Rating"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:709
+#: crates/leyline-studio/ui/types.slint:712
 msgctxt "Tr"
 msgid "A → Z"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:709
+#: crates/leyline-studio/ui/types.slint:712
 msgctxt "Tr"
 msgid "Z → A"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:712
+#: crates/leyline-studio/ui/types.slint:715
 msgctxt "Tr"
 msgid "lowest rated first"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:712
+#: crates/leyline-studio/ui/types.slint:715
 msgctxt "Tr"
 msgid "highest rated first"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:714
+#: crates/leyline-studio/ui/types.slint:717
 msgctxt "Tr"
 msgid "oldest first"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:714
+#: crates/leyline-studio/ui/types.slint:717
 msgctxt "Tr"
 msgid "newest first"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:720
+#: crates/leyline-studio/ui/types.slint:723
 msgctxt "Tr"
 msgid "A–Z"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:720
+#: crates/leyline-studio/ui/types.slint:723
 msgctxt "Tr"
 msgid "Z–A"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:728
+#: crates/leyline-studio/ui/types.slint:731
 msgctxt "Tr"
 msgid "{} — from the file"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:733
+#: crates/leyline-studio/ui/types.slint:736
 msgctxt "Tr"
 msgid "quality {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:736
+#: crates/leyline-studio/ui/types.slint:739
 msgctxt "Tr"
 msgid "{} px long edge"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:739
+#: crates/leyline-studio/ui/types.slint:742
 msgctxt "Tr"
 msgid "full size"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:742
+#: crates/leyline-studio/ui/types.slint:745
 msgctxt "Tr"
 msgid "Exported to {}."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:745
+#: crates/leyline-studio/ui/types.slint:748
 msgctxt "Tr"
 msgid "Nothing to export."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:748
+#: crates/leyline-studio/ui/types.slint:751
 msgctxt "Tr"
 msgid "Printed to {}."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:751
+#: crates/leyline-studio/ui/types.slint:754
 msgctxt "Tr"
 msgid "Nothing to print."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:755
+#: crates/leyline-studio/ui/types.slint:758
 msgctxt "Tr"
 msgid "Written to {} — look at it, then attach it wherever you like."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:761
+#: crates/leyline-studio/ui/types.slint:764
 msgctxt "Tr"
 msgid "User guide opened in your browser: {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:764
+#: crates/leyline-studio/ui/types.slint:767
 msgctxt "Tr"
 msgid "System language"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:769
+#: crates/leyline-studio/ui/types.slint:772
 msgctxt "Tr"
 msgid "{} file renamed."
 msgid_plural "{} files renamed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:772
+#: crates/leyline-studio/ui/types.slint:775
 msgctxt "Tr"
 msgid "{} renamed, {} refused — {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:775
+#: crates/leyline-studio/ui/types.slint:778
 msgctxt "Tr"
 msgid "Export failed: {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:778
+#: crates/leyline-studio/ui/types.slint:781
 msgctxt "Tr"
 msgid "Printing {}/{}…"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:781
+#: crates/leyline-studio/ui/types.slint:784
 msgctxt "Tr"
 msgid "Print failed: {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:784
+#: crates/leyline-studio/ui/types.slint:787
 msgctxt "Tr"
 msgid "Printing…"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:790
+#: crates/leyline-studio/ui/types.slint:793
 msgctxt "Tr"
 msgid "Rendering {}/{}…"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:793
+#: crates/leyline-studio/ui/types.slint:796
 msgctxt "Tr"
 msgid "Wrote {} — {} photo(s) on {} page(s)."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:796
+#: crates/leyline-studio/ui/types.slint:799
 msgctxt "Tr"
 msgid "{} photo could not be rendered and left an empty cell."
 msgid_plural "{} photos could not be rendered and left empty cells."
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:804
+#: crates/leyline-studio/ui/types.slint:807
 msgctxt "Tr"
 msgid "Dark"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:807
+#: crates/leyline-studio/ui/types.slint:810
 msgctxt "Tr"
 msgid "Mid-grey"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:810
+#: crates/leyline-studio/ui/types.slint:813
 msgctxt "Tr"
 msgid "White"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:813
+#: crates/leyline-studio/ui/types.slint:816
 msgctxt "Tr"
 msgid ""
 "Not enough usable edges on this photo ({}) — try a frame with detail away "
 "from the centre."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:816
+#: crates/leyline-studio/ui/types.slint:819
 msgctxt "Tr"
 msgid "Contact sheet failed: {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:819
+#: crates/leyline-studio/ui/types.slint:822
 msgctxt "Tr"
 msgid "Reprocessed {} photo(s), {} already current, {} failed"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:825
+#: crates/leyline-studio/ui/types.slint:828
 msgctxt "Tr"
 msgid "Remove {} photo from the catalog?"
 msgid_plural "Remove {} photos from the catalog?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:828
+#: crates/leyline-studio/ui/types.slint:831
 msgctxt "Tr"
 msgid ""
 "The files stay exactly where they are, and can be imported again. Develop "
 "settings, keywords and collection membership go with the photos."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:831
+#: crates/leyline-studio/ui/types.slint:834
 msgctxt "Tr"
 msgid "Remove"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:834
+#: crates/leyline-studio/ui/types.slint:837
 msgctxt "Tr"
 msgid "Delete {} photo from the disk?"
 msgid_plural "Delete {} photos from the disk?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:837
+#: crates/leyline-studio/ui/types.slint:840
 msgctxt "Tr"
 msgid ""
 "The photos leave the catalog, and their files — with their XMP sidecars — "
 "are sent to the system trash, from where they can still be recovered."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:840
+#: crates/leyline-studio/ui/types.slint:843
 msgctxt "Tr"
 msgid "Delete"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:846
+#: crates/leyline-studio/ui/types.slint:849
 msgctxt "Tr"
 msgid "Pair {} shot?"
 msgid_plural "Pair {} shots?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:849
+#: crates/leyline-studio/ui/types.slint:852
 msgctxt "Tr"
 msgid ""
 "Each JPEG the camera wrote alongside a RAW of the same shot becomes a "
@@ -4988,37 +5023,37 @@ msgid ""
 "deleted, and any photo can be detached again."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:852
+#: crates/leyline-studio/ui/types.slint:855
 msgctxt "Tr"
 msgid "Pair"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:855
+#: crates/leyline-studio/ui/types.slint:858
 msgctxt "Tr"
 msgid "No RAW+JPEG couple left to pair."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:861
+#: crates/leyline-studio/ui/types.slint:864
 msgctxt "Tr"
 msgid "Processing…"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:864
+#: crates/leyline-studio/ui/types.slint:867
 msgctxt "Tr"
 msgid "{} added — a new photo carrying this one's development."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:871
+#: crates/leyline-studio/ui/types.slint:874
 msgctxt "Tr"
 msgid "Looking through the photos…"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:874
+#: crates/leyline-studio/ui/types.slint:877
 msgctxt "Tr"
 msgid "Looking through the photos… {} / {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:877
+#: crates/leyline-studio/ui/types.slint:880
 msgctxt "Tr"
 msgid ""
 "{} photo proposed for rejection, in {} burst — nothing written yet: reject "
@@ -5029,323 +5064,323 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:883
+#: crates/leyline-studio/ui/types.slint:886
 msgctxt "Tr"
 msgid "sharpest of the burst"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:886
+#: crates/leyline-studio/ui/types.slint:889
 msgctxt "Tr"
 msgid "less sharp"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:889
+#: crates/leyline-studio/ui/types.slint:892
 msgctxt "Tr"
 msgid "blown out"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:892
+#: crates/leyline-studio/ui/types.slint:895
 msgctxt "Tr"
 msgid "black"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:895
+#: crates/leyline-studio/ui/types.slint:898
 msgctxt "Tr"
 msgid "Nothing to propose: no burst, and nothing technically wrong."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:899
+#: crates/leyline-studio/ui/types.slint:902
 msgctxt "Tr"
 msgid "Paired {} shot."
 msgid_plural "Paired {} shots."
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:902
+#: crates/leyline-studio/ui/types.slint:905
 msgctxt "Tr"
 msgid "Enter a source folder."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:905
+#: crates/leyline-studio/ui/types.slint:908
 msgctxt "Tr"
 msgid "Importing…"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:908
+#: crates/leyline-studio/ui/types.slint:911
 msgctxt "Tr"
 msgid "Looking at what is there…"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:914
+#: crates/leyline-studio/ui/types.slint:917
 msgctxt "Tr"
 msgid "Original"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:919 crates/leyline-studio/ui/types.slint:1013
+#: crates/leyline-studio/ui/types.slint:922 crates/leyline-studio/ui/types.slint:1016
 msgctxt "Tr"
 msgid "Import"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:924
+#: crates/leyline-studio/ui/types.slint:927
 msgctxt "Tr"
 msgid "Preset « {} »"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:929
+#: crates/leyline-studio/ui/types.slint:932
 msgctxt "Tr"
 msgid "{} + {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:935
+#: crates/leyline-studio/ui/types.slint:938
 msgctxt "Tr"
 msgid "No change"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:940
+#: crates/leyline-studio/ui/types.slint:943
 msgctxt "Tr"
 msgid "rated {} or more"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:943
+#: crates/leyline-studio/ui/types.slint:946
 msgctxt "Tr"
 msgid "shot with {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:946
+#: crates/leyline-studio/ui/types.slint:949
 msgctxt "Tr"
 msgid "keyword {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:949
+#: crates/leyline-studio/ui/types.slint:952
 msgctxt "Tr"
 msgid "flagged as picks"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:952
+#: crates/leyline-studio/ui/types.slint:955
 msgctxt "Tr"
 msgid "It will always hold the photos {}."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:955
+#: crates/leyline-studio/ui/types.slint:958
 msgctxt "Tr"
 msgid ""
 "No filter is on: this would hold the whole library. Narrow the grid first."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:961
+#: crates/leyline-studio/ui/types.slint:964
 msgctxt "Tr"
 msgid ""
 "The « {} » filter cannot be kept: a dynamic collection knows the rating, the "
 "camera, keywords and the pick flag, and nothing else."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:965
+#: crates/leyline-studio/ui/types.slint:968
 msgctxt "Tr"
 msgid "colour label"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:968
+#: crates/leyline-studio/ui/types.slint:971
 msgctxt "Tr"
 msgid "lens"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:974
+#: crates/leyline-studio/ui/types.slint:977
 msgctxt "Tr"
 msgid "aperture"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:977
+#: crates/leyline-studio/ui/types.slint:980
 msgctxt "Tr"
 msgid "focal length"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:980
+#: crates/leyline-studio/ui/types.slint:983
 msgctxt "Tr"
 msgid "shutter speed"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:983
+#: crates/leyline-studio/ui/types.slint:986
 msgctxt "Tr"
 msgid "search"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:986
+#: crates/leyline-studio/ui/types.slint:989
 msgctxt "Tr"
 msgid "capture date"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:989
+#: crates/leyline-studio/ui/types.slint:992
 msgctxt "Tr"
 msgid "folder"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:992
+#: crates/leyline-studio/ui/types.slint:995
 msgctxt "Tr"
 msgid "collection"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:995
+#: crates/leyline-studio/ui/types.slint:998
 msgctxt "Tr"
 msgid "rejected"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:998
+#: crates/leyline-studio/ui/types.slint:1001
 msgctxt "Tr"
 msgid "no flag"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1003
+#: crates/leyline-studio/ui/types.slint:1006
 msgctxt "Tr"
 msgid "{} photo found."
 msgid_plural "{} photos found."
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:1009
+#: crates/leyline-studio/ui/types.slint:1012
 msgctxt "Tr"
 msgid "{} photo found before you stopped the scan."
 msgid_plural "{} photos found before you stopped the scan."
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:1016
+#: crates/leyline-studio/ui/types.slint:1019
 msgctxt "Tr"
 msgid "Looking at the folder"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1019
+#: crates/leyline-studio/ui/types.slint:1022
 msgctxt "Tr"
 msgid "Export"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1022
+#: crates/leyline-studio/ui/types.slint:1025
 msgctxt "Tr"
 msgid "Printing"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1025
+#: crates/leyline-studio/ui/types.slint:1028
 msgctxt "Tr"
 msgid "Contact sheet"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1028
+#: crates/leyline-studio/ui/types.slint:1031
 msgctxt "Tr"
 msgid "Reprocessing"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1031
+#: crates/leyline-studio/ui/types.slint:1034
 msgctxt "Tr"
 msgid "Assisted culling"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1036
+#: crates/leyline-studio/ui/types.slint:1039
 msgctxt "Tr"
 msgid " — stopped; what was done is kept."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1039
+#: crates/leyline-studio/ui/types.slint:1042
 msgctxt "Tr"
 msgid "Select a photo first."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1042
+#: crates/leyline-studio/ui/types.slint:1045
 msgctxt "Tr"
 msgid "Enter a destination folder."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1045
+#: crates/leyline-studio/ui/types.slint:1048
 msgctxt "Tr"
 msgid "Exporting…"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1048
+#: crates/leyline-studio/ui/types.slint:1051
 msgctxt "Tr"
 msgid "Enter a name."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1052
+#: crates/leyline-studio/ui/types.slint:1055
 msgctxt "Tr"
 msgid "Top level"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1055
+#: crates/leyline-studio/ui/types.slint:1058
 msgctxt "Tr"
 msgid "Creation failed: {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1058
+#: crates/leyline-studio/ui/types.slint:1061
 msgctxt "Tr"
 msgid "Open a photo in develop first."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1061
+#: crates/leyline-studio/ui/types.slint:1064
 msgctxt "Tr"
 msgid "Pick at least one group."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1068
+#: crates/leyline-studio/ui/types.slint:1071
 msgctxt "Tr"
 msgid "Delete “{}”, and remove it from {} photo?"
 msgid_plural "Delete “{}”, and remove it from {} photos?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/leyline-studio/ui/types.slint:1071
+#: crates/leyline-studio/ui/types.slint:1074
 msgctxt "Tr"
 msgid ""
 "“{}” still has keywords under it. Delete those first — one deletes leaves, "
 "upward, so nothing disappears unseen."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1074
+#: crates/leyline-studio/ui/types.slint:1077
 msgctxt "Tr"
 msgid "Save failed: {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1079
+#: crates/leyline-studio/ui/types.slint:1082
 msgctxt "Tr"
 msgid ""
 "{} placed on the track, {} already had a position, {} undated, {} outside "
 "the track."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1081
+#: crates/leyline-studio/ui/types.slint:1084
 msgctxt "Tr"
 msgid ""
 "{} would be placed on the track, {} already have a position, {} undated, {} "
 "outside the track."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1084
+#: crates/leyline-studio/ui/types.slint:1087
 msgctxt "Tr"
 msgid ""
 "{} of them recorded no time zone and no offset was given: their clock was "
 "read as UTC."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1087
+#: crates/leyline-studio/ui/types.slint:1090
 msgctxt "Tr"
 msgid "Choose a GPX file first."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1090
+#: crates/leyline-studio/ui/types.slint:1093
 msgctxt "Tr"
 msgid "Cannot read “{}” as an offset: write it like +02:00."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1093
+#: crates/leyline-studio/ui/types.slint:1096
 msgctxt "Tr"
 msgid "{} placed positions removed. Positions recorded by the camera are kept."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1098
+#: crates/leyline-studio/ui/types.slint:1101
 msgctxt "Tr"
 msgid ""
 "{} marked missing, {} still missing, {} found again, {} relinked, {} with "
 "several copies, {} unreadable, {} new files not imported."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1100
+#: crates/leyline-studio/ui/types.slint:1103
 msgctxt "Tr"
 msgid ""
 "{} would be marked missing, {} still missing, {} would be found again, {} "
@@ -5353,29 +5388,29 @@ msgid ""
 "imported."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1104
+#: crates/leyline-studio/ui/types.slint:1107
 msgctxt "Tr"
 msgid ""
 "Keyword list: {} created, {} already there, {} synonyms skipped, {} "
 "bracketed keywords made ordinary, {} lines skipped."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1107
+#: crates/leyline-studio/ui/types.slint:1110
 msgctxt "Tr"
 msgid "{} keywords written to {}."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1110
+#: crates/leyline-studio/ui/types.slint:1113
 msgctxt "Tr"
 msgid "Error: {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1113
+#: crates/leyline-studio/ui/types.slint:1116
 msgctxt "Tr"
 msgid "Select a collection in the sidebar first."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1116
+#: crates/leyline-studio/ui/types.slint:1119
 msgctxt "Tr"
 msgid "Preset saved."
 msgstr ""

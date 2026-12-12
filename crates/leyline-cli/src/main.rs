@@ -38,6 +38,7 @@ mod capture;
 mod collections;
 mod develop;
 mod export;
+mod folders;
 mod geotag;
 mod keywords;
 mod library;
@@ -51,6 +52,7 @@ use capture::*;
 use collections::*;
 use develop::*;
 use export::*;
+use folders::*;
 use geotag::*;
 use keywords::*;
 use library::*;
@@ -133,6 +135,8 @@ fn run(args: &[String]) -> Result<(), String> {
         Some("root-locate") => root_locate(&args[1..]),
         Some("root-forget") => root_forget(&args[1..]),
         Some("sync") => sync(&args[1..]),
+        Some("folders") => folders(&args[1..]),
+        Some("folder-label") => folder_label(&args[1..]),
         Some("exports") => exports(&args[1..]),
         Some("collections") => collections(&args[1..]),
         Some("collection-create") => collection_create(&args[1..]),

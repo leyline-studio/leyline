@@ -200,6 +200,9 @@ export struct FolderRow {
     depth: int,
     // Photos directly in that folder; shown as-is, blank when none.
     count: int,
+    // The folder's own colour label (ADR 0178): an index into
+    // `FilterState.label-colors`, or -1 for none.
+    label: int,
 }
 
 // One tone-curve control point marker, already mapped into the curve

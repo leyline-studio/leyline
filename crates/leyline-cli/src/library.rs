@@ -501,15 +501,7 @@ pub(crate) fn label(args: &[String]) -> Result<(), String> {
                 .to_owned(),
         );
     };
-    let color = match color.as_str() {
-        "red" => Some(ColorLabel::Red),
-        "yellow" => Some(ColorLabel::Yellow),
-        "green" => Some(ColorLabel::Green),
-        "blue" => Some(ColorLabel::Blue),
-        "purple" => Some(ColorLabel::Purple),
-        "none" => None,
-        other => return Err(format!("unknown color label {other:?}")),
-    };
+    let color = parse_color_label(color)?;
     let versions = version_ids(ids)?;
     open(root)?
         .catalog_mut()
@@ -698,4 +690,29 @@ pub(crate) fn root_forget(args: &[String]) -> Result<(), String> {
     open(root)?.forget_root(uuid).map_err(|e| e.to_string())?;
     println!("forgot {uuid}");
     Ok(())
+}
+
+/// Reads a colour label as the CLI writes it: a colour name, or `none`.
+pub(crate) fn parse_color_label(text: &str) -> Result<Option<ColorLabel>, String> {
+    Ok(match text {
+        "red" => Some(ColorLabel::Red),
+        "yellow" => Some(ColorLabel::Yellow),
+        "green" => Some(ColorLabel::Green),
+        "blue" => Some(ColorLabel::Blue),
+        "purple" => Some(ColorLabel::Purple),
+        "none" => None,
+        other => return Err(format!("unknown color label {other:?}")),
+    })
+}
+
+/// The name [`parse_color_label`] reads back.
+pub(crate) fn color_label_name(label: Option<ColorLabel>) -> &'static str {
+    match label {
+        Some(ColorLabel::Red) => "red",
+        Some(ColorLabel::Yellow) => "yellow",
+        Some(ColorLabel::Green) => "green",
+        Some(ColorLabel::Blue) => "blue",
+        Some(ColorLabel::Purple) => "purple",
+        None => "-",
+    }
 }

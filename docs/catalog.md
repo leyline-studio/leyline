@@ -309,6 +309,8 @@ CREATE TABLE folders (
 
     created_at INTEGER NOT NULL,
 
+    color_label INTEGER NULL,
+
     UNIQUE(root_id, relative_path),
 
     FOREIGN KEY(parent_id)
@@ -326,7 +328,11 @@ CREATE TABLE folders (
 );
 ```
 
-Folders represent the physical tree and nothing else.
+Folders represent the physical tree and nothing else. The one exception is
+`color_label` (migration 17, [ADR 0178](adr/0178-colour-labels-on-folders.md)):
+the same five values as a version's label (§18), a note the catalog keeps
+about the folder. It is never inherited by the photos inside and never
+written to disk.
 
 They hold no business information.
 

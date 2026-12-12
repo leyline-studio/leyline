@@ -5,7 +5,7 @@
 //! (§2.3): portability across Windows, Linux and macOS is a schema rule, not
 //! a display concern.
 
-use leyline_core::{FolderId, LeylineError, Result};
+use leyline_core::{ColorLabel, FolderId, LeylineError, Result};
 
 use crate::{Catalog, db_err, now_ms};
 
@@ -61,6 +61,8 @@ pub struct FolderNode {
     /// The root this folder sits in, which its path is relative to
     /// (ADR 0085 §3).
     pub root: i64,
+    /// The folder's colour label, if any (ADR 0178).
+    pub label: Option<ColorLabel>,
     /// Photos **directly** in this folder, missing ones excluded — the count
     /// a folder row shows next to its name, which answers "is there anything
     /// in there" rather than "how big is this subtree".
@@ -77,7 +79,8 @@ impl Catalog {
         let mut stmt = self
             .conn
             .prepare_cached(
-                "SELECT f.id, f.parent_id, f.relative_path, f.root_id, COUNT(a.id) AS photo_count
+                "SELECT f.id, f.parent_id, f.relative_path, f.root_id, f.color_label,
+                        COUNT(a.id) AS photo_count
                  FROM folders f
                  LEFT JOIN assets a ON a.folder_id = f.id AND a.is_missing = 0
                  GROUP BY f.id
@@ -91,6 +94,9 @@ impl Catalog {
                     parent: row.get::<_, Option<i64>>("parent_id")?.map(FolderId::new),
                     relative_path: row.get::<_, String>("relative_path")?,
                     root: row.get::<_, i64>("root_id")?,
+                    label: row
+                        .get::<_, Option<i64>>("color_label")?
+                        .and_then(ColorLabel::from_i64),
                     photo_count: row
                         .get::<_, i64>("photo_count")?
                         .try_into()
@@ -100,6 +106,27 @@ impl Catalog {
             .map_err(db_err)?;
         rows.collect::<std::result::Result<Vec<_>, _>>()
             .map_err(db_err)
+    }
+
+    /// Sets or clears a folder's colour label (ADR 0178).
+    ///
+    /// Touches the folder row and nothing else: the photos inside keep their
+    /// own labels, and nothing is written to disk.
+    pub fn set_folder_label(&mut self, folder: FolderId, label: Option<ColorLabel>) -> Result<()> {
+        self.ensure_writable()?;
+        let changed = self
+            .conn
+            .execute(
+                "UPDATE folders SET color_label = ?2 WHERE id = ?1",
+                rusqlite::params![folder.get(), label.map(ColorLabel::as_i64)],
+            )
+            .map_err(db_err)?;
+        if changed == 0 {
+            return Err(LeylineError::Db(format!(
+                "no folder {folder} in this library"
+            )));
+        }
+        Ok(())
     }
 
     /// Returns the folder at `relative_path`, creating it — and every missing

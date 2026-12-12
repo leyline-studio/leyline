@@ -6,6 +6,8 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use leyline_sdk::ColorLabel;
+
 use crate::app::{App, report_error};
 use crate::ui::{CollectionState, FolderState, StudioWindow};
 use crate::wiring::grid::reload;
@@ -13,6 +15,7 @@ use slint::{ComponentHandle, Global, ModelRc, SharedString, VecModel};
 
 /// Connects the folder tree of the sidebar.
 pub(crate) fn wire_folders(app: &Rc<RefCell<App>>, window: &StudioWindow) {
+    wire_folder_labels(app, window);
     let app = Rc::clone(app);
     let handle = window.as_weak();
     FolderState::get(window).on_select_folder(move |index| {
@@ -33,6 +36,33 @@ pub(crate) fn wire_folders(app: &Rc<RefCell<App>>, window: &StudioWindow) {
         app.query.folder = picked;
         app.query.collection = None;
         if let Err(error) = reload(&mut app, &window) {
+            report_error(&window, &error);
+        }
+    });
+}
+
+/// The folder row's colour label submenu (ADR 0178).
+fn wire_folder_labels(app: &Rc<RefCell<App>>, window: &StudioWindow) {
+    let app = Rc::clone(app);
+    let handle = window.as_weak();
+    FolderState::get(window).on_set_folder_label(move |index, code| {
+        let Some(window) = handle.upgrade() else {
+            return;
+        };
+        let mut app = app.borrow_mut();
+        let Some(folder) = usize::try_from(index)
+            .ok()
+            .and_then(|i| app.folders.get(i))
+            .copied()
+        else {
+            return;
+        };
+        let label = ColorLabel::from_i64(i64::from(code));
+        let written = app.library.catalog_mut().set_folder_label(folder, label);
+        if let Err(error) = written
+            .map_err(|e| e.to_string())
+            .and_then(|()| refresh_folders(&mut app, &window))
+        {
             report_error(&window, &error);
         }
     });
@@ -68,6 +98,9 @@ pub(crate) fn refresh_folders(app: &mut App, window: &StudioWindow) -> Result<()
             }),
             depth: folder_depth(&node.relative_path, has_root),
             count: i32::try_from(node.photo_count).unwrap_or(i32::MAX),
+            label: node
+                .label
+                .map_or(-1, |label| i32::try_from(label.as_i64()).unwrap_or(-1)),
         })
         .collect();
     FolderState::get(window).set_folders(ModelRc::from(Rc::new(VecModel::from(rows))));

@@ -11,6 +11,7 @@ import { Frame, Theme } from "../theme.slint";
 import { CollectionState } from "../state/collection.slint";
 import { DialogState } from "../state/dialog.slint";
 import { DragState } from "../state/drag.slint";
+import { FilterState } from "../state/filter.slint";
 import { FolderState } from "../state/folder.slint";
 import { GridState } from "../state/grid.slint";
 import { KeywordState } from "../state/keyword.slint";
@@ -73,6 +74,16 @@ export component LibraryColumn inherits Rectangle {
                 width: parent.width;
                 border-radius: 4px;
                 background: FolderState.active-folder == i ? Theme.active : transparent;
+                // The folder's colour label (ADR 0178), in the grid's own
+                // palette, in the indent's gutter so names stay aligned.
+                if row.label >= 0: Rectangle {
+                    x: 1px + row.depth * 12px;
+                    y: (parent.height - self.height) / 2;
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 3px;
+                    background: FilterState.label-colors[row.label];
+                }
                 Text {
                     x: 8px + row.depth * 12px;
                     width: parent.width - self.x - 34px;
@@ -99,6 +110,51 @@ export component LibraryColumn inherits Rectangle {
                 TouchArea {
                     clicked => {
                         FolderState.select-folder(i);
+                    }
+                }
+                // A note about the folder, kept by the catalog (ADR 0178):
+                // the photos inside keep their own labels.
+                ContextMenuArea {
+                    Menu {
+                        Menu {
+                            title: @tr("Colour Label");
+                            MenuItem {
+                                title: @tr("None");
+                                activated => {
+                                    FolderState.set-folder-label(i, -1);
+                                }
+                            }
+                            MenuItem {
+                                title: @tr("Red");
+                                activated => {
+                                    FolderState.set-folder-label(i, 0);
+                                }
+                            }
+                            MenuItem {
+                                title: @tr("Yellow");
+                                activated => {
+                                    FolderState.set-folder-label(i, 1);
+                                }
+                            }
+                            MenuItem {
+                                title: @tr("Green");
+                                activated => {
+                                    FolderState.set-folder-label(i, 2);
+                                }
+                            }
+                            MenuItem {
+                                title: @tr("Blue");
+                                activated => {
+                                    FolderState.set-folder-label(i, 3);
+                                }
+                            }
+                            MenuItem {
+                                title: @tr("Purple");
+                                activated => {
+                                    FolderState.set-folder-label(i, 4);
+                                }
+                            }
+                        }
                     }
                 }
             }

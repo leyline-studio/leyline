@@ -88,6 +88,7 @@ These features were scoped as post-V1 candidates in [`v2-scope.md`](v2-scope.md)
 | Keyword lists in Lightroom's text format, both ways: import merges and never deletes; synonyms skipped and counted | [ADR 0175](adr/0175-keyword-lists-in-lightroom-s-text-format.md) |
 | Geotagging from a GPX track: interpolation within 5 min, placed positions kept apart from EXIF | [ADR 0176](adr/0176-geotagging-from-a-gpx-track.md) |
 | Synchronising a folder: missing files marked, moved files relinked by their bytes, new files reported | [ADR 0177](adr/0177-synchronising-a-folder.md) |
+| Colour labels on folders: the five version colours, the folder's own, never written to disk | [ADR 0178](adr/0178-colour-labels-on-folders.md) |
 
 Masked local adjustments and their range masks have been exposed in all three clients since [ADR 0049](adr/0049-local-adjustments-clients.md): drawing tools and an editor in Studio, the stored `LocalAdjustment` JSON payload in the CLI. What ADR 0049 left out of scope: the overlay of the coverage the engine computes (the "red mask") is **delivered** ([ADR 0071](adr/0071-mask-overlay.md)); the range eyedropper ([ADR 0093](adr/0093-range-mask-eyedropper.md)) and the drag handles on a geometry already drawn ([ADR 0097](adr/0097-mask-geometry-handles.md)) are **delivered** too: nothing of ADR 0049 remains out of scope.
 
