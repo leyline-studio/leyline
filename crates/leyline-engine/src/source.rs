@@ -9,7 +9,7 @@
 //! refusal.
 
 use std::fmt;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use image::ImageDecoder as _;
 use leyline_core::MediaType;
@@ -28,6 +28,10 @@ pub(crate) enum SourceError {
     /// (ADR 0114 §2): the two are told apart by the message, because they
     /// are told apart by what the reader has to do about them.
     Heif(String),
+    /// There is no file at this path. Named, because the codecs only relay
+    /// the system's « No such file », and the photograph is the one thing
+    /// whoever reads the report needs to know (ADR 0182 §3).
+    Gone(PathBuf),
 }
 
 impl fmt::Display for SourceError {
@@ -39,6 +43,7 @@ impl fmt::Display for SourceError {
                 write!(f, "{kind:?} files cannot be developed in V1")
             }
             SourceError::Heif(message) => write!(f, "{message}"),
+            SourceError::Gone(path) => write!(f, "{} is not on the disk", path.display()),
         }
     }
 }
@@ -57,6 +62,21 @@ impl fmt::Display for SourceError {
 /// through, and passing it by hand belongs only to the paths that render no
 /// revision at all — the import thumbnailer's, which has none to read.
 pub(crate) fn decode(
+    path: &Path,
+    params: &DecodeParams,
+    native_depth: bool,
+) -> Result<RawImage, SourceError> {
+    decode_by_type(path, params, native_depth).map_err(|error| {
+        // Asked only once decoding failed, so the ordinary path pays nothing.
+        match path.try_exists() {
+            Ok(false) => SourceError::Gone(path.to_path_buf()),
+            _ => error,
+        }
+    })
+}
+
+/// [`decode`], to the codec its extension names.
+fn decode_by_type(
     path: &Path,
     params: &DecodeParams,
     native_depth: bool,

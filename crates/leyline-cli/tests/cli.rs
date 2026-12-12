@@ -1589,6 +1589,12 @@ fn ls_lists_the_missing_photographs_alone() {
     let text = stdout(&run(&["ls", &root, "--missing"]));
     assert!(text.contains("photo.png"), "{text}");
     assert!(text.contains("1 version(s)"), "{text}");
+
+    // Exporting it fails, and the report says which file is gone.
+    let out = run(&["export", &root, dir.path().to_str().unwrap(), "1"]);
+    assert!(!out.status.success());
+    let said = stdout(&out) + &stderr(&out);
+    assert!(said.contains("photo.png is not on the disk"), "{said}");
 }
 
 /// ADR 0183: two develop states compared, value against value.
