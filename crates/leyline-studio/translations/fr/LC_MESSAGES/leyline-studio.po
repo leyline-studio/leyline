@@ -5224,14 +5224,6 @@ msgctxt "SyncFolderDialog"
 msgid "Synchronise"
 msgstr "Synchroniser"
 
-msgctxt "Tr"
-msgid "{} marked missing, {} still missing, {} found again, {} relinked, {} with several copies, {} unreadable, {} new files not imported."
-msgstr "{} marquées manquantes, {} toujours manquantes, {} retrouvées, {} reliées, {} en plusieurs exemplaires, {} illisibles, {} nouveaux fichiers non importés."
-
-msgctxt "Tr"
-msgid "{} would be marked missing, {} still missing, {} would be found again, {} would be relinked, {} with several copies, {} unreadable, {} new files not imported."
-msgstr "{} seraient marquées manquantes, {} toujours manquantes, {} seraient retrouvées, {} seraient reliées, {} en plusieurs exemplaires, {} illisibles, {} nouveaux fichiers non importés."
-
 msgctxt "LibraryColumn"
 msgid "Colour Label"
 msgstr "Étiquette de couleur"
@@ -5315,3 +5307,51 @@ msgstr "manquante"
 msgctxt "MenuBar"
 msgid "Show Missing Photos"
 msgstr "Afficher les photos manquantes"
+
+msgctxt "Tr"
+msgid "{} marked missing"
+msgstr "marquées manquantes : {}"
+
+msgctxt "Tr"
+msgid "{} would be marked missing"
+msgstr "à marquer manquantes : {}"
+
+msgctxt "Tr"
+msgid "{} still missing"
+msgstr "toujours manquantes : {}"
+
+msgctxt "Tr"
+msgid "{} found again"
+msgstr "retrouvées : {}"
+
+msgctxt "Tr"
+msgid "{} would be found again"
+msgstr "qui seraient retrouvées : {}"
+
+msgctxt "Tr"
+msgid "{} relinked"
+msgstr "reliées : {}"
+
+msgctxt "Tr"
+msgid "{} would be relinked"
+msgstr "qui seraient reliées : {}"
+
+msgctxt "Tr"
+msgid "{} with several copies"
+msgstr "en plusieurs exemplaires : {}"
+
+msgctxt "Tr"
+msgid "{} unreadable"
+msgstr "illisibles : {}"
+
+msgctxt "Tr"
+msgid "{} new files not imported"
+msgstr "nouveaux fichiers non importés : {}"
+
+msgctxt "Tr"
+msgid "Nothing changed: every photo of this folder is where the library expects it."
+msgstr "Rien n'a changé : chaque photo de ce dossier est là où la bibliothèque l'attend."
+
+msgctxt "Tr"
+msgid "{} is missing from the disk. Its edits are kept: if the file was moved, synchronise a folder that holds both its old and its new place."
+msgstr "{} est introuvable sur le disque. Ses retouches sont gardées : si le fichier a été déplacé, synchronisez un dossier qui contient l'ancien et le nouvel emplacement."

@@ -450,8 +450,8 @@ pub(crate) fn show_details(app: &mut App, window: &StudioWindow, index: i32) {
     DetailState::get(window).set_detail_path(SharedString::from(details.relative_path.as_str()));
     DetailState::get(window).set_detail_capture(SharedString::from(
         details
-            .capture_date
-            .map_or_else(|| "—".to_owned(), format::capture_date),
+            .capture_wall_clock()
+            .map_or_else(|| "—".to_owned(), format::wall_clock),
     ));
     DetailState::get(window).set_detail_dimensions(SharedString::from(format::dimensions(
         details.width,

@@ -29,6 +29,9 @@ pub struct AssetDetails {
     pub height: Option<u32>,
     /// Capture instant, UTC epoch milliseconds, when known.
     pub capture_date: Option<i64>,
+    /// The camera's offset from UTC when it was shot, in minutes, when the
+    /// file states one (`docs/catalog.md` §13).
+    pub capture_offset_minutes: Option<i32>,
     /// Import time, UTC epoch milliseconds.
     pub imported_at: i64,
     /// Complete EXIF metadata, when recorded.
@@ -48,6 +51,21 @@ pub struct AssetDetails {
     /// made it (ADR 0107 §5). Unlike [`AssetDetails::companion_of`] this
     /// hides nothing: it is lineage, not subordination.
     pub derived_from: Option<AssetId>,
+}
+
+impl AssetDetails {
+    /// What the camera's clock read when the photograph was taken, as if it
+    /// were UTC milliseconds — the one form to show or to write in a name
+    /// (ADR 0184 §1).
+    ///
+    /// `capture_date` alone is either that or the true instant, depending on
+    /// whether the file stated its offset (`docs/catalog.md` §13): showing
+    /// it as it is puts two files of one shot hours apart.
+    #[must_use]
+    pub fn capture_wall_clock(&self) -> Option<i64> {
+        let offset = i64::from(self.capture_offset_minutes.unwrap_or(0)) * 60_000;
+        self.capture_date?.checked_add(offset)
+    }
 }
 
 impl Catalog {
@@ -86,6 +104,7 @@ impl Catalog {
             width,
             height,
             capture_date,
+            capture_offset_minutes: self.capture_offset_minutes(asset)?,
             imported_at,
             metadata: self.metadata(asset)?,
             keywords: self.asset_keywords(asset)?,

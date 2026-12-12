@@ -119,19 +119,19 @@ pub(crate) fn expand(template: &str, facts: &NameFacts<'_>) -> Result<String> {
     Ok(out)
 }
 
-/// `YYYY-MM-DD` of a UTC epoch-millisecond instant.
+/// `YYYY-MM-DD` of the camera's wall clock (ADR 0184 §1).
 ///
-/// **UTC, not local time**, and deliberately: a filename that depended on
-/// the machine's zone would give two names to one photograph depending on
-/// where it was renamed, and the same batch run twice on two machines
-/// would disagree. The same choice `format::capture_date` makes, for the
-/// same reason.
+/// **The photograph's own offset, never the machine's**, and deliberately: a
+/// filename that depended on the machine's zone would give two names to one
+/// photograph depending on where it was renamed, and the same batch run
+/// twice on two machines would disagree (ADR 0100). The camera's offset is a
+/// fact of the file and gives the same name everywhere.
 fn format_date(ms: i64) -> String {
     let (year, month, day, _, _, _) = utc_parts(ms);
     format!("{year:04}-{month:02}-{day:02}")
 }
 
-/// `HHMMSS` of the same instant, UTC.
+/// `HHMMSS` on the same clock.
 fn format_time(ms: i64) -> String {
     let (_, _, _, hour, minute, second) = utc_parts(ms);
     format!("{hour:02}{minute:02}{second:02}")
@@ -265,7 +265,7 @@ mod tests {
     /// The date is formatted from the instant, zero-padded, sortable.
     #[test]
     fn the_date_is_written_sortably() {
-        // UTC, so the assertion is exact and the same on every machine —
+        // No machine zone, so the assertion is exact and the same on every machine —
         // which is the property a filename needs (see `format_date`).
         let f = facts("x", Some(1_709_210_096_000), 1);
         assert_eq!(expand("{date}", &f).unwrap(), "2024-02-29");

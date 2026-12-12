@@ -1106,12 +1106,46 @@ export global Tr {
         }
         return @tr("{} would be described, {} without a position, {} with no town within 25 km.", changed, no-position, nothing-nearby);
     }
-    // The outcome of Library ▸ Synchronise Folder… (ADR 0177 §5).
-    public pure function sync-report(written: bool, missing: int, still: int, found: int, relinked: int, ambiguous: int, unreadable: int, new-files: int) -> string {
-        if (written) {
-            return @tr("{} marked missing, {} still missing, {} found again, {} relinked, {} with several copies, {} unreadable, {} new files not imported.", missing, still, found, relinked, ambiguous, unreadable, new-files);
+    // The outcome of Library ▸ Synchronise Folder… (ADR 0177 §5), one piece
+    // per kind of finding: Rust joins the ones that are not zero, because
+    // seven numbers of which six are zero hide the seventh.
+    public pure function sync-part(kind: string, n: int) -> string {
+        if (kind == "marked") {
+            return @tr("{} marked missing", n);
         }
-        return @tr("{} would be marked missing, {} still missing, {} would be found again, {} would be relinked, {} with several copies, {} unreadable, {} new files not imported.", missing, still, found, relinked, ambiguous, unreadable, new-files);
+        if (kind == "would-mark") {
+            return @tr("{} would be marked missing", n);
+        }
+        if (kind == "still") {
+            return @tr("{} still missing", n);
+        }
+        if (kind == "found") {
+            return @tr("{} found again", n);
+        }
+        if (kind == "would-find") {
+            return @tr("{} would be found again", n);
+        }
+        if (kind == "relinked") {
+            return @tr("{} relinked", n);
+        }
+        if (kind == "would-relink") {
+            return @tr("{} would be relinked", n);
+        }
+        if (kind == "ambiguous") {
+            return @tr("{} with several copies", n);
+        }
+        if (kind == "unreadable") {
+            return @tr("{} unreadable", n);
+        }
+        return @tr("{} new files not imported", n);
+    }
+    public pure function sync-nothing() -> string {
+        return @tr("Nothing changed: every photo of this folder is where the library expects it.");
+    }
+    // Opening a photograph whose file a synchronisation found gone
+    // (ADR 0182 §3).
+    public pure function photo-missing(filename: string) -> string {
+        return @tr("{} is missing from the disk. Its edits are kept: if the file was moved, synchronise a folder that holds both its old and its new place.", filename);
     }
     // The outcome of Library ▸ Import Keyword List… (ADR 0175 §2).
     public pure function keyword-list-imported(created: int, existing: int, synonyms: int, categories: int, skipped: int) -> string {

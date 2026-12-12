@@ -19,6 +19,9 @@ leyline-sdk.workspace = true
 # officially supported way to reach winit.
 slint = { workspace = true, features = ["unstable-winit-030"] }
 sys-locale.workspace = true
+# The machine's offset from UTC at a given instant (ADR 0184 §2). Already in
+# the tree through Slint.
+chrono.workspace = true
 directories.workspace = true
 # `preferences.json` (ADR 0078 §5) is the only struct Studio serialises
 # itself; everything else it stores goes through the SDK.

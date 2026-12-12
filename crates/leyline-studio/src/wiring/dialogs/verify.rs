@@ -36,7 +36,7 @@ pub(crate) fn show_export_history(app: &App, window: &StudioWindow, asset: Asset
     let rows: Vec<ExportRow> = records
         .iter()
         .map(|record| ExportRow {
-            when: SharedString::from(format::capture_date(record.exported_at)),
+            when: SharedString::from(format::library_moment(record.exported_at)),
             recipe: SharedString::from(recipe_line(&tr, record)),
             destination: SharedString::from(record.destination.as_str()),
         })
@@ -120,7 +120,7 @@ fn show_verdict(app: &App, window: &StudioWindow, path: &Path) {
     state.set_verify_when(SharedString::from(
         record
             .as_ref()
-            .map(|record| format::capture_date(record.exported_at))
+            .map(|record| format::library_moment(record.exported_at))
             .unwrap_or_default(),
     ));
     state.set_verify_recipe(SharedString::from(

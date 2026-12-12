@@ -94,3 +94,36 @@ fn details_work_without_metadata_and_report_missing_assets() {
         Err(LeylineError::AssetMissing(_))
     ));
 }
+
+/// ADR 0184 §1: two files of one shot, one stating its offset and one not,
+/// read the same time of day.
+#[test]
+fn the_wall_clock_is_the_cameras_whether_or_not_the_offset_is_known() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut catalog = Catalog::create(&dir.path().join("catalog.db"), "Clock").unwrap();
+    let folder = catalog.ensure_folder("Photos").unwrap();
+    // 2024-07-14 00:30 on the wall, at +02:00.
+    let wall = 1_720_917_000_000_i64;
+    let mut add = |name: &str, capture_date, capture_offset_minutes| {
+        let new = NewAsset {
+            folder,
+            filename: name.to_owned(),
+            extension: "jpg".to_owned(),
+            media_type: MediaType::Raw,
+            file_size: 1,
+            checksum: [name.len() as u8; 32],
+            width: None,
+            height: None,
+            capture_date,
+            capture_offset_minutes,
+        };
+        let asset = catalog.add_asset(&new, &Settings::default()).unwrap().asset;
+        catalog.asset_details(asset).unwrap().capture_wall_clock()
+    };
+    assert_eq!(add("raw.jpg", Some(wall), None), Some(wall));
+    assert_eq!(
+        add("stated.jpg", Some(wall - 120 * 60_000), Some(120)),
+        Some(wall)
+    );
+    assert_eq!(add("undated!.jpg", None, None), None);
+}

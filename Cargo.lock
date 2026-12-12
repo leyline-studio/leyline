@@ -3744,6 +3744,7 @@ name = "leyline-studio"
 version = "0.2.0"
 dependencies = [
  "cargo-packager-updater",
+ "chrono",
  "directories",
  "embed-resource",
  "image",

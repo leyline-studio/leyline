@@ -311,7 +311,7 @@ impl Library {
             let details = catalog.asset_details(asset)?;
             (
                 details.filename.clone(),
-                details.capture_date,
+                details.capture_wall_clock(),
                 catalog.companions_of(asset)?,
             )
         };

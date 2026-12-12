@@ -10,8 +10,21 @@ pub fn stars(rating: Option<u8>) -> String {
     "★".repeat(usize::from(rating.unwrap_or(0)))
 }
 
-/// A UTC capture instant as `YYYY-MM-DD HH:MM`.
-pub fn capture_date(epoch_ms: i64) -> String {
+/// A moment of the library — a revision committed, a file exported — as
+/// `YYYY-MM-DD HH:MM` on this machine's clock (ADR 0184 §2).
+pub fn library_moment(epoch_ms: i64) -> String {
+    let offset_ms = chrono::DateTime::from_timestamp_millis(epoch_ms).map_or(0, |instant| {
+        // The offset in force *then*: an export made in July reads on summer
+        // time in December.
+        let local = instant.with_timezone(&chrono::Local);
+        i64::from(chrono::Offset::fix(local.offset()).local_minus_utc()) * 1000
+    });
+    wall_clock(epoch_ms.saturating_add(offset_ms))
+}
+
+/// A wall clock already reduced to one number, as `YYYY-MM-DD HH:MM` — what
+/// `AssetDetails::capture_wall_clock` returns (ADR 0184 §1).
+pub fn wall_clock(epoch_ms: i64) -> String {
     let secs = epoch_ms.div_euclid(1000);
     let days = secs.div_euclid(86_400);
     let tod = secs.rem_euclid(86_400);
@@ -156,12 +169,26 @@ mod tests {
     }
 
     #[test]
-    fn formats_capture_dates_in_utc() {
-        assert_eq!(capture_date(0), "1970-01-01 00:00");
+    fn formats_a_wall_clock_without_moving_it() {
+        assert_eq!(wall_clock(0), "1970-01-01 00:00");
         // 2024-02-29 12:34:56 UTC — a leap day.
-        assert_eq!(capture_date(1_709_210_096_000), "2024-02-29 12:34");
+        assert_eq!(wall_clock(1_709_210_096_000), "2024-02-29 12:34");
         // Before the epoch.
-        assert_eq!(capture_date(-86_400_000), "1969-12-31 00:00");
+        assert_eq!(wall_clock(-86_400_000), "1969-12-31 00:00");
+    }
+
+    /// ADR 0184 §2, whatever zone the test runs in: the two ends of a year
+    /// each read on the offset in force that day.
+    #[test]
+    fn a_library_moment_reads_on_the_local_clock() {
+        for ms in [1_704_110_400_000_i64, 1_719_835_200_000] {
+            let expected = chrono::DateTime::from_timestamp_millis(ms)
+                .unwrap()
+                .with_timezone(&chrono::Local)
+                .format("%Y-%m-%d %H:%M")
+                .to_string();
+            assert_eq!(library_moment(ms), expected);
+        }
     }
 
     #[test]

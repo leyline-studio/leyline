@@ -6,7 +6,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use leyline_sdk::SyncOptions;
+use leyline_sdk::{SyncOptions, SyncReport};
 use slint::{ComponentHandle, Global, SharedString};
 
 use crate::app::{App, report_error};
@@ -14,8 +14,38 @@ use crate::ui::{DialogState, StudioWindow, Tr};
 use crate::wiring::folders::refresh_folders;
 use crate::wiring::grid::reload;
 
-fn count(n: usize) -> i32 {
-    i32::try_from(n).unwrap_or(i32::MAX)
+/// The report as one line, the findings that are zero left out.
+fn report_words(window: &StudioWindow, report: &SyncReport) -> SharedString {
+    let tr = Tr::get(window);
+    let (marked, found, relinked) = if report.written {
+        ("marked", "found", "relinked")
+    } else {
+        ("would-mark", "would-find", "would-relink")
+    };
+    let parts: Vec<String> = [
+        (marked, report.marked_missing.len()),
+        ("still", report.still_missing.len()),
+        (found, report.found_again.len()),
+        (relinked, report.relinked.len()),
+        ("ambiguous", report.ambiguous.len()),
+        ("unreadable", report.unreadable.len()),
+        ("new", report.new_files.len()),
+    ]
+    .into_iter()
+    .filter(|&(_, n)| n > 0)
+    .map(|(kind, n)| {
+        tr.invoke_sync_part(
+            SharedString::from(kind),
+            i32::try_from(n).unwrap_or(i32::MAX),
+        )
+        .to_string()
+    })
+    .collect();
+    if parts.is_empty() {
+        tr.invoke_sync_nothing()
+    } else {
+        SharedString::from(format!("{}.", parts.join(", ")))
+    }
 }
 
 pub(crate) fn wire_sync_folder(app: &Rc<RefCell<App>>, window: &StudioWindow) {
@@ -72,16 +102,7 @@ pub(crate) fn wire_sync_folder(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                     return;
                 }
             };
-            say(Tr::get(&window).invoke_sync_report(
-                report.written,
-                count(report.marked_missing.len()),
-                count(report.still_missing.len()),
-                count(report.found_again.len()),
-                count(report.relinked.len()),
-                count(report.ambiguous.len()),
-                count(report.unreadable.len()),
-                count(report.new_files.len()),
-            ));
+            say(report_words(&window, &report));
             if report.written {
                 // Counts leave missing photos out, and a relink can create a
                 // folder: the sidebar and the grid are both stale.

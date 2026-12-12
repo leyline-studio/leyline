@@ -38,7 +38,7 @@ pub(super) fn wire_session(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                 }
                 Err(error) => {
                     app.develop = None;
-                    report_error(&window, &error);
+                    super::report_unopened(&app, &window, asset, &filename, &error);
                 }
             }
         });

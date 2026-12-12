@@ -31,7 +31,7 @@ use crate::app::{App, report_error};
 use crate::develop;
 use crate::format;
 use crate::models::{CURVE_CANVAS_SIZE, dev_model};
-use crate::ui::{CurveMarker, DevelopState, HistoryRow, MaskState, StudioWindow, Tr};
+use crate::ui::{CurveMarker, DevelopState, HistoryRow, LibraryState, MaskState, StudioWindow, Tr};
 use leyline_sdk::{AssetId, PreviewKind, VersionId};
 use slint::{Global, ModelRc, SharedString, VecModel};
 
@@ -376,7 +376,7 @@ fn history_rows(app: &App, window: &StudioWindow) -> Vec<HistoryRow> {
             };
             HistoryRow {
                 what,
-                when: SharedString::from(format::capture_date(row.created_at)),
+                when: SharedString::from(format::library_moment(row.created_at)),
             }
         })
         .collect()
@@ -525,8 +525,29 @@ pub(crate) fn enter_develop_for(
         }
         Err(error) => {
             app.develop = None;
-            report_error(window, &error);
+            report_unopened(app, window, asset, &filename, &error);
         }
+    }
+}
+
+/// Says why a photograph did not open. One whose file a synchronisation
+/// found gone gets the sentence that says what to do about it, in place of
+/// the decoder's (ADR 0182 §3).
+///
+/// Asked after the failure and not before it: a file put back since the last
+/// synchronisation opens, marked or not.
+pub(super) fn report_unopened(
+    app: &App,
+    window: &StudioWindow,
+    asset: AssetId,
+    filename: &str,
+    error: &str,
+) {
+    if app.library.catalog().is_missing(asset).unwrap_or(false) {
+        LibraryState::get(window)
+            .set_status_line(Tr::get(window).invoke_photo_missing(SharedString::from(filename)));
+    } else {
+        report_error(window, error);
     }
 }
 

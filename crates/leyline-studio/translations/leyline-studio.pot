@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 21:08+0000\n"
+"POT-Creation-Date: 2026-12-12 21:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3627,17 +3627,17 @@ msgctxt "VersionsPanel"
 msgid "Versions"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop_states.slint:46
+#: crates/leyline-studio/ui/panels/develop_states.slint:52
 msgctxt "VersionsPanel"
 msgid "New Version"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop_states.slint:60
+#: crates/leyline-studio/ui/panels/develop_states.slint:66
 msgctxt "HistoryPanel"
 msgid "History"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop_states.slint:88
+#: crates/leyline-studio/ui/panels/develop_states.slint:94
 msgctxt "HistoryPanel"
 msgid "{} (current)"
 msgstr ""
@@ -5449,44 +5449,92 @@ msgid ""
 "{} would be described, {} without a position, {} with no town within 25 km."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1112
-msgctxt "Tr"
-msgid ""
-"{} marked missing, {} still missing, {} found again, {} relinked, {} with "
-"several copies, {} unreadable, {} new files not imported."
-msgstr ""
-
 #: crates/leyline-studio/ui/types.slint:1114
 msgctxt "Tr"
-msgid ""
-"{} would be marked missing, {} still missing, {} would be found again, {} "
-"would be relinked, {} with several copies, {} unreadable, {} new files not "
-"imported."
+msgid "{} marked missing"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1118
+#: crates/leyline-studio/ui/types.slint:1117
+msgctxt "Tr"
+msgid "{} would be marked missing"
+msgstr ""
+
+#: crates/leyline-studio/ui/types.slint:1120
+msgctxt "Tr"
+msgid "{} still missing"
+msgstr ""
+
+#: crates/leyline-studio/ui/types.slint:1123
+msgctxt "Tr"
+msgid "{} found again"
+msgstr ""
+
+#: crates/leyline-studio/ui/types.slint:1126
+msgctxt "Tr"
+msgid "{} would be found again"
+msgstr ""
+
+#: crates/leyline-studio/ui/types.slint:1129
+msgctxt "Tr"
+msgid "{} relinked"
+msgstr ""
+
+#: crates/leyline-studio/ui/types.slint:1132
+msgctxt "Tr"
+msgid "{} would be relinked"
+msgstr ""
+
+#: crates/leyline-studio/ui/types.slint:1135
+msgctxt "Tr"
+msgid "{} with several copies"
+msgstr ""
+
+#: crates/leyline-studio/ui/types.slint:1138
+msgctxt "Tr"
+msgid "{} unreadable"
+msgstr ""
+
+#: crates/leyline-studio/ui/types.slint:1140
+msgctxt "Tr"
+msgid "{} new files not imported"
+msgstr ""
+
+#: crates/leyline-studio/ui/types.slint:1143
+msgctxt "Tr"
+msgid ""
+"Nothing changed: every photo of this folder is where the library expects it."
+msgstr ""
+
+#: crates/leyline-studio/ui/types.slint:1148
+msgctxt "Tr"
+msgid ""
+"{} is missing from the disk. Its edits are kept: if the file was moved, "
+"synchronise a folder that holds both its old and its new place."
+msgstr ""
+
+#: crates/leyline-studio/ui/types.slint:1152
 msgctxt "Tr"
 msgid ""
 "Keyword list: {} created, {} already there, {} synonyms skipped, {} "
 "bracketed keywords made ordinary, {} lines skipped."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1121
+#: crates/leyline-studio/ui/types.slint:1155
 msgctxt "Tr"
 msgid "{} keywords written to {}."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1124
+#: crates/leyline-studio/ui/types.slint:1158
 msgctxt "Tr"
 msgid "Error: {}"
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1127
+#: crates/leyline-studio/ui/types.slint:1161
 msgctxt "Tr"
 msgid "Select a collection in the sidebar first."
 msgstr ""
 
-#: crates/leyline-studio/ui/types.slint:1130
+#: crates/leyline-studio/ui/types.slint:1164
 msgctxt "Tr"
 msgid "Preset saved."
 msgstr ""

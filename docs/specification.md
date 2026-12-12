@@ -94,6 +94,7 @@ These features were scoped as post-V1 candidates in [`v2-scope.md`](v2-scope.md)
 | A portable install: `portable.txt` beside the program keeps configuration and cache in `Leyline Data/` next to it | [ADR 0181](adr/0181-a-portable-install.md) |
 | A photo a synchronisation found gone says *missing* in the grid, and one filter lists them alone | [ADR 0182](adr/0182-a-missing-photograph-seen-and-found.md) |
 | Each version says how it differs from the one shown; `leyline diff` gives both values for any two develop states | [ADR 0183](adr/0183-what-differs-between-two-versions.md) |
+| Capture times are shown and named on the camera's clock, library events on the machine's | [ADR 0184](adr/0184-the-clock-a-date-is-shown-on.md) |
 
 Masked local adjustments and their range masks have been exposed in all three clients since [ADR 0049](adr/0049-local-adjustments-clients.md): drawing tools and an editor in Studio, the stored `LocalAdjustment` JSON payload in the CLI. What ADR 0049 left out of scope: the overlay of the coverage the engine computes (the "red mask") is **delivered** ([ADR 0071](adr/0071-mask-overlay.md)); the range eyedropper ([ADR 0093](adr/0093-range-mask-eyedropper.md)) and the drag handles on a geometry already drawn ([ADR 0097](adr/0097-mask-geometry-handles.md)) are **delivered** too: nothing of ADR 0049 remains out of scope.
 
