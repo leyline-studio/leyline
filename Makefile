@@ -15,7 +15,7 @@
 export PATH := $(HOME)/.cargo/bin:$(PATH)
 
 .DEFAULT_GOAL := help
-.PHONY: help check fmt fmt-check lint test test-raw bench golden golden-bless \
+.PHONY: help check target-size fmt fmt-check lint test test-raw bench golden golden-bless \
         run cli i18n windows appimage dmg release-manifest release publish clean
 
 help: ## List the available targets
@@ -25,7 +25,20 @@ help: ## List the available targets
 
 # --- the pre-commit gate ----------------------------------------------------
 
-check: fmt-check lint test ## Everything that must pass before a commit
+check: target-size fmt-check lint test ## Everything that must pass before a commit
+
+# Cargo adds an artefact for every changed source, dependency or flag and never
+# removes the one it replaces. Said out loud past this size, never emptied
+# here: what to delete, and when, is the developer's call.
+TARGET_WARN_GB ?= 40
+target-size: ## Warn when the build directory has outgrown TARGET_WARN_GB
+	@dir="$${CARGO_TARGET_DIR:-target}"; \
+	if [ -d "$$dir" ]; then \
+		size=$$(du -sk "$$dir" | cut -f1); \
+		if [ "$$size" -gt $$(( $(TARGET_WARN_GB) * 1048576 )) ]; then \
+			echo "warning: $$dir holds $$(( size / 1048576 )) GB, over $(TARGET_WARN_GB): run 'cargo clean' to empty it"; \
+		fi; \
+	fi
 
 fmt: ## Format the workspace
 	cargo fmt --all

@@ -103,6 +103,17 @@ missing_docs = "warn"
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
 
+# Line numbers in a backtrace, and no more: with Cargo's default of full debug
+# information one Studio test binary weighs 1.2 GB, and since Cargo never
+# deletes an artefact it has replaced, a `target/` reached 606 GB in five
+# months. Dependencies carry none at all. To step through code in a debugger:
+# `CARGO_PROFILE_DEV_DEBUG=full cargo build`.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
 # `overflow-checks` and `debug-assertions` default to off in release, same as
 # every other Cargo project — spelled out here so that's a decision, not an
 # accident. The develop pipeline's per-pixel loops (process1-5) are the
