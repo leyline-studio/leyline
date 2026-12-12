@@ -5195,3 +5195,39 @@ msgstr "{} positions placées retirées. Les positions enregistrées par l'appar
 msgctxt "Tr"
 msgid "Choose a GPX file first."
 msgstr "Choisissez d'abord un fichier GPX."
+
+msgctxt "MenuBar"
+msgid "Synchronise Folder…"
+msgstr "Synchroniser le dossier…"
+
+msgctxt "SyncFolderDialog"
+msgid "Synchronise “{}”"
+msgstr "Synchroniser « {} »"
+
+msgctxt "SyncFolderDialog"
+msgid "Marks photos whose file is gone as missing, and clears the mark when the file is back. A file moved within this folder is found by its contents and linked again. New files are counted, not imported."
+msgstr "Marque comme manquantes les photos dont le fichier a disparu, et retire la marque quand le fichier revient. Un fichier déplacé dans ce dossier est reconnu à son contenu et relié de nouveau. Les nouveaux fichiers sont comptés, pas importés."
+
+msgctxt "SyncFolderDialog"
+msgid "No photo is removed from the library and no file is touched: a missing photo keeps its edits, ratings and keywords."
+msgstr "Aucune photo n'est retirée de la bibliothèque et aucun fichier n'est modifié : une photo manquante garde ses retouches, ses notes et ses mots-clés."
+
+msgctxt "SyncFolderDialog"
+msgid "Close"
+msgstr "Fermer"
+
+msgctxt "SyncFolderDialog"
+msgid "Preview"
+msgstr "Aperçu"
+
+msgctxt "SyncFolderDialog"
+msgid "Synchronise"
+msgstr "Synchroniser"
+
+msgctxt "Tr"
+msgid "{} marked missing, {} still missing, {} found again, {} relinked, {} with several copies, {} unreadable, {} new files not imported."
+msgstr "{} marquées manquantes, {} toujours manquantes, {} retrouvées, {} reliées, {} en plusieurs exemplaires, {} illisibles, {} nouveaux fichiers non importés."
+
+msgctxt "Tr"
+msgid "{} would be marked missing, {} still missing, {} would be found again, {} would be relinked, {} with several copies, {} unreadable, {} new files not imported."
+msgstr "{} seraient marquées manquantes, {} toujours manquantes, {} seraient retrouvées, {} seraient reliées, {} en plusieurs exemplaires, {} illisibles, {} nouveaux fichiers non importés."

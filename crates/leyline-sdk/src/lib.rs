@@ -31,6 +31,10 @@ pub use leyline_core::{
 
 /// GPX tracks, for geotagging (ADR 0176).
 pub use leyline_engine::gpx;
+/// Synchronising a folder with the disk (ADR 0177).
+pub use leyline_engine::{
+    AmbiguousMatch, RelinkedFile, SyncOptions, SyncReport, SyncedFile, UnreadableFile,
+};
 pub use leyline_engine::{
     AutoTone, CatalogRead, CatalogWrite, ContactSheetRecipe, ContactSheetReport,
     ContactSheetRequest, CullEntry, CullOptions, CullProposal, DEFAULT_AMEND_WINDOW,

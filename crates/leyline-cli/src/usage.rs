@@ -15,6 +15,12 @@ Usage:
                                     folder's marker agrees
   leyline root-forget <library> <uuid>
                                     refused while it still holds photographs
+  leyline sync <library> <folder> [--write]
+                                    marks photographs whose file is gone as
+                                    missing, clears the mark when it is back,
+                                    relinks a moved file by its bytes; reports
+                                    new files without importing them; a dry
+                                    run without --write (ADR 0177)
   leyline import <library> <source> [--reference] [--flat] [--no-pair]
                                     [--thumbnails] [--only <name>]...
                                     --only, repeatable, imports only those

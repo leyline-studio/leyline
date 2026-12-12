@@ -94,6 +94,9 @@ pub use leyline_preview::Rgb8;
 /// [ADR 0086]: https://github.com/leyline-studio/leyline/blob/main/docs/adr/0086-decoder-in-the-promise.md
 pub use leyline_raw::decoder_version;
 pub use library::{
+    AmbiguousMatch, RelinkedFile, SyncOptions, SyncReport, SyncedFile, UnreadableFile,
+};
+pub use library::{
     CatalogRead, CatalogWrite, GeotagOptions, GeotagOutcome, GeotagReport, ImportedCameraProfile,
     ImportedLut, KeywordListImport, Library, RemovalReport, RootStatus, SoftProof,
 };

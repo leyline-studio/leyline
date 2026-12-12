@@ -18,6 +18,7 @@ import { Frame, Theme } from "../theme.slint";
 import { CollectionState } from "../state/collection.slint";
 import { DevelopState } from "../state/develop.slint";
 import { DialogState } from "../state/dialog.slint";
+import { FolderState } from "../state/folder.slint";
 import { FilterState } from "../state/filter.slint";
 import { GridState } from "../state/grid.slint";
 import { KeywordState } from "../state/keyword.slint";
@@ -322,6 +323,16 @@ export component MenuBar inherits Rectangle {
                 activated => {
                     LibraryState.pair-library();
                     root.open-menu = "";
+                }
+            }
+            // What changed on disk behind the library's back (ADR 0177):
+            // the folder the grid is filtered to, never the whole library.
+            MenuRow {
+                title: @tr("Synchronise Folder…");
+                enabled: FolderState.active-folder >= 0;
+                activated => {
+                    root.open-menu = "";
+                    DialogState.open-sync-folder();
                 }
             }
             MenuSep { }

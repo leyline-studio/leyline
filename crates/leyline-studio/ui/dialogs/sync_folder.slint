@@ -1,0 +1,57 @@
+// Library ▸ Synchronise Folder… (ADR 0177 §6): what changed on disk under
+// the folder the grid is filtered to. Preview first, then synchronise; the
+// result line under the dialog says what happened.
+//
+// One of the dialogs hosted by `panels/dialogs.slint` (ADR 0045 §3).
+
+import { Theme } from "../theme.slint";
+import { DialogState } from "../state/dialog.slint";
+import { FilterChip } from "../widgets/controls.slint";
+
+export component SyncFolderDialog inherits VerticalLayout {
+    spacing: 12px;
+    Text {
+        text: @tr("Synchronise “{}”", DialogState.sync-folder-name);
+        color: Theme.text;
+        font-size: 15px;
+        font-weight: 600;
+    }
+    Text {
+        text: @tr("Marks photos whose file is gone as missing, and clears the mark when the file is back. A file moved within this folder is found by its contents and linked again. New files are counted, not imported.");
+        color: Theme.text-dim;
+        font-size: 12px;
+        wrap: word-wrap;
+    }
+    Text {
+        // ADR 0177 §5: nothing is ever removed from the catalog.
+        text: @tr("No photo is removed from the library and no file is touched: a missing photo keeps its edits, ratings and keywords.");
+        color: Theme.text-dim;
+        font-size: 11px;
+        wrap: word-wrap;
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: end;
+        FilterChip {
+            text: @tr("Close");
+            active: false;
+            clicked => {
+                DialogState.dialog = "";
+            }
+        }
+        FilterChip {
+            text: @tr("Preview");
+            active: false;
+            clicked => {
+                DialogState.run-sync-folder(false);
+            }
+        }
+        FilterChip {
+            text: @tr("Synchronise");
+            active: true;
+            clicked => {
+                DialogState.run-sync-folder(true);
+            }
+        }
+    }
+}

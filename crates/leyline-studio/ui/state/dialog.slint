@@ -238,6 +238,12 @@ export global DialogState {
     // `true` writes; `false` only reports (ADR 0176 §5).
     callback run-geotag(bool);
     callback clear-positions();
+    // Library ▸ Synchronise Folder… (ADR 0177 §6), on the folder the grid is
+    // filtered to. Rust fills the name when it opens the dialog.
+    in property <string> sync-folder-name: "";
+    callback open-sync-folder();
+    // `true` writes; `false` only reports (ADR 0177 §5).
+    callback run-sync-folder(bool);
     callback open-rename();
     callback run-rename(string);
     // Pick a folder and add it as a root, or tell the library where a root

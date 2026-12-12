@@ -144,7 +144,7 @@ pub fn import_files<F: Into<Flow>>(
 }
 
 /// Why one file was left aside. Every per-file error becomes a skip.
-pub(crate) struct Skip(String);
+pub(crate) struct Skip(pub(crate) String);
 
 impl From<LeylineError> for Skip {
     fn from(error: LeylineError) -> Skip {
@@ -442,7 +442,7 @@ fn copy_into_photos(
 /// Longest path first, so a root nested inside another — an archive folder
 /// that also sits under the library root — claims its own files rather than
 /// having the outer root claim them.
-fn referenceable_roots(catalog: &Catalog, library_root: &Path) -> Vec<(i64, PathBuf)> {
+pub(crate) fn referenceable_roots(catalog: &Catalog, library_root: &Path) -> Vec<(i64, PathBuf)> {
     let hints = crate::roots::read_hints(library_root);
     let mut roots: Vec<(i64, PathBuf)> = catalog
         .roots()
@@ -469,7 +469,7 @@ fn referenceable_roots(catalog: &Catalog, library_root: &Path) -> Vec<(i64, Path
 /// skipped, with a message — because **a root is created by an explicit
 /// gesture, never by importing** (§6). Copy mode remains the answer for a
 /// card offload.
-fn reference_in_place(
+pub(crate) fn reference_in_place(
     roots: &[(i64, PathBuf)],
     file: &Path,
 ) -> std::result::Result<(i64, String), Skip> {

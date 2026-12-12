@@ -1514,3 +1514,37 @@ fn collections_are_created_filled_listed_moved_and_deleted() {
     let listing = stdout(&run(&["ls", &root]));
     assert!(listing.contains("1 version(s)"), "{listing}");
 }
+
+/// ADR 0177: a moved photograph is found by its bytes, a dry run first.
+#[test]
+fn sync_relinks_a_moved_file_and_writes_only_when_asked() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = library_with_a_photo(&dir);
+    let photos = Path::new(&root).join("Photos");
+    let original = photos.join("photo.png");
+    assert!(original.exists(), "the import copies into Photos/");
+    std::fs::create_dir_all(photos.join("Moved")).unwrap();
+    std::fs::rename(&original, photos.join("Moved/photo.png")).unwrap();
+    let folder = photos.to_str().unwrap();
+
+    let out = run(&["sync", &root, folder]);
+    assert!(out.status.success(), "{}", stderr(&out));
+    let text = stdout(&out);
+    assert!(
+        text.contains("moved\tPhotos/photo.png\tPhotos/Moved/photo.png"),
+        "{text}"
+    );
+    assert!(text.contains("1 would be relinked"), "{text}");
+    assert!(text.contains("dry run"), "{text}");
+
+    let out = run(&["sync", &root, folder, "--write"]);
+    assert!(stdout(&out).contains("1 relinked"), "{}", stdout(&out));
+
+    let out = run(&["sync", &root, folder]);
+    assert!(
+        stdout(&out).contains("0 would be marked missing"),
+        "{}",
+        stdout(&out)
+    );
+    assert!(!stdout(&out).contains("moved"), "{}", stdout(&out));
+}

@@ -419,6 +419,17 @@ unconditionally would produce `/IMG_0001.CR2` — an absolute path, refused by
 
 No `relative_path` column exists in `assets`.
 
+## A missing file
+
+`is_missing` is set only by synchronising a folder
+([ADR 0177](adr/0177-synchronising-a-folder.md)): the file system said *not
+found* for a file under a root that was online. It is cleared when the file is
+back, or when its bytes are found at another path under the same folder, in
+which case `folder_id` and `filename` follow. An offline root never sets it
+([ADR 0085](adr/0085-named-roots.md) §5), and a missing photograph keeps
+everything: nothing is deleted because a file is gone. Folder counts (§8)
+leave missing photographs out.
+
 That makes any desynchronisation impossible when a folder is renamed or moved.
 
 The `UNIQUE(folder_id, filename)` constraint guarantees that the same file cannot be referenced twice.

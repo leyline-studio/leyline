@@ -15,6 +15,7 @@ pub(crate) mod rename;
 pub(crate) mod report;
 pub(crate) mod roots;
 pub(crate) mod screen_profile;
+pub(crate) mod sync_folder;
 pub(crate) mod tether;
 pub(crate) mod verify;
 pub(crate) mod watch;
@@ -30,6 +31,7 @@ pub(crate) fn wire_dialogs(app: &Rc<RefCell<App>>, window: &StudioWindow) {
     import::wire_import(app, window);
     export::wire_export(app, window);
     geotag::wire_geotag(app, window);
+    sync_folder::wire_sync_folder(app, window);
     print::wire_print(app, window);
     contact_sheet::wire_contact_sheet(app, window);
     tether::wire_tether(app, window);

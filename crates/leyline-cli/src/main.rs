@@ -43,6 +43,7 @@ mod keywords;
 mod library;
 mod presets;
 mod print;
+mod sync;
 mod usage;
 
 use assist::*;
@@ -55,6 +56,7 @@ use keywords::*;
 use library::*;
 use presets::*;
 use print::*;
+use sync::*;
 use usage::USAGE;
 
 /// Restores the default disposition of `SIGPIPE`.
@@ -130,6 +132,7 @@ fn run(args: &[String]) -> Result<(), String> {
         Some("root-add") => root_add(&args[1..]),
         Some("root-locate") => root_locate(&args[1..]),
         Some("root-forget") => root_forget(&args[1..]),
+        Some("sync") => sync(&args[1..]),
         Some("exports") => exports(&args[1..]),
         Some("collections") => collections(&args[1..]),
         Some("collection-create") => collection_create(&args[1..]),

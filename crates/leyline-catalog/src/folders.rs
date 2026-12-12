@@ -58,6 +58,9 @@ pub struct FolderNode {
     /// library root's own row**, which exists as soon as a photograph sits
     /// directly under the root rather than in a subfolder (§8).
     pub relative_path: String,
+    /// The root this folder sits in, which its path is relative to
+    /// (ADR 0085 §3).
+    pub root: i64,
     /// Photos **directly** in this folder, missing ones excluded — the count
     /// a folder row shows next to its name, which answers "is there anything
     /// in there" rather than "how big is this subtree".
@@ -74,7 +77,7 @@ impl Catalog {
         let mut stmt = self
             .conn
             .prepare_cached(
-                "SELECT f.id, f.parent_id, f.relative_path, COUNT(a.id) AS photo_count
+                "SELECT f.id, f.parent_id, f.relative_path, f.root_id, COUNT(a.id) AS photo_count
                  FROM folders f
                  LEFT JOIN assets a ON a.folder_id = f.id AND a.is_missing = 0
                  GROUP BY f.id
@@ -87,6 +90,7 @@ impl Catalog {
                     folder: FolderId::new(row.get::<_, i64>("id")?),
                     parent: row.get::<_, Option<i64>>("parent_id")?.map(FolderId::new),
                     relative_path: row.get::<_, String>("relative_path")?,
+                    root: row.get::<_, i64>("root_id")?,
                     photo_count: row
                         .get::<_, i64>("photo_count")?
                         .try_into()

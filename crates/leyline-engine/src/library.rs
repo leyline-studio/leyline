@@ -67,6 +67,8 @@ pub use keyword_list::KeywordListImport;
 mod map;
 mod output;
 mod preview;
+mod sync;
+pub use sync::{AmbiguousMatch, RelinkedFile, SyncOptions, SyncReport, SyncedFile, UnreadableFile};
 
 /// Decoded images kept in memory for preview renders. Two covers the
 /// develop loop (the edited asset, at worst in two size classes) while

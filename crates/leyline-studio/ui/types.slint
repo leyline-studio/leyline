@@ -1092,6 +1092,13 @@ export global Tr {
     public pure function positions-cleared(n: int) -> string {
         return @tr("{} placed positions removed. Positions recorded by the camera are kept.", n);
     }
+    // The outcome of Library ▸ Synchronise Folder… (ADR 0177 §5).
+    public pure function sync-report(written: bool, missing: int, still: int, found: int, relinked: int, ambiguous: int, unreadable: int, new-files: int) -> string {
+        if (written) {
+            return @tr("{} marked missing, {} still missing, {} found again, {} relinked, {} with several copies, {} unreadable, {} new files not imported.", missing, still, found, relinked, ambiguous, unreadable, new-files);
+        }
+        return @tr("{} would be marked missing, {} still missing, {} would be found again, {} would be relinked, {} with several copies, {} unreadable, {} new files not imported.", missing, still, found, relinked, ambiguous, unreadable, new-files);
+    }
     // The outcome of Library ▸ Import Keyword List… (ADR 0175 §2).
     public pure function keyword-list-imported(created: int, existing: int, synonyms: int, categories: int, skipped: int) -> string {
         return @tr("Keyword list: {} created, {} already there, {} synonyms skipped, {} bracketed keywords made ordinary, {} lines skipped.", created, existing, synonyms, categories, skipped);

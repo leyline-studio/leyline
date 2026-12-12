@@ -41,6 +41,7 @@ mod prints;
 mod revisions;
 mod roots;
 mod search;
+mod sync;
 mod tree;
 mod versions;
 
@@ -66,6 +67,7 @@ pub use previews::{NewPreview, PreviewRow};
 pub use prints::PrintPreset;
 pub use revisions::{Amendment, RevisionRow};
 pub use roots::{LIBRARY_ROOT, Root};
+pub use sync::TrackedFile;
 pub use versions::VersionInfo;
 
 use std::path::Path;
