@@ -9,7 +9,7 @@ repository.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-directories.workspace = true
+leyline-core.workspace = true
 image.workspace = true
 tempfile.workspace = true
 serde.workspace = true

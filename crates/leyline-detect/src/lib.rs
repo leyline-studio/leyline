@@ -175,8 +175,7 @@ impl DetectorSource {
 /// the directory `recent_libraries.json` already occupies, for that same
 /// reason.
 pub fn manifests_dir() -> Option<PathBuf> {
-    let dirs = directories::ProjectDirs::from("", "", "Leyline")?;
-    Some(dirs.config_dir().join("detectors"))
+    Some(leyline_core::app_dirs::config_dir()?.join("detectors"))
 }
 
 /// Every usable detector installed for this user, sorted by identifier.

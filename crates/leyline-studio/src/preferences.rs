@@ -267,9 +267,9 @@ pub(crate) fn background_colour(name: Option<&str>, default_name: &str) -> &'sta
 /// the `detectors/` directory, in the per-user config directory
 /// (ADR 0078 §5). Third occupant, no new convention.
 pub(crate) fn preferences_path() -> Result<PathBuf, String> {
-    let dirs = directories::ProjectDirs::from("", "", "Leyline")
+    let dir = leyline_sdk::app_dirs::config_dir()
         .ok_or_else(|| "cannot determine the user's config directory".to_owned())?;
-    Ok(dirs.config_dir().join("preferences.json"))
+    Ok(dir.join("preferences.json"))
 }
 
 /// Reads the preferences, tolerating everything: a first launch (no file),

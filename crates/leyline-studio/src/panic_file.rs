@@ -35,7 +35,7 @@ pub(crate) fn build_details() -> String {
 /// Where the file lives, or `None` when no config directory can be resolved —
 /// in which case the panic is still printed to stderr, and nothing else.
 pub(crate) fn last_panic_path() -> Option<PathBuf> {
-    directories::ProjectDirs::from("", "", "Leyline").map(|dirs| dirs.config_dir().join(FILE_NAME))
+    leyline_sdk::app_dirs::config_dir().map(|dir| dir.join(FILE_NAME))
 }
 
 /// The file a previous session left behind, if there is one: what the notice

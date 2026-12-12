@@ -34,8 +34,7 @@ pub(crate) fn page(tag: &str) -> (&'static str, &'static str) {
 /// of something the binary already holds and deleting it costs nothing —
 /// the next Help ▸ User Guide writes it again.
 fn cache_dir() -> PathBuf {
-    directories::ProjectDirs::from("", "", "Leyline")
-        .map_or_else(std::env::temp_dir, |dirs| dirs.cache_dir().to_path_buf())
+    leyline_sdk::app_dirs::cache_dir().unwrap_or_else(std::env::temp_dir)
 }
 
 /// Writes the guide for `tag` into `dir` and returns its path.

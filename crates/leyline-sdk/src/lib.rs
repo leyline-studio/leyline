@@ -29,6 +29,8 @@ pub use leyline_core::{
     Vignette, WHITE_BALANCE_PRESETS, WhiteBalance, WhiteBalancePreset,
 };
 
+/// Where Leyline keeps what lives outside any library (ADR 0181).
+pub use leyline_core::app_dirs;
 /// GPX tracks, for geotagging (ADR 0176).
 pub use leyline_engine::gpx;
 /// Place names from a position, offline (ADR 0179).

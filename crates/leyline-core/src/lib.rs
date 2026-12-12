@@ -16,6 +16,7 @@
 )]
 #![forbid(unsafe_code)]
 
+pub mod app_dirs;
 mod error;
 mod id;
 mod origin;

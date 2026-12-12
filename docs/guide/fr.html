@@ -235,7 +235,15 @@ aux coins de l'histogramme (et <kbd>J</kbd>) montrent ce qui est écrêté.</p>
 
 <h2 id="organiser">6. Organiser et retrouver</h2>
 
-<p><strong>Dossiers</strong> : ce que le disque contient, tel quel.</p>
+<p><strong>Dossiers</strong> : ce que le disque contient, tel quel. Un clic
+droit sur un dossier lui donne une <em>Étiquette de couleur</em>, une note pour
+vous (à trier, livré…) qui ne change rien sur le disque ni aux photos qu'il
+contient. Quand des fichiers ont été déplacés ou supprimés hors de Leyline,
+sélectionnez le dossier puis <em>Bibliothèque ▸ Synchroniser le dossier…</em> :
+une photo dont le fichier a disparu est marquée manquante (jamais retirée, ses
+retouches sont gardées), un fichier déplacé dans le dossier est retrouvé à son
+contenu, et les nouveaux fichiers sont comptés, à importer vous-même.
+<em>Aperçu</em> montre ce qui changerait avant <em>Synchroniser</em>.</p>
 
 <p><strong>Collections</strong> : des regroupements que vous faites.
 <kbd>Ctrl</kbd>+<kbd>N</kbd> en crée une ; <kbd>B</kbd> ajoute la sélection,
@@ -264,7 +272,11 @@ boîtier sans GPS peut quand même y placer ses photos : sélectionnez-les, puis
 un téléphone ou une montre. Donnez le décalage de l'horloge de l'appareil
 (<code>+02:00</code>) quand les fichiers n'ont pas de fuseau, et passez par
 <em>Aperçu</em> avant <em>Placer</em>. Les positions enregistrées par l'appareil
-sont conservées ; <em>Effacer les positions GPX</em> les fait revenir.</p>
+sont conservées ; <em>Effacer les positions GPX</em> les fait revenir.
+<em>Photo ▸ Remplir les lieux depuis la position…</em> écrit ensuite la ville,
+la région et le pays de la sélection à partir de ces positions : la localité la
+plus proche dans un rayon de 25 km, cherchée sur cet ordinateur (GeoNames).
+Seuls les champs vides sont remplis, sauf si vous demandez de les remplacer.</p>
 
 <h2 id="quand-ca-cloche">7. Quand quelque chose cloche</h2>
 
@@ -303,6 +315,11 @@ qu'une version existe. Rien de vous ni de vos photos n'est transmis, et une mise
   <tr><td>Aperçus</td><td><code>&lt;bibliothèque&gt;/Cache/</code> — effaçable, se régénère</td></tr>
   <tr><td>Préférences</td><td>le dossier de configuration de votre système</td></tr>
 </table>
+
+<p>Pour lancer Leyline depuis une clé USB, posez un fichier vide nommé
+<code>portable.txt</code> à côté du programme (à côté de l'AppImage sous
+Linux) : préférences, processeurs et détecteurs vivent alors dans un dossier
+<code>Leyline Data</code> à côté de lui et voyagent avec lui.</p>
 
 <h2 id="clavier">8. Le clavier</h2>
 

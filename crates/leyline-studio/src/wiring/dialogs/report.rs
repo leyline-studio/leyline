@@ -105,10 +105,7 @@ fn show_attachments(app: &App, window: &StudioWindow) {
 fn report_dir(stamp: &str) -> PathBuf {
     let base = directories::UserDirs::new()
         .and_then(|dirs| dirs.document_dir().map(Path::to_path_buf))
-        .or_else(|| {
-            directories::ProjectDirs::from("", "", "Leyline")
-                .map(|dirs| dirs.config_dir().to_path_buf())
-        })
+        .or_else(leyline_sdk::app_dirs::config_dir)
         .unwrap_or_else(std::env::temp_dir);
     base.join("Leyline Reports").join(stamp)
 }

@@ -3548,9 +3548,11 @@ dependencies = [
 name = "leyline-core"
 version = "0.2.0"
 dependencies = [
+ "directories",
  "proptest",
  "serde",
  "serde_json",
+ "tempfile",
  "thiserror 2.0.18",
 ]
 
@@ -3565,8 +3567,8 @@ dependencies = [
 name = "leyline-derive"
 version = "0.2.0"
 dependencies = [
- "directories",
  "image",
+ "leyline-core",
  "serde",
  "serde_json",
  "tempfile",
@@ -3577,8 +3579,8 @@ dependencies = [
 name = "leyline-detect"
 version = "0.2.0"
 dependencies = [
- "directories",
  "image",
+ "leyline-core",
  "serde",
  "serde_json",
  "tempfile",

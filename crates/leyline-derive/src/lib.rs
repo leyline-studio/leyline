@@ -212,8 +212,7 @@ impl ProcessorSource {
 /// rule.
 #[must_use]
 pub fn manifests_dir() -> Option<PathBuf> {
-    let dirs = directories::ProjectDirs::from("", "", "Leyline")?;
-    Some(dirs.config_dir().join("processors"))
+    Some(leyline_core::app_dirs::config_dir()?.join("processors"))
 }
 
 /// Every usable processor installed for this user, sorted by identifier.

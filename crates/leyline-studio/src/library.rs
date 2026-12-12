@@ -60,9 +60,9 @@ pub(crate) fn open_or_create_library(root: &Path) -> Result<Library, String> {
 /// `docs/catalog.md` §37 — it must not gain a side file recording other
 /// libraries' locations).
 pub(crate) fn recent_libraries_path() -> Result<PathBuf, String> {
-    let dirs = directories::ProjectDirs::from("", "", "Leyline")
+    let dir = leyline_sdk::app_dirs::config_dir()
         .ok_or_else(|| "cannot determine the user's config directory".to_owned())?;
-    Ok(dirs.config_dir().join("recent_libraries.json"))
+    Ok(dir.join("recent_libraries.json"))
 }
 
 /// Reads the recent-libraries list, tolerating a missing or corrupt file
