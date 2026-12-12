@@ -125,12 +125,14 @@ Usage:
   leyline ls <library> [--text <query>] [--rating <min>]
                [--camera <name>] [--lens <name>] [--iso <range>]
                [--aperture <range>] [--focal <range>] [--shutter <range>]
-               [--collection <id>]
+               [--collection <id>] [--missing]
                                     shot filters (ADR 0064); a range is written
                                     <min>-<max>, <min>- or -<max>, and speeds
                                     may be fractions: --shutter -1/500;
                                     --collection lists its members, a manual
-                                    one in its own order (ADR 0169)
+                                    one in its own order (ADR 0169);
+                                    --missing keeps the photos whose file a
+                                    sync found gone (ADR 0182)
   leyline collections <library>     the collection tree: id, manual or smart,
                                     member count; a smart one prints its rules
   leyline collection-create <library> <name> [--parent <id>]

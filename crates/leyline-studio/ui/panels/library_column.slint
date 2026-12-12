@@ -77,7 +77,7 @@ export component LibraryColumn inherits Rectangle {
                 // The folder's colour label (ADR 0178), in the grid's own
                 // palette, in the indent's gutter so names stay aligned.
                 if row.label >= 0: Rectangle {
-                    x: 1px + row.depth * 12px;
+                    x: row.depth * 12px - 1px;
                     y: (parent.height - self.height) / 2;
                     width: 6px;
                     height: 6px;

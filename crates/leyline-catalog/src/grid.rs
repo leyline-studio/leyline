@@ -142,6 +142,9 @@ pub struct GridQuery {
     pub color_label: Option<ColorLabel>,
     /// Only versions with this pick state.
     pub pick: Option<PickState>,
+    /// Only photographs whose file a synchronisation did not find
+    /// (ADR 0182 §2).
+    pub missing_only: bool,
     /// Only these photographs, in the order the rest of the query decides.
     /// Empty — the ordinary case — restricts nothing.
     ///
@@ -186,6 +189,7 @@ impl Default for GridQuery {
             rating_at_least: None,
             color_label: None,
             pick: None,
+            missing_only: false,
             assets: Vec::new(),
             keywords: Vec::new(),
             text: None,
@@ -219,6 +223,7 @@ impl GridQuery {
             || self.rating_at_least.is_some()
             || self.color_label.is_some()
             || self.pick.is_some()
+            || self.missing_only
             || !self.assets.is_empty()
             || !self.keywords.is_empty()
             || self.text.is_some()
@@ -240,7 +245,7 @@ impl GridQuery {
 /// [`Catalog::grid_columns`] is how a test compares it with the one SQLite
 /// actually prepares. Reordering the select list without reordering this
 /// array fails that test rather than swapping two integer columns in silence.
-pub const GRID_COLUMNS: [&str; 13] = [
+pub const GRID_COLUMNS: [&str; 14] = [
     "version_id",
     "asset_id",
     "filename",
@@ -254,6 +259,7 @@ pub const GRID_COLUMNS: [&str; 13] = [
     "paired",
     "root_id",
     "version_count",
+    "missing",
 ];
 
 /// One grid cell.
@@ -293,6 +299,9 @@ pub struct GridItem {
     /// needs it on every visible thumbnail — to mark the ones whose volume is
     /// unplugged — and a query per cell is a query per scroll step.
     pub root_id: i64,
+    /// Whether the last synchronisation found the file gone — what a cell's
+    /// *missing* badge shows (ADR 0182 §1).
+    pub missing: bool,
 }
 
 /// The shape of one grid row, as the justified layout reads it (ADR 0161
@@ -486,7 +495,8 @@ impl Catalog {
                     EXISTS (SELECT 1 FROM assets p WHERE p.companion_of = a.id) AS paired,
                     f.root_id,
                     (SELECT COUNT(*) FROM develop_versions dv
-                      WHERE dv.asset_id = a.id) AS version_count
+                      WHERE dv.asset_id = a.id) AS version_count,
+                    a.is_missing AS missing
              FROM page
              JOIN develop_versions v ON v.id = page.vid
              JOIN assets a ON a.id = page.aid
@@ -528,6 +538,7 @@ impl Catalog {
                     paired: row.get(10)?,
                     root_id: row.get(11)?,
                     version_count: row.get(12)?,
+                    missing: row.get(13)?,
                 })
             })
             .map_err(db_err)?;
@@ -658,6 +669,9 @@ fn core(query: &GridQuery, filter: &CollectionFilter) -> Result<(String, Vec<Sql
     if let Some(pick) = query.pick {
         sql.push_str(" AND v.pick_state = ?");
         params.push(SqlValue::Integer(pick.as_i64()));
+    }
+    if query.missing_only {
+        sql.push_str(" AND a.is_missing = 1");
     }
     for &keyword in &query.keywords {
         // Hierarchical: the keyword or any descendant (path prefix, §22).

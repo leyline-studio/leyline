@@ -227,6 +227,20 @@ pub(crate) fn wire_filters(
     {
         let app = Rc::clone(app);
         let handle = window.as_weak();
+        FilterState::get(window).on_toggle_missing_filter(move || {
+            let Some(window) = handle.upgrade() else {
+                return;
+            };
+            let mut app = app.borrow_mut();
+            crate::wiring::library::forget_proposal(&mut app, &window);
+            app.query.missing_only = !app.query.missing_only;
+            FilterState::get(&window).set_filter_missing(app.query.missing_only);
+            on_error(&window, reload(&mut app, &window));
+        });
+    }
+    {
+        let app = Rc::clone(app);
+        let handle = window.as_weak();
         FilterState::get(window).on_search(move |text| {
             let Some(window) = handle.upgrade() else {
                 return;
@@ -355,6 +369,7 @@ pub(crate) fn wire_filters(
             filters.set_filter_rating(0);
             filters.set_filter_label(-1);
             filters.set_filter_pick(-1);
+            filters.set_filter_missing(false);
             filters.set_filter_keyword_label(SharedString::default());
             publish_shot_filters(&app, &window);
             FolderState::get(&window).set_active_folder(-1);

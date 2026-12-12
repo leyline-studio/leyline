@@ -46,6 +46,8 @@ export struct Cell {
     // **Offline, not missing**: the cell keeps its thumbnail, its rating and
     // its place — what it cannot do is give up its pixels.
     offline: bool,
+    // The last synchronisation did not find the file (ADR 0182 §1).
+    missing: bool,
     // Where the justified grid draws this cell, in logical pixels, chrome
     // included (ADR 0161 §4). Filled by Rust, which holds the layout of the
     // whole query; zero and unread in the square grid.

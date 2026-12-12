@@ -335,6 +335,16 @@ export component MenuBar inherits Rectangle {
                     DialogState.open-sync-folder();
                 }
             }
+            // Where that synchronisation's losses are found again
+            // (ADR 0182 §2).
+            MenuToggleRow {
+                title: @tr("Show Missing Photos");
+                checked: FilterState.filter-missing;
+                activated => {
+                    FilterState.toggle-missing-filter();
+                    root.open-menu = "";
+                }
+            }
             MenuSep { }
             // The assistant proposes; the photographer applies (ADR 0084
             // §2). This entry only ever *shows* — what applies a verdict
@@ -1189,6 +1199,7 @@ export component MenuBar inherits Rectangle {
                     text: @tr("Filter");
                     active: FilterState.filter-open || FilterState.filter-rating > 0
                         || FilterState.filter-label >= 0 || FilterState.filter-pick >= 0
+                        || FilterState.filter-missing
                         || FilterState.filter-keyword-label != "" || FilterState.shot-count > 0;
                     clicked => {
                         root.open-menu = "";

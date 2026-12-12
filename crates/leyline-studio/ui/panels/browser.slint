@@ -690,6 +690,16 @@ export component BrowserPanel inherits HorizontalLayout {
                             color: Theme.alert;
                             font-size: 9px;
                         }
+                        // The file itself is gone (ADR 0182 §1). Same place
+                        // and colour; *offline* wins when both hold, being
+                        // the one the photographer can mend by plugging in.
+                        if cell.missing && !cell.offline: Text {
+                            x: 54px;
+                            y: 4px;
+                            text: @tr("missing");
+                            color: Theme.alert;
+                            font-size: 9px;
+                        }
                     }
 
                     cell-touch := TouchArea {

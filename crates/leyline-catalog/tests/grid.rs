@@ -917,3 +917,53 @@ fn two_versions_of_one_photo_in_a_collection_keep_a_stable_order() {
         );
     }
 }
+
+/// ADR 0182: the badge's flag travels with the row, and the filter composes
+/// with the others like any criterion.
+#[test]
+fn missing_photographs_are_marked_and_can_be_listed_alone() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut catalog = new_catalog(&dir);
+    let [heron, eagle, street] = seeded(&mut catalog);
+    let only = GridQuery {
+        missing_only: true,
+        ..GridQuery::default()
+    };
+    assert!(only.narrows());
+    assert_eq!(catalog.count(&only).unwrap(), 0);
+
+    catalog.set_missing(eagle.asset, true).unwrap();
+    catalog.set_missing(street.asset, true).unwrap();
+
+    let marked: Vec<_> = catalog
+        .grid(&GridQuery::default())
+        .unwrap()
+        .iter()
+        .map(|item| (item.version_id, item.missing))
+        .collect();
+    assert_eq!(
+        marked,
+        vec![
+            (heron.version, false),
+            (street.version, true),
+            (eagle.version, true)
+        ]
+    );
+
+    assert_eq!(catalog.count(&only).unwrap(), 2);
+    let rated = GridQuery {
+        rating_at_least: Some(1),
+        ..only.clone()
+    };
+    assert_eq!(
+        versions(&catalog.grid(&rated).unwrap()),
+        vec![eagle.version]
+    );
+
+    // Found again, it leaves the list.
+    catalog.set_missing(eagle.asset, false).unwrap();
+    assert_eq!(
+        versions(&catalog.grid(&only).unwrap()),
+        vec![street.version]
+    );
+}

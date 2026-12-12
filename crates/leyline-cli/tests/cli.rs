@@ -1573,3 +1573,20 @@ fn folders_list_and_carry_a_colour_label() {
     assert!(!out.status.success());
     assert!(stderr(&out).contains("teal"), "{}", stderr(&out));
 }
+
+/// ADR 0182: what a synchronisation found gone can be listed afterwards.
+#[test]
+fn ls_lists_the_missing_photographs_alone() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = library_with_a_photo(&dir);
+    assert!(stdout(&run(&["ls", &root, "--missing"])).contains("0 version(s)"));
+
+    let photos = Path::new(&root).join("Photos");
+    std::fs::remove_file(photos.join("photo.png")).unwrap();
+    let out = run(&["sync", &root, photos.to_str().unwrap(), "--write"]);
+    assert!(out.status.success(), "{}", stderr(&out));
+
+    let text = stdout(&run(&["ls", &root, "--missing"]));
+    assert!(text.contains("photo.png"), "{text}");
+    assert!(text.contains("1 version(s)"), "{text}");
+}

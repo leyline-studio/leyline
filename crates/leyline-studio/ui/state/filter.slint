@@ -9,6 +9,9 @@ export global FilterState {
     in property <int> filter-rating; // 0 = off, else minimum stars
     in property <int> filter-label; // -1 = off, else ColorLabel encoding
     in property <int> filter-pick; // -1 = off, else PickState encoding
+    // Whether only the photographs a synchronisation found gone are shown
+    // (ADR 0182 §2).
+    in property <bool> filter-missing;
     // Active keyword filter's full path, or "" when off.
     in property <string> filter-keyword-label;
     // The grid's order, as the two questions the bar asks (ADR 0148 §1):
@@ -22,6 +25,7 @@ export global FilterState {
     callback rating-filter(int);
     callback label-filter(int);
     callback pick-filter(int);
+    callback toggle-missing-filter();
     callback choose-sort(int, bool);
     // Toggles the grid filter to the keyword at an index of
     // `detail-keywords` (its descendants included); clicking the active

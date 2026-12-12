@@ -221,7 +221,7 @@ pub(crate) fn ls(args: &[String]) -> Result<(), String> {
                     \x20                      [--camera <name>] [--lens <name>]\n\
                     \x20                      [--iso <range>] [--aperture <range>]\n\
                     \x20                      [--focal <range>] [--shutter <range>]\n\
-                    \x20                      [--collection <id>]"
+                    \x20                      [--collection <id>] [--missing]"
                 .to_owned(),
         );
     };
@@ -243,6 +243,7 @@ pub(crate) fn ls(args: &[String]) -> Result<(), String> {
     let query = GridQuery {
         collection,
         sort,
+        missing_only: options.switch("missing"),
         text: options.value("text").map(str::to_owned),
         rating_at_least: options
             .value("rating")

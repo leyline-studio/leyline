@@ -5307,3 +5307,11 @@ msgstr "Moiré"
 msgctxt "LocalGroup"
 msgid "Removes false colour bands over fine patterns such as fabric or screens, inside the mask. Stripes stay."
 msgstr "Retire les fausses bandes de couleur des motifs fins, tissus ou écrans, dans le masque. Les rayures restent."
+
+msgctxt "BrowserPanel"
+msgid "missing"
+msgstr "manquante"
+
+msgctxt "MenuBar"
+msgid "Show Missing Photos"
+msgstr "Afficher les photos manquantes"

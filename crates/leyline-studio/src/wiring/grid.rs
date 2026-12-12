@@ -222,7 +222,10 @@ pub(crate) fn load_window(app: &mut App, window: &StudioWindow) -> Result<(), St
             .ok()
             .flatten()
             .and_then(|file| crate::screen::image_from_path(&file.path).ok());
-        if thumbnail.is_none() {
+        // Not for a file a synchronisation found gone: the render can only
+        // fail, and an error on every reload says less than the badge the
+        // cell already carries (ADR 0182 §1).
+        if thumbnail.is_none() && !item.missing {
             missing.push(index);
         }
         // What the assisted culling says about this frame, if a proposal is
@@ -248,6 +251,7 @@ pub(crate) fn load_window(app: &mut App, window: &StudioWindow) -> Result<(), St
             paired: item.paired,
             version_count: i32::try_from(item.version_count).unwrap_or(1),
             offline: !offline.is_empty() && offline.contains(&item.root_id),
+            missing: item.missing,
             proposal: verdict.clone().unwrap_or_default(),
             proposal_keep: keeper,
             x,
