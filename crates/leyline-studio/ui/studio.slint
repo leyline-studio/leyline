@@ -7,6 +7,7 @@
 // its attributes, the keyboard `FocusScope`, and the order the pieces are
 // mounted in.
 
+import { Palette } from "std-widgets.slint";
 import { Frame, Theme } from "theme.slint";
 import { Cell, CollectionRow, ColorGradingZoneValues, CurveMarker, DevSettings, FolderRow, HslBandValues, KeywordRow, MapPinMarker, MaskDab, MaskRow, PresetRow, ProfileRow, SurveyCell, TetherControl, Tr } from "types.slint";
 import { CollectionState } from "state/collection.slint";
@@ -214,6 +215,29 @@ export component StudioWindow inherits Window {
         } else if (self.library-rail != "") {
             root.library-rail-shown = self.library-rail;
         }
+    }
+    // The theme switch reaches Slint's own widgets too — the context menus,
+    // the scroll bars, the fields (ADR 0159 §6). They read `Palette`, which
+    // follows the system, so a dark Studio on a light desktop opened white
+    // menus. Assigned from a handler and only once a theme is forced: until
+    // then `Palette` keeps following the system by itself, and what it said
+    // last is what going back to « follow the system » restores.
+    property <int> theme-choice: Theme.choice;
+    property <bool> theme-forced: false;
+    property <ColorScheme> system-scheme: ColorScheme.unknown;
+    changed theme-choice => {
+        if (self.theme-choice == 0) {
+            if (self.theme-forced) {
+                Palette.color-scheme = self.system-scheme;
+                self.theme-forced = false;
+            }
+            return;
+        }
+        if (!self.theme-forced) {
+            self.system-scheme = Palette.color-scheme;
+            self.theme-forced = true;
+        }
+        Palette.color-scheme = self.theme-choice == 1 ? ColorScheme.dark : ColorScheme.light;
     }
     // The develop entry the bottom bar's panel toggle closed, to reopen.
     property <string> develop-rail-closed: "edit";
