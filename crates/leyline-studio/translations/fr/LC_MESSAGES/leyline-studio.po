@@ -5353,5 +5353,5 @@ msgid "Nothing changed: every photo of this folder is where the library expects 
 msgstr "Rien n'a changé : chaque photo de ce dossier est là où la bibliothèque l'attend."
 
 msgctxt "Tr"
-msgid "{} is missing from the disk. Its edits are kept: if the file was moved, synchronise a folder that holds both its old and its new place."
-msgstr "{} est introuvable sur le disque. Ses retouches sont gardées : si le fichier a été déplacé, synchronisez un dossier qui contient l'ancien et le nouvel emplacement."
+msgid "{} is missing from the disk. Its edits are kept: if the file was moved, synchronise the folder it is in now, or one above it."
+msgstr "{} est introuvable sur le disque. Ses retouches sont gardées : si le fichier a été déplacé, synchronisez le dossier où il se trouve maintenant, ou un dossier au-dessus."

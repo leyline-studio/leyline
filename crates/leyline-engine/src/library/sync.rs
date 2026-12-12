@@ -156,7 +156,21 @@ impl Library {
             .map(|(_, path)| path)
             .collect();
 
-        let tracked = self.catalog().tracked_files(root, &relative)?;
+        let (tracked, missing_elsewhere) = {
+            let catalog = self.catalog();
+            let tracked = catalog.tracked_files(root, &relative)?;
+            let inside: HashSet<AssetId> = tracked.iter().map(|file| file.asset).collect();
+            // A photograph marked missing by the synchronisation of the
+            // folder it left is looked for in the one it arrived in
+            // (ADR 0185 §1). Only those: one nobody found missing is not
+            // this folder's business.
+            let missing: Vec<TrackedFile> = catalog
+                .tracked_files(root, "")?
+                .into_iter()
+                .filter(|file| file.is_missing && !inside.contains(&file.asset))
+                .collect();
+            (tracked, missing)
+        };
         let mut report = SyncReport::default();
 
         // What the catalog believes, checked file by file.
@@ -219,7 +233,8 @@ impl Library {
         let mut hashes: HashMap<usize, Option<[u8; CHECKSUM_LEN]>> = HashMap::new();
         let mut claimed: HashSet<usize> = HashSet::new();
         let mut moves: Vec<(&TrackedFile, usize)> = Vec::new();
-        for file in absent {
+        let elsewhere = missing_elsewhere.iter().map(|file| (file, false));
+        for (file, in_folder) in absent.into_iter().map(|file| (file, true)).chain(elsewhere) {
             let mut matches = Vec::new();
             for &index in by_size.get(&file.file_size).into_iter().flatten() {
                 let hash = *hashes.entry(index).or_insert_with(|| {
@@ -238,6 +253,17 @@ impl Library {
                     matches.push(index);
                 }
             }
+            // Marked missing and back where it was: that folder's own
+            // synchronisation clears it, and this one takes nothing over.
+            if !in_folder
+                && !matches.is_empty()
+                && !matches!(
+                    presence(&on_disk(&base, &file.relative_path)),
+                    Presence::Absent
+                )
+            {
+                continue;
+            }
             let synced = SyncedFile {
                 asset: file.asset,
                 relative_path: file.relative_path.clone(),
@@ -254,6 +280,10 @@ impl Library {
                     file: synced.clone(),
                     candidates: matches.iter().map(|&i| unreferenced[i].0.clone()).collect(),
                 });
+            }
+            if !in_folder {
+                // Not under this folder: its absence is not this report's.
+                continue;
             }
             if file.is_missing {
                 report.still_missing.push(synced);

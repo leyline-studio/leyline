@@ -180,3 +180,60 @@ fn an_offline_root_is_never_swept() {
     assert!(library.synchronise_folder(&archive, &WRITE).is_err());
     assert!(!missing(&library, asset), "offline is not missing");
 }
+
+/// ADR 0185: two folders synchronised in turn, the one the file left first.
+#[test]
+fn a_photograph_already_missing_is_found_in_the_folder_it_arrived_in() {
+    let (dir, library, assets) = library_with(&[
+        ("Shoots/Sea/a.png", b"the bytes of a"),
+        ("Shoots/Sea/gone.png", b"deleted for good"),
+        ("Shoots/Hills/b.png", b"the bytes of b, longer"),
+    ]);
+    // Assets come back sorted by path: Hills/b, Sea/a, Sea/gone.
+    let (moved, gone) = (assets[1], assets[2]);
+    let (sea, hills) = (shoots(&dir).join("Sea"), shoots(&dir).join("Hills"));
+    std::fs::rename(sea.join("a.png"), hills.join("a.png")).unwrap();
+    std::fs::remove_file(sea.join("gone.png")).unwrap();
+
+    // Nobody has found it missing yet: here it is only a new file.
+    let report = library.synchronise_folder(&hills, &WRITE).unwrap();
+    assert_eq!(report.new_files, vec!["Shoots/Hills/a.png"]);
+    assert!(report.relinked.is_empty());
+
+    library.synchronise_folder(&sea, &WRITE).unwrap();
+    assert!(missing(&library, moved) && missing(&library, gone));
+
+    let report = library.synchronise_folder(&hills, &WRITE).unwrap();
+    assert_eq!(report.relinked.len(), 1);
+    assert_eq!(report.relinked[0].asset, moved);
+    assert_eq!(report.relinked[0].to, "Shoots/Hills/a.png");
+    assert!(report.new_files.is_empty());
+    // The other folder's loss is not this report's to mention.
+    assert!(report.still_missing.is_empty() && report.marked_missing.is_empty());
+    assert!(!missing(&library, moved));
+    assert!(missing(&library, gone));
+}
+
+/// ADR 0185 §2: back at its old place and copied here, it is not taken over.
+#[test]
+fn a_missing_photograph_back_in_its_folder_is_left_to_it() {
+    let (dir, library, assets) = library_with(&[
+        ("Shoots/Sea/a.png", b"the bytes of a"),
+        ("Shoots/Hills/b.png", b"the bytes of b, longer"),
+    ]);
+    let a = assets[1];
+    let (sea, hills) = (shoots(&dir).join("Sea"), shoots(&dir).join("Hills"));
+    std::fs::remove_file(sea.join("a.png")).unwrap();
+    library.synchronise_folder(&sea, &WRITE).unwrap();
+    assert!(missing(&library, a));
+
+    write(&sea.join("a.png"), b"the bytes of a");
+    write(&hills.join("a.png"), b"the bytes of a");
+    let report = library.synchronise_folder(&hills, &WRITE).unwrap();
+    assert!(report.relinked.is_empty() && report.ambiguous.is_empty());
+    assert_eq!(report.new_files, vec!["Shoots/Hills/a.png"]);
+
+    let report = library.synchronise_folder(&sea, &WRITE).unwrap();
+    assert_eq!(report.found_again.len(), 1);
+    assert!(!missing(&library, a));
+}

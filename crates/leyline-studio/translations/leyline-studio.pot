@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 21:35+0000\n"
+"POT-Creation-Date: 2026-12-12 21:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4538,12 +4538,12 @@ msgctxt "StartupErrorWindow"
 msgid "Close"
 msgstr ""
 
-#: crates/leyline-studio/ui/studio.slint:767
+#: crates/leyline-studio/ui/studio.slint:791
 msgctxt "StudioWindow"
 msgid "Drop to import"
 msgstr ""
 
-#: crates/leyline-studio/ui/studio.slint:775
+#: crates/leyline-studio/ui/studio.slint:799
 msgctxt "StudioWindow"
 msgid "The import dialog opens — nothing is imported until you say so."
 msgstr ""
@@ -5509,7 +5509,7 @@ msgstr ""
 msgctxt "Tr"
 msgid ""
 "{} is missing from the disk. Its edits are kept: if the file was moved, "
-"synchronise a folder that holds both its old and its new place."
+"synchronise the folder it is in now, or one above it."
 msgstr ""
 
 #: crates/leyline-studio/ui/types.slint:1152
