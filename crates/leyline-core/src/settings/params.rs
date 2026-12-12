@@ -1124,6 +1124,16 @@ pub struct LocalAdjustmentValues {
     /// Same for the green band. Requires `local_adjustments` at version 5.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub defringe_green: Option<i32>,
+    /// Colour moiré reduction inside the mask: same unit, meaning and
+    /// operator as [`crate::Settings::moire`], slider in [0, 100]
+    /// (ADR 0180 §1). Runs **first** among a local adjustment's operators,
+    /// because its stage's rank is 7 (ADR 0180 §2).
+    ///
+    /// Requires `local_adjustments` at version 6, which
+    /// [`crate::Settings::validate`] enforces rather than dropping the value
+    /// in silence.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub moire: Option<i32>,
 }
 
 impl LocalAdjustmentValues {
@@ -1144,6 +1154,13 @@ impl LocalAdjustmentValues {
     /// own question, because it is its own version.
     pub fn uses_defringe(&self) -> bool {
         self.defringe_purple.is_some() || self.defringe_green.is_some()
+    }
+
+    /// Whether this adjustment asks for colour moiré reduction, a capability
+    /// of `local_adjustments` **version 6** (ADR 0180 §4).
+    #[must_use]
+    pub fn uses_moire(&self) -> bool {
+        self.moire.is_some()
     }
 }
 

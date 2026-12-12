@@ -743,6 +743,17 @@ impl Settings {
                      earlier one; reprocess the photo to the current stage versions first"
                 )));
             }
+            // Colour moiré on a mask is a capability of v6, the seventh time
+            // this rule applies (ADR 0180 §4).
+            if values.uses_moire()
+                && matches!(self.stages.get("local_adjustments"), Some(&v) if v < 6)
+            {
+                return Err(LeylineError::InvalidSettings(format!(
+                    "local_adjustments[{i}].adjustments asks for moire, which needs \
+                     stage local_adjustments version 6, but this revision pins an \
+                     earlier one; reprocess the photo to the current stage versions first"
+                )));
+            }
             for (name, value) in [
                 ("contrast", values.contrast),
                 ("highlights", values.highlights),
@@ -771,6 +782,7 @@ impl Settings {
                 ("noise_color", values.noise_color),
                 ("defringe_purple", values.defringe_purple),
                 ("defringe_green", values.defringe_green),
+                ("moire", values.moire),
             ] {
                 if let Some(value) = value {
                     slider(

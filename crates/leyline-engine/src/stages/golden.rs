@@ -376,6 +376,31 @@ fn locals_defringe(settings: Settings) -> Settings {
     }
 }
 
+/// A local adjustment carrying colour moiré reduction (ADR 0180): the case
+/// that makes `local_adjustments: 6` a rendering somebody froze.
+fn locals_moire(settings: Settings) -> Settings {
+    Settings {
+        local_adjustments: vec![LocalAdjustment {
+            mask: Mask::Radial {
+                cx: 0.5,
+                cy: 0.5,
+                rx: 0.4,
+                ry: 0.3,
+                angle: 0.0,
+                feather: 0.4,
+                inverted: false,
+            },
+            range: None,
+            opacity: 1.0,
+            adjustments: LocalAdjustmentValues {
+                moire: Some(80),
+                ..Default::default()
+            },
+        }],
+        ..settings
+    }
+}
+
 /// Reshape (ADR 0109): two handles, one of them overlapping the other, so
 /// the case freezes the summing behaviour and not just a single warp.
 fn reshape(settings: Settings) -> Settings {
@@ -905,6 +930,7 @@ pub(super) fn cases() -> Vec<(String, Case)> {
         ("locals_range", locals_range(base.clone())),
         ("locals_neighbourhood", locals_neighbourhood(base.clone())),
         ("locals_defringe", locals_defringe(base.clone())),
+        ("locals_moire", locals_moire(base.clone())),
         ("hsl_grading", hsl_grading(base.clone())),
         ("monochrome", monochrome(base.clone())),
         ("presence", presence(base.clone())),

@@ -1285,3 +1285,50 @@ fn a_backdrop_protection_without_a_region_is_stored() {
     // And an untouched backdrop still leaves no trace in the document.
     assert!(!Settings::default().to_json().contains("backdrop"));
 }
+
+/// The seventh application of the same rule (ADR 0180 §4): colour moiré on
+/// a mask needs `local_adjustments` v6, and an earlier pin is refused by
+/// name rather than rendered without it.
+#[test]
+fn a_local_moire_on_a_revision_pinned_below_v6_is_refused() {
+    let with_moire = LocalAdjustment {
+        mask: Mask::Everything,
+        range: None,
+        opacity: 1.0,
+        adjustments: LocalAdjustmentValues {
+            moire: Some(60),
+            ..LocalAdjustmentValues::default()
+        },
+    };
+    for pinned in [1u16, 2, 3, 4, 5] {
+        let refused = Settings {
+            local_adjustments: vec![with_moire.clone()],
+            stages: StageVersions::from([("local_adjustments".to_owned(), pinned)]),
+            ..Settings::default()
+        };
+        let message = match refused.validate() {
+            Err(LeylineError::InvalidSettings(message)) => message,
+            other => panic!("v{pinned}: expected a refusal, got {other:?}"),
+        };
+        assert!(message.contains("version 6"), "v{pinned}: {message}");
+    }
+    Settings {
+        local_adjustments: vec![with_moire.clone()],
+        stages: StageVersions::from([("local_adjustments".to_owned(), 6)]),
+        ..Settings::default()
+    }
+    .validate()
+    .unwrap();
+
+    // Out of range is refused like every other local slider.
+    let mut too_much = with_moire;
+    too_much.adjustments.moire = Some(101);
+    assert!(
+        Settings {
+            local_adjustments: vec![too_much],
+            ..Settings::default()
+        }
+        .validate()
+        .is_err()
+    );
+}

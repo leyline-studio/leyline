@@ -460,6 +460,21 @@ export component LocalGroup inherits VerticalLayout {
                 previewing(v) => {
                     MaskState.preview-mask(MaskState.selected-mask, "defringe-green", v);
                 }
+            }
+            // Colour moiré on a mask (ADR 0180): the global slider's operator,
+            // where the weave or the façade is.
+            EditSlider {
+                label: @tr("Moiré");
+                hint: @tr("Removes false colour bands over fine patterns such as fabric or screens, inside the mask. Stripes stay.");
+                minimum: 0;
+                maximum: 100;
+                value: editor.sel.moire;
+                edited(v) => {
+                    MaskState.edit-mask(MaskState.selected-mask, "moire", v);
+                }
+                previewing(v) => {
+                    MaskState.preview-mask(MaskState.selected-mask, "moire", v);
+                }
             }                            FilterChip {
                 text: @tr("Local white balance");
                 active: editor.sel.wb-on;

@@ -5299,3 +5299,11 @@ msgstr "{} décrites, {} sans position, {} sans localité à moins de 25 km."
 msgctxt "Tr"
 msgid "{} would be described, {} without a position, {} with no town within 25 km."
 msgstr "{} seraient décrites, {} sans position, {} sans localité à moins de 25 km."
+
+msgctxt "LocalGroup"
+msgid "Moiré"
+msgstr "Moiré"
+
+msgctxt "LocalGroup"
+msgid "Removes false colour bands over fine patterns such as fabric or screens, inside the mask. Stripes stay."
+msgstr "Retire les fausses bandes de couleur des motifs fins, tissus ou écrans, dans le masque. Les rayures restent."

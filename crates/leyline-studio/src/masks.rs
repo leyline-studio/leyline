@@ -417,6 +417,8 @@ pub fn edit_field(
         // meaningful negative.
         "defringe-purple" => entry.adjustments.defringe_purple = positive_level(),
         "defringe-green" => entry.adjustments.defringe_green = positive_level(),
+        // Colour moiré on a mask (ADR 0180), the same clamp.
+        "moire" => entry.adjustments.moire = positive_level(),
         "range-luminance" => {
             let mut range = entry.range.clone().unwrap_or_default();
             range.luminance = on.then(LuminanceRange::default);
@@ -814,6 +816,7 @@ mod tests {
             ("noise-color", 20.0, Some(20)),
             ("defringe-purple", 70.0, Some(70)),
             ("defringe-green", 30.0, Some(30)),
+            ("moire", 80.0, Some(80)),
         ] {
             let (_, entry) = written(edit_field(0, field, value, &settings));
             let values = &entry.adjustments;
@@ -823,6 +826,7 @@ mod tests {
                 "sharpness" => values.sharpness,
                 "defringe-purple" => values.defringe_purple,
                 "defringe-green" => values.defringe_green,
+                "moire" => values.moire,
                 "noise-luminance" => values.noise_luminance,
                 _ => values.noise_color,
             };

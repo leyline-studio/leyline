@@ -155,6 +155,7 @@ pub(crate) mod local_adjustments {
     pub(crate) mod v3;
     pub(crate) mod v4;
     pub(crate) mod v5;
+    pub(crate) mod v6;
 }
 pub(crate) mod noise_luminance {
     pub(crate) mod v1;
@@ -1064,6 +1065,22 @@ pub(crate) static STAGES: &[Stage] = &[
                 space: Space::LinearRec2020,
                 apply: |px, ctx| {
                     local_adjustments::v5::local_adjustments(
+                        px,
+                        &ctx.settings.local_adjustments,
+                        ctx.settings.rotation,
+                        ctx.coverages,
+                        ctx.scale,
+                    );
+                },
+            },
+            // Colour moiré on a mask (ADR 0180). An adjustment that does not
+            // set it renders exactly what `v5` renders.
+            Version {
+                version: 6,
+                rank: 160,
+                space: Space::LinearRec2020,
+                apply: |px, ctx| {
+                    local_adjustments::v6::local_adjustments(
                         px,
                         &ctx.settings.local_adjustments,
                         ctx.settings.rotation,

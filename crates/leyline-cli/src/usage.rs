@@ -374,7 +374,8 @@ Develop params (docs/pipeline.md §3.2, schema 1):
                                     noise_luminance, noise_color (in [0, 100]),
                                     the five neighbourhood operators of ADR 0108,
                                     plus defringe_purple and defringe_green (in
-                                    [0, 100], ADR 0116);
+                                    [0, 100], ADR 0116) and moire (in [0, 100],
+                                    ADR 0180);
                                     @file reads the payload from a file instead
   local-adjustment rm <index>       removes the adjustment at that index
   local-adjustment reset            removes every local adjustment
