@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 21:44+0000\n"
+"POT-Creation-Date: 2026-12-12 21:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1851,142 +1851,142 @@ msgctxt "BrowserPanel"
 msgid "User Guide…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:689
+#: crates/leyline-studio/ui/panels/browser.slint:710
 msgctxt "BrowserPanel"
 msgid "offline"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:699
+#: crates/leyline-studio/ui/panels/browser.slint:720
 msgctxt "BrowserPanel"
 msgid "missing"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:778
+#: crates/leyline-studio/ui/panels/browser.slint:799
 msgctxt "BrowserPanel"
 msgid "Develop    D"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:787
+#: crates/leyline-studio/ui/panels/browser.slint:808
 msgctxt "BrowserPanel"
 msgid "Rate"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:789
+#: crates/leyline-studio/ui/panels/browser.slint:810
 msgctxt "BrowserPanel"
 msgid "1 star    1"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:797
+#: crates/leyline-studio/ui/panels/browser.slint:818
 msgctxt "BrowserPanel"
 msgid "2 stars    2"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:805
+#: crates/leyline-studio/ui/panels/browser.slint:826
 msgctxt "BrowserPanel"
 msgid "3 stars    3"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:813
+#: crates/leyline-studio/ui/panels/browser.slint:834
 msgctxt "BrowserPanel"
 msgid "4 stars    4"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:821
+#: crates/leyline-studio/ui/panels/browser.slint:842
 msgctxt "BrowserPanel"
 msgid "5 stars    5"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:830
+#: crates/leyline-studio/ui/panels/browser.slint:851
 msgctxt "BrowserPanel"
 msgid "Clear Rating    0"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:839
+#: crates/leyline-studio/ui/panels/browser.slint:860
 msgctxt "BrowserPanel"
 msgid "Label"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:841
+#: crates/leyline-studio/ui/panels/browser.slint:862
 msgctxt "BrowserPanel"
 msgid "Red    6"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:849
+#: crates/leyline-studio/ui/panels/browser.slint:870
 msgctxt "BrowserPanel"
 msgid "Yellow    7"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:857
+#: crates/leyline-studio/ui/panels/browser.slint:878
 msgctxt "BrowserPanel"
 msgid "Green    8"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:865
+#: crates/leyline-studio/ui/panels/browser.slint:886
 msgctxt "BrowserPanel"
 msgid "Blue    9"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:874
+#: crates/leyline-studio/ui/panels/browser.slint:895
 msgctxt "BrowserPanel"
 msgid "Flag"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:876
+#: crates/leyline-studio/ui/panels/browser.slint:897
 msgctxt "BrowserPanel"
 msgid "Pick    P"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:884
+#: crates/leyline-studio/ui/panels/browser.slint:905
 msgctxt "BrowserPanel"
 msgid "Reject    X"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:892
+#: crates/leyline-studio/ui/panels/browser.slint:913
 msgctxt "BrowserPanel"
 msgid "Clear    U"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:902
+#: crates/leyline-studio/ui/panels/browser.slint:923
 msgctxt "BrowserPanel"
 msgid "Add to Collection    B"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:911
+#: crates/leyline-studio/ui/panels/browser.slint:932
 msgctxt "BrowserPanel"
 msgid "Remove from Collection    Shift+B"
 msgstr ""
 
 #. Shift+R, scoped to one version.
-#: crates/leyline-studio/ui/panels/browser.slint:926
+#: crates/leyline-studio/ui/panels/browser.slint:947
 msgctxt "BrowserPanel"
 msgid "Reprocess"
 msgstr ""
 
 #. collapse it to this one cell.
-#: crates/leyline-studio/ui/panels/browser.slint:938
+#: crates/leyline-studio/ui/panels/browser.slint:959
 msgctxt "BrowserPanel"
 msgid "Rename Files…"
 msgstr ""
 
 #. (ADR 0089).
-#: crates/leyline-studio/ui/panels/browser.slint:949
+#: crates/leyline-studio/ui/panels/browser.slint:970
 msgctxt "BrowserPanel"
 msgid "New Version"
 msgstr ""
 
 #. source of a copy is always singular.
-#: crates/leyline-studio/ui/panels/browser.slint:961
+#: crates/leyline-studio/ui/panels/browser.slint:982
 msgctxt "BrowserPanel"
 msgid "Copy Settings"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/browser.slint:969
+#: crates/leyline-studio/ui/panels/browser.slint:990
 msgctxt "BrowserPanel"
 msgid "Copy Settings…"
 msgstr ""
 
 #. collapse it down to this one cell.
-#: crates/leyline-studio/ui/panels/browser.slint:983
+#: crates/leyline-studio/ui/panels/browser.slint:1004
 msgctxt "BrowserPanel"
 msgid "Paste Settings"
 msgstr ""

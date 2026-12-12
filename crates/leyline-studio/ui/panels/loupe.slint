@@ -12,6 +12,7 @@
 
 import { Frame, Theme } from "../theme.slint";
 import { GridState } from "../state/grid.slint";
+import { Cell, Tr } from "../types.slint";
 import { PreferencesState } from "../state/preferences.slint";
 import { Filmstrip, ZoomableImage } from "../widgets/controls.slint";
 import { PhotoInfo, PhotoKeywords } from "photo_details.slint";
@@ -50,6 +51,9 @@ export component LoupePanel inherits HorizontalLayout {
         root.center-y = 0.5;
     }
 
+    // The cell of the photograph on screen.
+    property <Cell> shown-cell: GridState.cells[GridState.selected - GridState.window-start];
+
     visible: GridState.loupe-mode;
 
     VerticalLayout {
@@ -62,25 +66,52 @@ export component LoupePanel inherits HorizontalLayout {
             height: Frame.top-bar;
         }
 
-        ZoomableImage {
+        Rectangle {
             vertical-stretch: 1;
-            // ADR 0117: the loupe is where a photograph is looked at, so it is
-            // the first view the ground matters in.
-            background: PreferencesState.viewer-ground;
-            source: GridState.loupe-image;
-            zoomed: root.zoomed;
-            scale: root.scale;
-            center-x: root.center-x;
-            center-y: root.center-y;
-            panned(x, y) => {
-                root.center-x = x;
-                root.center-y = y;
+
+            ZoomableImage {
+                width: 100%;
+                height: 100%;
+                // ADR 0117: the loupe is where a photograph is looked at, so it is
+                // the first view the ground matters in.
+                background: PreferencesState.viewer-ground;
+                source: GridState.loupe-image;
+                zoomed: root.zoomed;
+                scale: root.scale;
+                center-x: root.center-x;
+                center-y: root.center-y;
+                panned(x, y) => {
+                    root.center-x = x;
+                    root.center-y = y;
+                }
+                zoom-requested(s, x, y) => {
+                    root.scale = s;
+                    root.center-x = x;
+                    root.center-y = y;
+                    root.zoomed = true;
+                }
             }
-            zoom-requested(s, x, y) => {
-                root.scale = s;
-                root.center-x = x;
-                root.center-y = y;
-                root.zoomed = true;
+
+            // A missing photograph whose preview was never made leaves this
+            // view empty: say why, and what to do (ADR 0182 §3). On a card of
+            // its own, since the ground behind it can be any grey
+            // (ADR 0117).
+            if root.shown-cell.missing && GridState.loupe-image.width == 0: Rectangle {
+                width: min(parent.width - 40px, 420px);
+                height: missing-text.preferred-height + 32px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                border-radius: 8px;
+                background: Theme.surface;
+                missing-text := Text {
+                    x: 16px;
+                    y: 16px;
+                    width: parent.width - 32px;
+                    text: Tr.photo-missing(root.shown-cell.filename);
+                    color: Theme.text;
+                    font-size: 13px;
+                    wrap: word-wrap;
+                }
             }
         }
 

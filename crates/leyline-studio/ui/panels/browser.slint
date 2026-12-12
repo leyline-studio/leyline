@@ -607,7 +607,28 @@ export component BrowserPanel inherits HorizontalLayout {
                         // number top-left — it is how one says "the 47th" to
                         // someone —, the flag beside it, and the mark of a
                         // photo already worked on at the top right.
-                        Text {
+                        //
+                        // Justified, the photograph reaches the cell's edges
+                        // and the badges fall on it: they get a ground there,
+                        // or a pale sky swallows them. In the square grid
+                        // they sit on the cell itself and need none.
+                        if GridState.justified && !cell.missing: Rectangle {
+                            x: 3px;
+                            y: 4px;
+                            width: cell.offline ? 96px : ((cell.flagged || cell.rejected) ? 40px : number.preferred-width + 6px);
+                            height: 15px;
+                            border-radius: 4px;
+                            background: Theme.floating;
+                        }
+                        if GridState.justified && (cell.edited || cell.version-count > 1): Rectangle {
+                            x: parent.width - 23px;
+                            y: 4px;
+                            width: 20px;
+                            height: cell.version-count > 1 ? 29px : 15px;
+                            border-radius: 4px;
+                            background: Theme.floating;
+                        }
+                        number := Text {
                             x: 6px;
                             y: 4px;
                             text: GridState.window-start + i + 1;
