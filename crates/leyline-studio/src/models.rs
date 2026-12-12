@@ -14,24 +14,39 @@ use slint::{ModelRc, SharedString, VecModel};
 /// sentence the photographer reads: one built here would be a string no
 /// `.pot` ever learns about, and the dialog would answer an import in
 /// French and an export in English. What stays here is the only part that
-/// is a decision rather than wording — which of the three cases a report
+/// is a decision rather than wording — which of the cases a report
 /// falls into.
 pub(crate) enum BatchOutcome<'a> {
     /// At least one file was written; this is the first of them.
     Done(&'a std::path::Path),
+    /// Some files were written and some photographs were left out.
+    Partly {
+        /// The first file written.
+        first: &'a std::path::Path,
+        written: usize,
+        failed: usize,
+        /// Why the first of the missing ones failed.
+        reason: &'a str,
+    },
     /// Nothing was written and the first failure said this.
     Failed(&'a str),
     /// The batch had nothing to do.
     Nothing,
 }
 
-/// Reads an export report as one of the three outcomes.
+/// Reads an export report as one of the outcomes.
 ///
-/// A batch that wrote *and* failed counts as done: the photographer has
-/// files on disk, and the count in the dialog already says how many.
+/// A batch that wrote *and* failed says both: read as done, it would let
+/// someone deliver a folder with photographs missing from it.
 pub(crate) fn export_outcome(report: &ExportReport) -> BatchOutcome<'_> {
     match (report.exported.first(), report.failed.first()) {
-        (Some(done), _) => BatchOutcome::Done(&done.path),
+        (Some(done), None) => BatchOutcome::Done(&done.path),
+        (Some(done), Some(failed)) => BatchOutcome::Partly {
+            first: &done.path,
+            written: report.exported.len(),
+            failed: report.failed.len(),
+            reason: &failed.reason,
+        },
         (None, Some(failed)) => BatchOutcome::Failed(&failed.reason),
         (None, None) => BatchOutcome::Nothing,
     }
@@ -40,7 +55,13 @@ pub(crate) fn export_outcome(report: &ExportReport) -> BatchOutcome<'_> {
 /// Reads a print report the same way (ADR 0036).
 pub(crate) fn print_outcome(report: &PrintReport) -> BatchOutcome<'_> {
     match (report.printed.first(), report.failed.first()) {
-        (Some(done), _) => BatchOutcome::Done(&done.path),
+        (Some(done), None) => BatchOutcome::Done(&done.path),
+        (Some(done), Some(failed)) => BatchOutcome::Partly {
+            first: &done.path,
+            written: report.printed.len(),
+            failed: report.failed.len(),
+            reason: &failed.reason,
+        },
         (None, Some(failed)) => BatchOutcome::Failed(&failed.reason),
         (None, None) => BatchOutcome::Nothing,
     }
@@ -595,8 +616,8 @@ mod tests {
     #[test]
     fn export_outcomes_name_the_file_or_the_failure() {
         // The wording is `Tr`'s business; what is asserted here is which of
-        // the three cases a report falls into, and that a batch which wrote
-        // something reports the file even when another version failed.
+        // the cases a report falls into, and that a batch which wrote some
+        // and lost some says both.
         let mut report = ExportReport::default();
         assert!(matches!(export_outcome(&report), BatchOutcome::Nothing));
         report.failed.push(FailedExport {
@@ -611,9 +632,18 @@ mod tests {
             version: VersionId::new(7),
             path: PathBuf::from("/out/photo.jpg"),
         });
-        let BatchOutcome::Done(path) = export_outcome(&report) else {
-            panic!("a written file outranks a failure");
+        let BatchOutcome::Partly {
+            first,
+            written,
+            failed,
+            reason,
+        } = export_outcome(&report)
+        else {
+            panic!("a lost photograph is never read as a full success");
         };
-        assert_eq!(path, PathBuf::from("/out/photo.jpg"));
+        assert_eq!(first, PathBuf::from("/out/photo.jpg"));
+        assert_eq!((written, failed, reason), (1, 1, "no such version"));
+        report.failed.clear();
+        assert!(matches!(export_outcome(&report), BatchOutcome::Done(_)));
     }
 }

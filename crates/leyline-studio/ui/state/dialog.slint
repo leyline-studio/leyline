@@ -70,6 +70,10 @@ export global DialogState {
     // left alone, since ticking them is a deliberate act.
     callback select-candidates(bool);
     callback open-export();
+    // The last export of this session, on the current selection: same recipe,
+    // same folder, no dialog.
+    in property <bool> can-export-again;
+    callback export-again();
     // preset index (-1 = ad-hoc), destination, format index, quality text,
     // avif-speed text, max-edge text. Everything after the destination is
     // ignored when a stored preset is chosen.

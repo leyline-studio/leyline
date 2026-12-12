@@ -11,9 +11,9 @@ use std::rc::Rc;
 use crate::map_view;
 use crate::ui::{Cell, LibraryState, StudioWindow, Tr};
 use leyline_sdk::{
-    AssetId, CollectionId, ContactSheetPreset, Event, ExportPreset, FolderId, GridItem, GridQuery,
-    ImportCandidate, JobId, KeywordId, Library, MapPin, Preset, PresetFolder, PresetFolderId,
-    PresetId, PresetSettings, PrintPreset, RevisionRow, Sort, VersionId,
+    AssetId, CollectionId, ContactSheetPreset, Event, ExportPreset, ExportRecipe, FolderId,
+    GridItem, GridQuery, ImportCandidate, JobId, KeywordId, Library, MapPin, Preset, PresetFolder,
+    PresetFolderId, PresetId, PresetSettings, PrintPreset, RevisionRow, Sort, VersionId,
 };
 use slint::{Global, SharedString, Timer, VecModel};
 
@@ -330,6 +330,10 @@ pub(crate) struct App {
     pub(crate) drop_picks: Vec<std::path::PathBuf>,
     /// The export job the dialog is waiting on, when one runs.
     pub(crate) export_job: Option<JobId>,
+    /// What the last export of this session was made with, for *Export
+    /// Again*. Not kept across sessions: a recipe someone wants back next
+    /// week is a preset, which has a name.
+    pub(crate) last_export: Option<(ExportRecipe, std::path::PathBuf)>,
     /// The print job the dialog is waiting on, when one runs (ADR 0036).
     pub(crate) print_job: Option<JobId>,
     /// The contact sheet the dialog is waiting on, when one runs (ADR 0110).

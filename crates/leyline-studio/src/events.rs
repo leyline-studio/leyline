@@ -222,11 +222,24 @@ pub(crate) fn handle_event(app: &mut App, window: &StudioWindow, event: Event) {
                 crate::wiring::dialogs::import::clear_candidates(app, window);
             } else if app.export_job == Some(job_id) {
                 app.export_job = None;
-                DialogState::get(window).set_dialog_result(match result {
+                let outcome = match result {
                     JobResult::Export(report) => {
                         let summary = match export_outcome(&report) {
                             BatchOutcome::Done(path) => Tr::get(window)
                                 .invoke_exported_to(SharedString::from(path.display().to_string())),
+                            BatchOutcome::Partly {
+                                first,
+                                written,
+                                failed,
+                                reason,
+                            } => Tr::get(window).invoke_exported_partly(
+                                i32::try_from(written).unwrap_or(i32::MAX),
+                                i32::try_from(failed).unwrap_or(i32::MAX),
+                                SharedString::from(
+                                    first.parent().unwrap_or(first).display().to_string(),
+                                ),
+                                SharedString::from(reason),
+                            ),
                             BatchOutcome::Failed(reason) => {
                                 Tr::get(window).invoke_export_failed(SharedString::from(reason))
                             }
@@ -238,7 +251,14 @@ pub(crate) fn handle_event(app: &mut App, window: &StudioWindow, event: Event) {
                         Tr::get(window).invoke_export_failed(SharedString::from(reason))
                     }
                     _ => return,
-                });
+                };
+                let dialog = DialogState::get(window);
+                // Export Again has no dialog to answer in, and one closed
+                // while its export ran has nobody reading it.
+                if dialog.get_dialog() != "export" {
+                    LibraryState::get(window).set_status_line(outcome.clone());
+                }
+                dialog.set_dialog_result(outcome);
                 // The journal just grew: the details panel lists the focused
                 // photograph's exports (ADR 0153 §6), and it is usually one
                 // of the photographs just exported.
@@ -254,6 +274,19 @@ pub(crate) fn handle_event(app: &mut App, window: &StudioWindow, event: Event) {
                         let summary = match print_outcome(&report) {
                             BatchOutcome::Done(path) => Tr::get(window)
                                 .invoke_printed_to(SharedString::from(path.display().to_string())),
+                            BatchOutcome::Partly {
+                                first,
+                                written,
+                                failed,
+                                reason,
+                            } => Tr::get(window).invoke_printed_partly(
+                                i32::try_from(written).unwrap_or(i32::MAX),
+                                i32::try_from(failed).unwrap_or(i32::MAX),
+                                SharedString::from(
+                                    first.parent().unwrap_or(first).display().to_string(),
+                                ),
+                                SharedString::from(reason),
+                            ),
                             BatchOutcome::Failed(reason) => {
                                 Tr::get(window).invoke_print_failed(SharedString::from(reason))
                             }

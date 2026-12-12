@@ -132,6 +132,14 @@ export component MenuBar inherits Rectangle {
                 }
             }
             MenuRow {
+                title: @tr("Export Again    Ctrl+Shift+E");
+                enabled: DialogState.can-export-again && GridState.selected >= 0;
+                activated => {
+                    DialogState.export-again();
+                    root.open-menu = "";
+                }
+            }
+            MenuRow {
                 title: @tr("Verify an Export…");
                 activated => {
                     DialogState.verify-export();

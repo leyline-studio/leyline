@@ -115,6 +115,16 @@ export component StudioWindow inherits Window {
     background: Theme.ground;
     forward-focus: keys;
 
+    // A dialog's text field takes the keyboard, and goes away with the
+    // dialog without giving it back: every shortcut then stayed dead until
+    // the window lost and regained focus.
+    property <string> open-dialog: DialogState.dialog;
+    changed open-dialog => {
+        if (root.open-dialog == "") {
+            keys.focus();
+        }
+    }
+
     // Panel folding (ADR 0055 §6). Declared on the window rather than in a
     // global because it is interface state that three panels read and Rust
     // never does (ADR 0045 §2): the window owns it, the panels take it as an
@@ -317,6 +327,11 @@ export component StudioWindow inherits Window {
             // Lightroom user presses without thinking (ADR 0055 §4). Handled
             // here, before the develop branch, so exporting works from both
             // views rather than only from the library.
+            if (event.modifiers.control && event.modifiers.shift
+                && (event.text == "e" || event.text == "E")) {
+                DialogState.export-again();
+                return accept;
+            }
             if (event.modifiers.control && (event.text == "e" || event.text == "E")) {
                 DialogState.open-export();
                 return accept;

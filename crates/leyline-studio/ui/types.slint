@@ -748,11 +748,17 @@ export global Tr {
     public pure function exported-to(path: string) -> string {
         return @tr("Exported to {}.", path);
     }
+    public pure function exported-partly(written: int, failed: int, path: string, reason: string) -> string {
+        return @tr("{0} exported to {2}, {1} failed ({3}).", written, failed, path, reason);
+    }
     public pure function nothing-to-export() -> string {
         return @tr("Nothing to export.");
     }
     public pure function printed-to(path: string) -> string {
         return @tr("Printed to {}.", path);
+    }
+    public pure function printed-partly(written: int, failed: int, path: string, reason: string) -> string {
+        return @tr("{0} printed to {2}, {1} failed ({3}).", written, failed, path, reason);
     }
     public pure function nothing-to-print() -> string {
         return @tr("Nothing to print.");
@@ -1047,6 +1053,9 @@ export global Tr {
     }
     public pure function enter-destination-folder() -> string {
         return @tr("Enter a destination folder.");
+    }
+    public pure function export-already-running() -> string {
+        return @tr("An export is already running.");
     }
     public pure function exporting-ellipsis() -> string {
         return @tr("Exporting…");

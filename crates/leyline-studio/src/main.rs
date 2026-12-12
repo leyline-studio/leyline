@@ -473,6 +473,7 @@ fn run() -> Result<(), Startup> {
         drop_picks: Vec::new(),
         candidate_source: std::path::PathBuf::new(),
         export_job: None,
+        last_export: None,
         print_job: None,
         sheet_job: None,
         derive_job: None,

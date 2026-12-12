@@ -9,10 +9,10 @@ use std::path::PathBuf;
 use std::rc::Rc;
 
 use crate::app::{App, report_error, selected_indices, selected_versions};
-use crate::ui::{DialogState, GridState, StudioWindow, Tr};
+use crate::ui::{DialogState, GridState, LibraryState, StudioWindow, Tr};
 use leyline_sdk::{
-    ExportFormat, ExportMetadata, ExportRecipe, ExportRequest, ExportSettings, Watermark,
-    WatermarkAnchor,
+    ExportFormat, ExportMetadata, ExportRecipe, ExportRequest, ExportSettings, VersionId,
+    Watermark, WatermarkAnchor,
 };
 use slint::{ComponentHandle, Global, ModelRc, SharedString, VecModel};
 
@@ -122,19 +122,43 @@ pub(crate) fn wire_export(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                         ExportRecipe::Adhoc(settings)
                     }
                 };
-                let job = app.library.export_async(ExportRequest {
-                    versions,
-                    recipe,
-                    destination_dir: destination,
-                    // The engine's default (ADR 0068 §1): Studio has no
-                    // reason to know better than it does about this machine.
-                    concurrency: None,
-                });
-                app.export_job = Some(job);
+                start_export(&mut app, &window, versions, recipe, destination);
                 DialogState::get(&window)
                     .set_dialog_result(Tr::get(&window).invoke_exporting_ellipsis());
             },
         );
+    }
+    {
+        let app = Rc::clone(app);
+        let handle = window.as_weak();
+        DialogState::get(window).on_export_again(move || {
+            let Some(window) = handle.upgrade() else {
+                return;
+            };
+            let mut app = app.borrow_mut();
+            // Nothing exported yet this session: there is nothing to repeat,
+            // and the dialog is where a first export is described.
+            let Some((recipe, destination)) = app.last_export.clone() else {
+                drop(app);
+                DialogState::get(&window).invoke_open_export();
+                return;
+            };
+            let status = LibraryState::get(&window);
+            // A key held down repeats, and an export never overwrites: the
+            // second batch would answer that every file is already there, over
+            // the first one's success.
+            if app.export_job.is_some() {
+                status.set_status_line(Tr::get(&window).invoke_export_already_running());
+                return;
+            }
+            let versions = selected_versions(&app, GridState::get(&window).get_selected());
+            if versions.is_empty() {
+                status.set_status_line(Tr::get(&window).invoke_select_photo_first());
+                return;
+            }
+            start_export(&mut app, &window, versions, recipe, destination);
+            status.set_status_line(Tr::get(&window).invoke_exporting_ellipsis());
+        });
     }
     {
         let app = Rc::clone(app);
@@ -192,6 +216,26 @@ pub(crate) fn wire_export(app: &Rc<RefCell<App>>, window: &StudioWindow) {
             },
         );
     }
+}
+
+/// Queues an export, and remembers what it was made with for *Export Again*.
+fn start_export(
+    app: &mut App,
+    window: &StudioWindow,
+    versions: Vec<VersionId>,
+    recipe: ExportRecipe,
+    destination: PathBuf,
+) {
+    app.last_export = Some((recipe.clone(), destination.clone()));
+    DialogState::get(window).set_can_export_again(true);
+    app.export_job = Some(app.library.export_async(ExportRequest {
+        versions,
+        recipe,
+        destination_dir: destination,
+        // The engine's default (ADR 0068 §1): Studio has no reason to know
+        // better than it does about this machine.
+        concurrency: None,
+    }));
 }
 
 /// Reloads the export dialog's preset picker from the catalog (mirrors

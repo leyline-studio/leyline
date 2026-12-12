@@ -5355,3 +5355,23 @@ msgstr "Rien n'a changé : chaque photo de ce dossier est là où la bibliothèq
 msgctxt "Tr"
 msgid "{} is missing from the disk. Its edits are kept: if the file was moved, synchronise the folder it is in now, or one above it."
 msgstr "{} est introuvable sur le disque. Ses retouches sont gardées : si le fichier a été déplacé, synchronisez le dossier où il se trouve maintenant, ou un dossier au-dessus."
+
+msgctxt "MenuBar"
+msgid "Export Again    Ctrl+Shift+E"
+msgstr "Exporter à nouveau    Ctrl+Maj+E"
+
+msgctxt "ShortcutsDialog"
+msgid "Export again, same settings"
+msgstr "Exporter à nouveau, mêmes réglages"
+
+msgctxt "Tr"
+msgid "An export is already running."
+msgstr "Un export est déjà en cours."
+
+msgctxt "Tr"
+msgid "{0} exported to {2}, {1} failed ({3})."
+msgstr "{0} exportée(s) vers {2}, {1} en échec ({3})."
+
+msgctxt "Tr"
+msgid "{0} printed to {2}, {1} failed ({3})."
+msgstr "{0} imprimée(s) vers {2}, {1} en échec ({3})."
