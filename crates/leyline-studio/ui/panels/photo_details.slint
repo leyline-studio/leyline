@@ -12,6 +12,20 @@ export component PhotoInfo inherits VerticalLayout {
     // Hands keyboard focus back to the window after a field is validated.
     callback return-focus();
 
+    pure function written(key: string) -> string {
+        return key == "title" ? DetailState.written-title
+            : key == "caption" ? DetailState.written-caption
+            : key == "creator" ? DetailState.written-creator
+            : DetailState.written-copyright;
+    }
+    // Only these two have a file equivalent worth showing (ADR 0147 §1):
+    // no EXIF tag means what a title or a caption means.
+    pure function hint-of(key: string) -> string {
+        return key == "creator" ? DetailState.file-creator-hint
+            : key == "copyright" ? DetailState.file-copyright-hint
+            : "";
+    }
+
     spacing: 10px;
 
     Text {
@@ -59,7 +73,7 @@ export component PhotoInfo inherits VerticalLayout {
         // What someone writes about the photograph (ADR 0099).
         // Editable, unlike every row above: those report what
         // the file says, these are the photographer's own.
-        // Committed on Enter, like the keyword field — a field
+        // Written on Enter or when the field is left — a field
         // saving on every keystroke would write a revision per
         // letter.
         Text {
@@ -68,16 +82,14 @@ export component PhotoInfo inherits VerticalLayout {
             font-size: 11px;
             font-weight: 600;
         }
+        // The list itself holds no value: one that did would be a new list
+        // at each save, its fields would be built again, and the one just
+        // clicked would lose the keyboard.
         for field in [
-            { key: "title", label: @tr("Title"), value: DetailState.written-title, hint: "" },
-            { key: "caption", label: @tr("Caption"), value: DetailState.written-caption, hint: "" },
-            // Only these two have a file equivalent worth
-            // showing (ADR 0147 §1): no EXIF tag means what a
-            // title or a caption means.
-            { key: "creator", label: @tr("Creator"), value: DetailState.written-creator,
-              hint: DetailState.file-creator-hint },
-            { key: "copyright", label: @tr("Copyright"), value: DetailState.written-copyright,
-              hint: DetailState.file-copyright-hint },
+            { key: "title", label: @tr("Title") },
+            { key: "caption", label: @tr("Caption") },
+            { key: "creator", label: @tr("Creator") },
+            { key: "copyright", label: @tr("Copyright") },
         ]: HorizontalLayout {
             // 72px and 8px, which is what `DetailRow` uses for
             // every row above: these four were 90px and 6px, so
@@ -107,11 +119,11 @@ export component PhotoInfo inherits VerticalLayout {
                 // before the input so the input paints over it,
                 // and it carries no `TouchArea` — a click goes
                 // through to the field underneath.
-                if field.hint != "" && written-input.text == "": Text {
+                if root.hint-of(field.key) != "" && written-input.text == "": Text {
                     x: 8px;
                     width: parent.width - 16px;
                     height: 100%;
-                    text: field.hint;
+                    text: root.hint-of(field.key);
                     color: Theme.text-disabled;
                     font-size: 12px;
                     vertical-alignment: center;
@@ -121,14 +133,37 @@ export component PhotoInfo inherits VerticalLayout {
                     x: 8px;
                     width: parent.width - 16px;
                     height: 100%;
-                    text: field.value;
+                    text: root.written(field.key);
                     color: Theme.text;
                     font-size: 12px;
                     vertical-alignment: center;
                     single-line: true;
+                    edited => {
+                        DetailState.draft-description(field.key, self.text);
+                    }
                     accepted => {
-                        DetailState.write-description(field.key, self.text);
+                        DetailState.commit-description();
                         root.return-focus();
+                    }
+                    // Clicking elsewhere keeps what was typed, as in any
+                    // other form; Ctrl+Z takes it back.
+                    property <bool> focused: self.has-focus;
+                    changed focused => {
+                        if (!self.focused) {
+                            DetailState.commit-description();
+                        }
+                    }
+                    property <int> serial: DetailState.detail-serial;
+                    changed serial => {
+                        self.text = root.written(field.key);
+                    }
+                    // Another photograph: the next key is a shortcut on it,
+                    // not one more letter of the last one's title.
+                    property <int> photograph: GridState.selected;
+                    changed photograph => {
+                        if (self.has-focus) {
+                            root.return-focus();
+                        }
                     }
                 }
             }

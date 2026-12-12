@@ -494,6 +494,15 @@ pub(crate) fn show_details(app: &mut App, window: &StudioWindow, index: i32) {
         .flatten()
         .unwrap_or_default();
     let state = DetailState::get(window);
+    // A reload can come at any time — a watched folder, a finished import —
+    // and must not wipe a title someone is in the middle of typing.
+    let being_typed = app
+        .description_draft
+        .as_ref()
+        .is_some_and(|(drafted, ..)| *drafted == asset);
+    if !being_typed {
+        state.set_detail_serial(state.get_detail_serial().wrapping_add(1));
+    }
     state.set_written_title(SharedString::from(written.title.unwrap_or_default()));
     state.set_written_caption(SharedString::from(written.caption.unwrap_or_default()));
     state.set_written_creator(SharedString::from(written.creator.unwrap_or_default()));

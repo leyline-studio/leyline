@@ -39,8 +39,14 @@ export global DetailState {
     // plainly empty.
     in property <string> file-creator-hint;
     in property <string> file-copyright-hint;
-    // Field name ("title", "caption", …) and its new value, on commit.
-    callback write-description(string, string);
+    // Moves each time these four are read again: a field someone typed in
+    // no longer follows its value, and two photographs without a title have
+    // the same one.
+    in-out property <int> detail-serial;
+    // Field name ("title", "caption", …) and what it holds so far, then the
+    // moment to write it: Enter, or the field being left.
+    callback draft-description(string, string);
+    callback commit-description();
     // Tags **the whole selection** since ADR 0134 §1 — the multi-selection
     // when there is one, the focused photograph otherwise, which is the rule
     // every other batch action in the interface follows. Before that it

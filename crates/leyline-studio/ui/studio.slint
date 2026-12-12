@@ -124,6 +124,16 @@ export component StudioWindow inherits Window {
             keys.focus();
         }
     }
+    // The same for a field of the side panel, when the panel or the view
+    // goes away under it. What was typed there is written first: a field
+    // that is destroyed does not report that it was left.
+    property <string> open-panel: (DevelopState.develop-mode ? "develop/" + develop.rail-entry
+        : "library/" + root.library-rail)
+        + (GridState.loupe-mode ? "/loupe" : "") + (MapState.map-mode ? "/map" : "");
+    changed open-panel => {
+        DetailState.commit-description();
+        keys.focus();
+    }
 
     // Panel folding (ADR 0055 §6). Declared on the window rather than in a
     // global because it is interface state that three panels read and Rust

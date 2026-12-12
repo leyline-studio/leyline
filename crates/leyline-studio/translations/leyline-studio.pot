@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 22:08+0000\n"
+"POT-Creation-Date: 2026-12-12 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4303,88 +4303,87 @@ msgctxt "MenuBar"
 msgid "Theme: follows the system. Click for dark."
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:18
+#: crates/leyline-studio/ui/panels/photo_details.slint:32
 msgctxt "PhotoInfo"
 msgid "No photo selected"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:27
+#: crates/leyline-studio/ui/panels/photo_details.slint:41
 msgctxt "PhotoInfo"
 msgid "Path"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:31
+#: crates/leyline-studio/ui/panels/photo_details.slint:45
 msgctxt "PhotoInfo"
 msgid "Captured"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:35
+#: crates/leyline-studio/ui/panels/photo_details.slint:49
 msgctxt "PhotoInfo"
 msgid "Size"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:39
+#: crates/leyline-studio/ui/panels/photo_details.slint:53
 msgctxt "PhotoInfo"
 msgid "File"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:43
+#: crates/leyline-studio/ui/panels/photo_details.slint:57
 msgctxt "PhotoInfo"
 msgid "Camera"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:47
+#: crates/leyline-studio/ui/panels/photo_details.slint:61
 msgctxt "PhotoInfo"
 msgid "Lens"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:51
+#: crates/leyline-studio/ui/panels/photo_details.slint:65
 msgctxt "PhotoInfo"
 msgid "Exposure"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:55
+#: crates/leyline-studio/ui/panels/photo_details.slint:69
 msgctxt "PhotoInfo"
 msgid "Companion file"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:66
+#: crates/leyline-studio/ui/panels/photo_details.slint:80
 msgctxt "PhotoInfo"
 msgid "Description"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:72
+#: crates/leyline-studio/ui/panels/photo_details.slint:89
 msgctxt "PhotoInfo"
 msgid "Title"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:73
+#: crates/leyline-studio/ui/panels/photo_details.slint:90
 msgctxt "PhotoInfo"
 msgid "Caption"
 msgstr ""
 
-#. title or a caption means.
-#: crates/leyline-studio/ui/panels/photo_details.slint:77
+#: crates/leyline-studio/ui/panels/photo_details.slint:91
 msgctxt "PhotoInfo"
 msgid "Creator"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:79
+#: crates/leyline-studio/ui/panels/photo_details.slint:92
 msgctxt "PhotoInfo"
 msgid "Copyright"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:141
+#: crates/leyline-studio/ui/panels/photo_details.slint:176
 msgctxt "PhotoInfo"
 msgid "Exports"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:174
+#: crates/leyline-studio/ui/panels/photo_details.slint:209
 msgctxt "PhotoKeywords"
 msgid "Keywords"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/photo_details.slint:243
+#: crates/leyline-studio/ui/panels/photo_details.slint:278
 msgctxt "PhotoKeywords"
 msgid "Add keyword (Nature/Birds)…"
 msgstr ""
@@ -4548,12 +4547,12 @@ msgctxt "StartupErrorWindow"
 msgid "Close"
 msgstr ""
 
-#: crates/leyline-studio/ui/studio.slint:806
+#: crates/leyline-studio/ui/studio.slint:816
 msgctxt "StudioWindow"
 msgid "Drop to import"
 msgstr ""
 
-#: crates/leyline-studio/ui/studio.slint:814
+#: crates/leyline-studio/ui/studio.slint:824
 msgctxt "StudioWindow"
 msgid "The import dialog opens — nothing is imported until you say so."
 msgstr ""

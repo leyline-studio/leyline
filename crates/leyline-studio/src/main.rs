@@ -474,6 +474,7 @@ fn run() -> Result<(), Startup> {
         candidate_source: std::path::PathBuf::new(),
         export_job: None,
         last_export: None,
+        description_draft: None,
         print_job: None,
         sheet_job: None,
         derive_job: None,
@@ -646,7 +647,10 @@ fn run() -> Result<(), Startup> {
 
     // The one failure that is not a refusal: by here the window has been
     // shown (ADR 0122 §1).
-    window.run().map_err(|e| Startup::LoopFailed(e.to_string()))
+    let outcome = window.run().map_err(|e| Startup::LoopFailed(e.to_string()));
+    // A title typed just before closing is kept like any other.
+    crate::wiring::keywords::commit_description(&mut app.borrow_mut(), &window);
+    outcome
 }
 
 #[cfg(test)]

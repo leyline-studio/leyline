@@ -328,6 +328,9 @@ pub(crate) struct App {
     /// by the scan it started. Empty every other time, which is every scan
     /// someone ran by hand.
     pub(crate) drop_picks: Vec<std::path::PathBuf>,
+    /// What is being typed in a description field, as (photograph, field,
+    /// text), until it is written.
+    pub(crate) description_draft: Option<(AssetId, String, String)>,
     /// The export job the dialog is waiting on, when one runs.
     pub(crate) export_job: Option<JobId>,
     /// What the last export of this session was made with, for *Export

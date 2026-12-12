@@ -79,77 +79,24 @@ pub(crate) fn wire_keywords(app: &Rc<RefCell<App>>, window: &StudioWindow) {
     {
         let app = Rc::clone(app);
         let handle = window.as_weak();
-        // What someone writes about the photograph (ADR 0099). Committed
-        // on Enter, one field at a time, onto the description already
-        // stored so editing the title does not clear the caption.
-        DetailState::get(window).on_write_description(move |field, value| {
+        // The photograph is the one on screen while the letters are typed:
+        // by the time the field is left, the selection may already be on
+        // another one, and the words would land there.
+        DetailState::get(window).on_draft_description(move |field, value| {
             let Some(window) = handle.upgrade() else {
                 return;
             };
             let mut app = app.borrow_mut();
-            let Some(asset) =
-                item_at(&app, GridState::get(&window).get_selected()).map(|item| item.asset_id)
-            else {
-                return;
-            };
-            // The description as it stands, which is both what the field
-            // is written onto and the half an undo puts back (ADR 0129 §1).
-            let before = app
-                .library
-                .catalog()
-                .description(asset)
-                .ok()
-                .flatten()
-                .unwrap_or_default();
-            // Annotated because the closure now yields the description it
-            // wrote — with `?` alone, nothing here says which error type
-            // the two arms share.
-            let written: Result<AssetDescription, String> = (|| {
-                let mut description = app
-                    .library
-                    .catalog()
-                    .description(asset)
-                    .map_err(|e| e.to_string())?
-                    .unwrap_or_default();
-                // An emptied field clears that field, and only it.
-                let value = value.trim();
-                let value = (!value.is_empty()).then(|| value.to_owned());
-                match field.as_str() {
-                    "title" => description.title = value,
-                    "caption" => description.caption = value,
-                    "creator" => description.creator = value,
-                    "copyright" => description.copyright = value,
-                    // A field this panel does not write: nothing changed,
-                    // and the description travels back unmodified so the
-                    // caller compares it with itself and records nothing.
-                    _ => return Ok(description),
-                }
-                app.library
-                    .set_description(asset, &description)
-                    .map_err(|e| e.to_string())?;
-                Ok(description)
-            })();
-            // Reload rather than refresh the panel alone: an authored
-            // creator feeds the search index (ADR 0099 §2), so a text
-            // search may now match this photo.
-            match written.and_then(|after| reload(&mut app, &window).map(|()| after)) {
-                Ok(after) => {
-                    if after != before {
-                        app.undo.push(Edit {
-                            kind: "description",
-                            before: Snapshot::Description {
-                                asset,
-                                description: Box::new(before),
-                            },
-                            after: Snapshot::Description {
-                                asset,
-                                description: Box::new(after),
-                            },
-                        });
-                        refresh_undo(&app, &window);
-                    }
-                }
-                Err(error) => report_error(&window, &error),
+            app.description_draft = item_at(&app, GridState::get(&window).get_selected())
+                .map(|item| (item.asset_id, field.into(), value.into()));
+        });
+    }
+    {
+        let app = Rc::clone(app);
+        let handle = window.as_weak();
+        DetailState::get(window).on_commit_description(move || {
+            if let Some(window) = handle.upgrade() {
+                commit_description(&mut app.borrow_mut(), &window);
             }
         });
     }
@@ -250,6 +197,84 @@ pub(crate) fn wire_keywords(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                 report_error(&window, &error);
             }
         });
+    }
+}
+
+/// Writes what was typed in a description field, if anything was, onto the
+/// photograph it was typed for (ADR 0099). On Enter or when the field is
+/// left, and once only: one field at a time, onto the description already
+/// stored, so editing the title does not clear the caption.
+pub(crate) fn commit_description(app: &mut App, window: &StudioWindow) {
+    if let Some((asset, field, value)) = app.description_draft.take() {
+        write_description(app, window, asset, &field, &value);
+    }
+}
+
+fn write_description(
+    app: &mut App,
+    window: &StudioWindow,
+    asset: AssetId,
+    field: &str,
+    value: &str,
+) {
+    // The description as it stands, which is both what the field
+    // is written onto and the half an undo puts back (ADR 0129 §1).
+    let before = app
+        .library
+        .catalog()
+        .description(asset)
+        .ok()
+        .flatten()
+        .unwrap_or_default();
+    // Annotated because the closure now yields the description it
+    // wrote — with `?` alone, nothing here says which error type
+    // the two arms share.
+    let written: Result<AssetDescription, String> = (|| {
+        let mut description = app
+            .library
+            .catalog()
+            .description(asset)
+            .map_err(|e| e.to_string())?
+            .unwrap_or_default();
+        // An emptied field clears that field, and only it.
+        let value = value.trim();
+        let value = (!value.is_empty()).then(|| value.to_owned());
+        match field {
+            "title" => description.title = value,
+            "caption" => description.caption = value,
+            "creator" => description.creator = value,
+            "copyright" => description.copyright = value,
+            // A field this panel does not write: nothing changed,
+            // and the description travels back unmodified so the
+            // caller compares it with itself and records nothing.
+            _ => return Ok(description),
+        }
+        app.library
+            .set_description(asset, &description)
+            .map_err(|e| e.to_string())?;
+        Ok(description)
+    })();
+    // Reload rather than refresh the panel alone: an authored
+    // creator feeds the search index (ADR 0099 §2), so a text
+    // search may now match this photo.
+    match written.and_then(|after| reload(app, window).map(|()| after)) {
+        Ok(after) => {
+            if after != before {
+                app.undo.push(Edit {
+                    kind: "description",
+                    before: Snapshot::Description {
+                        asset,
+                        description: Box::new(before),
+                    },
+                    after: Snapshot::Description {
+                        asset,
+                        description: Box::new(after),
+                    },
+                });
+                refresh_undo(app, window);
+            }
+        }
+        Err(error) => report_error(window, &error),
     }
 }
 
