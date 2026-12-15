@@ -33,7 +33,12 @@ pub fn action(slider: &str, value: f64, current: &Settings) -> Option<(Param, Va
     let int = Value::Int(value.round() as i32);
     Some(match slider {
         "exposure" => (Param::Exposure, Value::Float(value)),
-        "rotation" => (Param::Rotation, Value::Float(value)),
+        // The slider is the straighten angle; the quarter turns made by
+        // Rotate Left and Right are kept under it.
+        "rotation" => (
+            Param::Rotation,
+            Value::Float(leyline_sdk::split_rotation(current.rotation).0 + value),
+        ),
         // The two sliders are one tool, so each merges into the other's
         // current value — the same pattern white balance and noise reduction
         // follow. Both back at zero clears the override entirely, which is
@@ -622,8 +627,11 @@ pub fn reset_group(group: &str, current: &Settings) -> Vec<(Param, Value)> {
         // The Crop panel owns the straighten angle with the frame
         // (ADR 0160 §2); Geometry keeps what the Keystone guides write.
         "crop" => {
-            if current.rotation != 0.0 {
-                set(Param::Rotation, Value::Float(0.0));
+            // Resetting the crop straightens; it does not undo a Rotate
+            // Left or Right, which is the photograph's way up.
+            let (quarters, straighten) = leyline_sdk::split_rotation(current.rotation);
+            if straighten != 0.0 {
+                set(Param::Rotation, Value::Float(quarters));
             }
             if current.crop.is_some() {
                 set(Param::Crop, Value::Crop(None));

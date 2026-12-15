@@ -99,7 +99,7 @@ pub use library::{
 };
 pub use library::{
     CatalogRead, CatalogWrite, GeotagOptions, GeotagOutcome, GeotagReport, ImportedCameraProfile,
-    ImportedLut, KeywordListImport, Library, RemovalReport, RootStatus, SoftProof,
+    ImportedLut, KeywordListImport, Library, RemovalReport, RootStatus, SoftProof, TurnReport,
 };
 pub use library::{PlaceOutcome, PlacesOptions, PlacesReport};
 pub use panic_net::{install_panic_hook, install_panic_hook_recording};

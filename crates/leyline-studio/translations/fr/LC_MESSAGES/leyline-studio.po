@@ -5375,3 +5375,15 @@ msgstr "{0} exportée(s) vers {2}, {1} en échec ({3})."
 msgctxt "Tr"
 msgid "{0} printed to {2}, {1} failed ({3})."
 msgstr "{0} imprimée(s) vers {2}, {1} en échec ({3})."
+
+msgctxt "MenuBar"
+msgid "Rotate Left    Ctrl+["
+msgstr "Pivoter à gauche    Ctrl+["
+
+msgctxt "MenuBar"
+msgid "Rotate Right    Ctrl+]"
+msgstr "Pivoter à droite    Ctrl+]"
+
+msgctxt "ShortcutsDialog"
+msgid "Rotate left / right"
+msgstr "Pivoter à gauche / à droite"

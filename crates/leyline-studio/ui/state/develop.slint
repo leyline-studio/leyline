@@ -126,6 +126,9 @@ export global DevelopState {
     // Puts one panel group back to neutral in a single revision
     // (ADR 0112 §4); the identifier is `develop::reset_group`'s.
     callback reset-group(string);
+    // Rotate Right (`true`) or Left, on the selection — or on the photograph
+    // open here.
+    callback quarter-turn(bool);
     // Shows the photograph without one group — exactly what that group's
     // reset would write, rendered and not committed (ADR 0163); an empty
     // identifier brings the photograph back.

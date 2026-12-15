@@ -37,9 +37,10 @@ pub use settings::{
     CameraProfile, ColorGrading, ColorGradingZone, ColorRange, Crop, CurvePoint, Defringe,
     Demosaic, Grain, HighlightReconstruction, HslBand, LensCorrection, Levels, LocalAdjustment,
     LocalAdjustmentValues, LuminanceRange, Lut, Mask, NoiseReduction, OutputRendering,
-    ParametricCurve, Perspective, Point, PresetSettings, ProtectWithin, RangeMask, RedEye,
-    ReshapePoint, SETTINGS_KEYS, Settings, SettingsGroup, Sharpening, SourceEncoding, SpotRemoval,
-    StageVersions, ToneCurve, Vignette, WHITE_BALANCE_PRESETS, WhiteBalance, WhiteBalancePreset,
+    ParametricCurve, Perspective, Point, PresetSettings, ProtectWithin, QuarterTurn, RangeMask,
+    RedEye, ReshapePoint, SETTINGS_KEYS, Settings, SettingsGroup, Sharpening, SourceEncoding,
+    SpotRemoval, StageVersions, ToneCurve, Vignette, WHITE_BALANCE_PRESETS, WhiteBalance,
+    WhiteBalancePreset, split_rotation,
 };
 pub use tether::{CameraSetting, CameraSettings, TetherSetting};
 pub use types::{CollectionType, ColorLabel, MediaType, PickState, PreviewKind, PreviewOrigin};

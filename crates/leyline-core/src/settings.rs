@@ -17,9 +17,11 @@ use crate::error::{LeylineError, Result};
 // machinery built on it live beside it, re-exported so every path is unchanged.
 mod params;
 mod preset;
+mod quarter_turn;
 
 pub use params::*;
 pub use preset::*;
+pub use quarter_turn::{QuarterTurn, split_rotation};
 
 /// Most recent settings format version this engine knows how to write.
 pub const CURRENT_SCHEMA: u32 = 1;

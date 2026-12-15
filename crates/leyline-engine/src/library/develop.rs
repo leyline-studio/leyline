@@ -38,6 +38,29 @@ impl Library {
             .with_notifier(move |version_id| library.emit(Event::VersionChanged { version_id })))
     }
 
+    /// Turns each version a quarter, Lightroom's Rotate Left and Rotate
+    /// Right: one revision per version, its crop, masks and spots turned
+    /// along (`Settings::quarter_turned`). A version open in an edit session
+    /// elsewhere, or carrying a mask stored as an image, is reported and left
+    /// as it was; the others are still turned.
+    pub fn quarter_turn(&self, versions: &[VersionId], turn: QuarterTurn) -> TurnReport {
+        let mut report = TurnReport::default();
+        for &version in versions {
+            let turned = self.edit(version).and_then(|mut session| {
+                session.quarter_turn(turn)?;
+                session.commit()
+            });
+            match turned {
+                Ok(_) => report.turned.push(version),
+                Err(error) => report.failed.push(crate::presets::FailedApply {
+                    version,
+                    reason: error.to_string(),
+                }),
+            }
+        }
+        report
+    }
+
     /// Captures the fields of `groups` from `from`'s head into a named,
     /// stored preset (`docs/engine-api.md` §10.3).
     pub fn create_preset(
@@ -456,4 +479,13 @@ impl Library {
         luts.sort_by(|a, b| a.relative_path.cmp(&b.relative_path));
         Ok(luts)
     }
+}
+
+/// What [`Library::quarter_turn`] did.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct TurnReport {
+    /// Versions that received a turned revision, in request order.
+    pub turned: Vec<VersionId>,
+    /// Versions left as they were, with the reason.
+    pub failed: Vec<crate::presets::FailedApply>,
 }

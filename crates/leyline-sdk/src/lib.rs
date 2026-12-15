@@ -23,10 +23,11 @@ pub use leyline_core::{
     Demosaic, ExportPresetId, FolderId, Grain, HighlightReconstruction, HslBand, JobId, KeywordId,
     LensCorrection, Levels, LeylineError, LocalAdjustment, LocalAdjustmentValues, LuminanceRange,
     Lut, Mask, MediaType, NoiseReduction, ParametricCurve, Perspective, PickState, Point,
-    PresetFolderId, PresetId, PresetSettings, PreviewKind, PrintPresetId, ProtectWithin, RangeMask,
-    RedEye, ReshapePoint, Result, RevisionId, RevisionOrigin, SETTINGS_KEYS, Settings,
-    SettingsGroup, Sharpening, SpotRemoval, StageVersions, TetherSetting, ToneCurve, VersionId,
-    Vignette, WHITE_BALANCE_PRESETS, WhiteBalance, WhiteBalancePreset,
+    PresetFolderId, PresetId, PresetSettings, PreviewKind, PrintPresetId, ProtectWithin,
+    QuarterTurn, RangeMask, RedEye, ReshapePoint, Result, RevisionId, RevisionOrigin,
+    SETTINGS_KEYS, Settings, SettingsGroup, Sharpening, SpotRemoval, StageVersions, TetherSetting,
+    ToneCurve, VersionId, Vignette, WHITE_BALANCE_PRESETS, WhiteBalance, WhiteBalancePreset,
+    split_rotation,
 };
 
 /// Where Leyline keeps what lives outside any library (ADR 0181).
@@ -51,10 +52,10 @@ pub use leyline_engine::{
     PrintRequest, PrintedVersion, RangeSample, RejectReason, RemovalReport, RenameReport,
     RenamedAsset, ReprocessReport, ReproduceVerdict, Reproduction, Rgb8, RootStatus,
     STUDIO_LOCK_FILE, ScanOptions, ScanReport, SkippedFile, SoftProof, Source, SourceColor,
-    StudioLock, TCA_MIN_SAMPLES, TcaEstimate, TetherOptions, Value, Verdict, WatchError,
-    WatchSessionEvent, WatchedFile, changed_settings, decoder_version, install_panic_hook,
-    install_panic_hook_recording, neutral_settings, overlay, parametric_curve_samples,
-    session_folder, setting_changes, settings_with,
+    StudioLock, TCA_MIN_SAMPLES, TcaEstimate, TetherOptions, TurnReport, Value, Verdict,
+    WatchError, WatchSessionEvent, WatchedFile, changed_settings, decoder_version,
+    install_panic_hook, install_panic_hook_recording, neutral_settings, overlay,
+    parametric_curve_samples, session_folder, setting_changes, settings_with,
 };
 pub use leyline_engine::{PlaceOutcome, PlacesOptions, PlacesReport};
 

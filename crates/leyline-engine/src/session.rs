@@ -16,8 +16,8 @@ use leyline_catalog::{Catalog, RevisionRow};
 use leyline_core::{
     Backdrop, CURRENT_SCHEMA, CameraProfile, ColorGrading, Crop, Defringe, Demosaic, Grain,
     HighlightReconstruction, HslBand, LensCorrection, LeylineError, LocalAdjustment, Lut,
-    NoiseReduction, Perspective, PresetId, RedEye, ReshapePoint, Result, RevisionId, Settings,
-    Sharpening, SpotRemoval, ToneCurve, VersionId, Vignette, WhiteBalance,
+    NoiseReduction, Perspective, PresetId, QuarterTurn, RedEye, ReshapePoint, Result, RevisionId,
+    Settings, Sharpening, SpotRemoval, ToneCurve, VersionId, Vignette, WhiteBalance,
 };
 
 /// Default amendment window of `docs/catalog.md` §17.
@@ -349,6 +349,18 @@ impl<C: CatalogAccess> EditSession<C> {
             Pending::One(p) if p == param => Pending::One(param),
             _ => Pending::Many,
         };
+        Ok(())
+    }
+
+    /// Turns the photograph a quarter, with its crop, masks and spots
+    /// (`Settings::quarter_turned`). In memory, like [`EditSession::set`];
+    /// the caller commits. Several fields move at once, so it is never
+    /// folded into the previous revision.
+    pub fn quarter_turn(&mut self, turn: QuarterTurn) -> Result<()> {
+        let turned = self.settings.quarter_turned(turn)?;
+        turned.validate()?;
+        self.settings = turned;
+        self.pending = Pending::Many;
         Ok(())
     }
 

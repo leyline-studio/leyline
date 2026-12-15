@@ -19,6 +19,7 @@ use crate::preferences::SharedPreferences;
 use crate::ui::{DevelopState, DialogState, GridState, PreferencesState, StudioWindow, Tr};
 use crate::wiring::dialogs::preferences::with_preferences;
 use crate::wiring::grid::reload;
+use leyline_sdk::QuarterTurn;
 use slint::{ComponentHandle, Global, SharedString};
 
 /// Copy/paste develop settings between photos (distinct from named
@@ -76,6 +77,46 @@ pub(crate) fn wire_settings_clipboard(
                 file.update(|values| values.copy_groups = Some(crate::groups::from_mask(mask)))
             });
             DialogState::get(&window).set_dialog(SharedString::new());
+        });
+    }
+    {
+        let app = Rc::clone(app);
+        let handle = window.as_weak();
+        DevelopState::get(window).on_quarter_turn(move |right| {
+            let Some(window) = handle.upgrade() else {
+                return;
+            };
+            let mut app = app.borrow_mut();
+            // In Develop the photograph on screen, in the library the
+            // selection, like every other photo command.
+            let versions = match app.develop {
+                Some((_, version)) if DevelopState::get(&window).get_develop_mode() => {
+                    vec![version]
+                }
+                _ => selected_versions(&app, GridState::get(&window).get_selected()),
+            };
+            if versions.is_empty() {
+                return;
+            }
+            let turn = if right {
+                QuarterTurn::Right
+            } else {
+                QuarterTurn::Left
+            };
+            let report = app.library.quarter_turn(&versions, turn);
+            if let Err(error) = reload(&mut app, &window) {
+                report_error(&window, &error);
+            }
+            if app
+                .develop
+                .is_some_and(|(_, version)| report.turned.contains(&version))
+                && let Err(error) = refresh_develop(&mut app, &window)
+            {
+                report_error(&window, &error);
+            }
+            if let Some(failed) = report.failed.first() {
+                report_error(&window, &failed.reason);
+            }
         });
     }
     {

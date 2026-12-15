@@ -119,7 +119,7 @@ pub(crate) fn dev_model(settings: &Settings) -> crate::ui::DevSettings {
         saturation: settings.saturation as f32,
         wb_temp: wb.temperature as f32,
         wb_tint: wb.tint as f32,
-        rotation: settings.rotation as f32,
+        rotation: leyline_sdk::split_rotation(settings.rotation).1 as f32,
         perspective_vertical: settings.perspective.map_or(0, |p| p.vertical) as f32,
         perspective_horizontal: settings.perspective.map_or(0, |p| p.horizontal) as f32,
         crop_left: (crop.x * 100.0) as f32,

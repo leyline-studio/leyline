@@ -529,6 +529,25 @@ export component MenuBar inherits Rectangle {
                 }
             }
             MenuSep { }
+            // A quarter turn, the selection's way up: Lightroom's two rows
+            // and its two keys.
+            MenuRow {
+                title: @tr("Rotate Left    Ctrl+[");
+                enabled: GridState.selected >= 0;
+                activated => {
+                    DevelopState.quarter-turn(false);
+                    root.open-menu = "";
+                }
+            }
+            MenuRow {
+                title: @tr("Rotate Right    Ctrl+]");
+                enabled: GridState.selected >= 0;
+                activated => {
+                    DevelopState.quarter-turn(true);
+                    root.open-menu = "";
+                }
+            }
+            MenuSep { }
             // Copy/paste of develop settings had no menu bar entry at all
             // until ADR 0132 — only the grid's context menu and two
             // shortcuts nobody was told about. Three rows, because the two

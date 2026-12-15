@@ -1085,3 +1085,51 @@ fn the_view_before_the_backdrop_still_shows_what_the_backdrop_replaces() {
         .unwrap_or(0);
     assert_eq!(cache_before, cache_after, "a view writes nothing");
 }
+
+/// Rotate Right, Lightroom's: a landscape photograph comes out in portrait,
+/// and a version held open by an edit session is reported, not written
+/// behind that session's back.
+#[test]
+fn a_quarter_turn_stands_a_landscape_photograph_up() {
+    use leyline_core::{PreviewKind, QuarterTurn};
+    let dir = tempfile::tempdir().unwrap();
+    let library = Library::create(&dir.path().join("Turn"), "Turn").unwrap();
+    let source = dir.path().join("wide.png");
+    image::save_buffer(
+        &source,
+        &[120u8; 3 * 40 * 20],
+        40,
+        20,
+        image::ExtendedColorType::Rgb8,
+    )
+    .unwrap();
+    let options = ImportOptions {
+        copy_files: true,
+        recursive: false,
+        pair_companions: true,
+        thumbnails: false,
+    };
+    let registered = library
+        .import(&source, &options, |_, _| {})
+        .unwrap()
+        .imported[0]
+        .registered;
+
+    let report = library.quarter_turn(&[registered.version], QuarterTurn::Right);
+    assert_eq!(report.turned, vec![registered.version]);
+    assert!(report.failed.is_empty());
+    let preview = library
+        .preview(registered.asset, PreviewKind::Small)
+        .unwrap();
+    assert!(
+        preview.height > preview.width,
+        "{}x{}",
+        preview.width,
+        preview.height
+    );
+
+    let _session = library.edit(registered.version).unwrap();
+    let report = library.quarter_turn(&[registered.version], QuarterTurn::Left);
+    assert!(report.turned.is_empty());
+    assert_eq!(report.failed.len(), 1);
+}
