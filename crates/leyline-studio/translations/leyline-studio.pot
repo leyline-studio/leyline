@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-15 20:19+0000\n"
+"POT-Creation-Date: 2026-12-15 20:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2076,250 +2076,255 @@ msgctxt "DevelopPanel"
 msgid "Before"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1281
+#: crates/leyline-studio/ui/panels/develop.slint:1308
 msgctxt "DevelopPanel"
 msgid "Reset Crop"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1287
+#: crates/leyline-studio/ui/panels/develop.slint:1314
 msgctxt "DevelopPanel"
 msgid "Undo Last Spot"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1294
+#: crates/leyline-studio/ui/panels/develop.slint:1321
 msgctxt "DevelopPanel"
 msgid "Clear All Spots"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1301
+#: crates/leyline-studio/ui/panels/develop.slint:1328
 msgctxt "DevelopPanel"
 msgid "Show After    \\"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1301
+#: crates/leyline-studio/ui/panels/develop.slint:1328
 msgctxt "DevelopPanel"
 msgid "Compare Before/After    \\"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1308
+#: crates/leyline-studio/ui/panels/develop.slint:1335
 msgctxt "DevelopPanel"
 msgid "Reprocess    R"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1315
+#: crates/leyline-studio/ui/panels/develop.slint:1342
 msgctxt "DevelopPanel"
 msgid "Back to Library    G"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1464
+#: crates/leyline-studio/ui/panels/develop.slint:1491
 msgctxt "DevelopPanel"
 msgid "Free"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1481
+#: crates/leyline-studio/ui/panels/develop.slint:1508
 msgctxt "DevelopPanel"
 msgid "Turn"
 msgstr ""
 
+#: crates/leyline-studio/ui/panels/develop.slint:1519
+msgctxt "DevelopPanel"
+msgid "Level"
+msgstr ""
+
 #. what tells anyone it exists.
-#: crates/leyline-studio/ui/panels/develop.slint:1495
+#: crates/leyline-studio/ui/panels/develop.slint:1529
 msgctxt "DevelopPanel"
 msgid "Guide    O"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1496
+#: crates/leyline-studio/ui/panels/develop.slint:1530
 msgctxt "DevelopPanel"
 msgid "Thirds    O"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1497
+#: crates/leyline-studio/ui/panels/develop.slint:1531
 msgctxt "DevelopPanel"
 msgid "Golden    O"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1498
+#: crates/leyline-studio/ui/panels/develop.slint:1532
 msgctxt "DevelopPanel"
 msgid "Diagonals    O"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1499
+#: crates/leyline-studio/ui/panels/develop.slint:1533
 msgctxt "DevelopPanel"
 msgid "Grid    O"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1507
+#: crates/leyline-studio/ui/panels/develop.slint:1541
 msgctxt "DevelopPanel"
 msgid "Rotation"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1520
+#: crates/leyline-studio/ui/panels/develop.slint:1554
 msgctxt "DevelopPanel"
 msgid "Crop"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1523
+#: crates/leyline-studio/ui/panels/develop.slint:1557
 msgctxt "DevelopPanel"
 msgid "Left"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1535
+#: crates/leyline-studio/ui/panels/develop.slint:1569
 msgctxt "DevelopPanel"
 msgid "Top"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1547
+#: crates/leyline-studio/ui/panels/develop.slint:1581
 msgctxt "DevelopPanel"
 msgid "Width"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1559
+#: crates/leyline-studio/ui/panels/develop.slint:1593
 msgctxt "DevelopPanel"
 msgid "Height"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1573
+#: crates/leyline-studio/ui/panels/develop.slint:1607
 msgctxt "DevelopPanel"
 msgid "Reset crop"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1601 crates/leyline-studio/ui/panels/develop.slint:1630
+#: crates/leyline-studio/ui/panels/develop.slint:1635 crates/leyline-studio/ui/panels/develop.slint:1664
 msgctxt "DevelopPanel"
 msgid "Spot Removal"
 msgstr ""
 
 #. removal takes two.
-#: crates/leyline-studio/ui/panels/develop.slint:1611 crates/leyline-studio/ui/panels/develop.slint:1643
+#: crates/leyline-studio/ui/panels/develop.slint:1645 crates/leyline-studio/ui/panels/develop.slint:1677
 msgctxt "DevelopPanel"
 msgid "Red Eye"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1620 crates/leyline-studio/ui/panels/develop.slint:1656
+#: crates/leyline-studio/ui/panels/develop.slint:1654 crates/leyline-studio/ui/panels/develop.slint:1690
 msgctxt "DevelopPanel"
 msgid "Reshape"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1689
+#: crates/leyline-studio/ui/panels/develop.slint:1723
 msgctxt "DevelopPanel"
 msgid "Radial"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1699
+#: crates/leyline-studio/ui/panels/develop.slint:1733
 msgctxt "DevelopPanel"
 msgid "Gradient"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1709
+#: crates/leyline-studio/ui/panels/develop.slint:1743
 msgctxt "DevelopPanel"
 msgid "Brush"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1720
+#: crates/leyline-studio/ui/panels/develop.slint:1754
 msgctxt "DevelopPanel"
 msgid "Local Adjustments"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1821 crates/leyline-studio/ui/panels/develop.slint:1824
+#: crates/leyline-studio/ui/panels/develop.slint:1855 crates/leyline-studio/ui/panels/develop.slint:1858
 msgctxt "DevelopPanel"
 msgid "Show crushed shadows    J"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1847 crates/leyline-studio/ui/panels/develop.slint:1850
+#: crates/leyline-studio/ui/panels/develop.slint:1881 crates/leyline-studio/ui/panels/develop.slint:1884
 msgctxt "DevelopPanel"
 msgid "Show clipped highlights    J"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1900 crates/leyline-studio/ui/panels/develop.slint:1962
+#: crates/leyline-studio/ui/panels/develop.slint:1934 crates/leyline-studio/ui/panels/develop.slint:1996
 msgctxt "DevelopPanel"
 msgid "Basic"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1911
+#: crates/leyline-studio/ui/panels/develop.slint:1945
 msgctxt "DevelopPanel"
 msgid "Full"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1927
+#: crates/leyline-studio/ui/panels/develop.slint:1961
 msgctxt "DevelopPanel"
 msgid "Auto"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1934
+#: crates/leyline-studio/ui/panels/develop.slint:1968
 msgctxt "DevelopPanel"
 msgid "B&W"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1949
+#: crates/leyline-studio/ui/panels/develop.slint:1983
 msgctxt "DevelopPanel"
 msgid "Reset All"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1975
+#: crates/leyline-studio/ui/panels/develop.slint:2009
 msgctxt "DevelopPanel"
 msgid "Target"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1993
+#: crates/leyline-studio/ui/panels/develop.slint:2027
 msgctxt "DevelopPanel"
 msgid "Camera profile"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2006
+#: crates/leyline-studio/ui/panels/develop.slint:2040
 msgctxt "DevelopPanel"
 msgid "Creative LUT"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2022
+#: crates/leyline-studio/ui/panels/develop.slint:2056
 msgctxt "DevelopPanel"
 msgid "Lens correction"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2035
+#: crates/leyline-studio/ui/panels/develop.slint:2069
 msgctxt "DevelopPanel"
 msgid "Detail"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2055
+#: crates/leyline-studio/ui/panels/develop.slint:2089
 msgctxt "DevelopPanel"
 msgid "Effects"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2068
+#: crates/leyline-studio/ui/panels/develop.slint:2102
 msgctxt "DevelopPanel"
 msgid "Tone Curve"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2086
+#: crates/leyline-studio/ui/panels/develop.slint:2120
 msgctxt "DevelopPanel"
 msgid "Levels"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2099
+#: crates/leyline-studio/ui/panels/develop.slint:2133
 msgctxt "DevelopPanel"
 msgid "HSL Mixer"
 msgstr ""
 
 #. greying them out would suggest they were broken.
-#: crates/leyline-studio/ui/panels/develop.slint:2114
+#: crates/leyline-studio/ui/panels/develop.slint:2148
 msgctxt "DevelopPanel"
 msgid "In black and white, only Luminance acts: it is the B&W mix."
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2124
+#: crates/leyline-studio/ui/panels/develop.slint:2158
 msgctxt "DevelopPanel"
 msgid "Color Grading"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2137
+#: crates/leyline-studio/ui/panels/develop.slint:2171
 msgctxt "DevelopPanel"
 msgid "Soft Proof"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2146
+#: crates/leyline-studio/ui/panels/develop.slint:2180
 msgctxt "DevelopPanel"
 msgid "Geometry"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2161
+#: crates/leyline-studio/ui/panels/develop.slint:2195
 msgctxt "DevelopPanel"
 msgid "Keystone"
 msgstr ""

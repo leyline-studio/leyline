@@ -15,6 +15,25 @@ use slint::{ComponentHandle, Global};
 
 pub(super) fn wire_adjustments(app: &Rc<RefCell<App>>, window: &StudioWindow) {
     {
+        // Level: the drawn line becomes a straighten angle, and the slider's
+        // own edit path writes it, so undo and history see a slider move.
+        let handle = window.as_weak();
+        DevelopState::get(window).on_develop_level(move |px, py, rx, ry| {
+            let Some(window) = handle.upgrade() else {
+                return;
+            };
+            let state = DevelopState::get(&window);
+            let straighten = f64::from(state.get_dev().rotation);
+            if let Some(angle) = develop::level_rotation(
+                (f64::from(px), f64::from(py)),
+                (f64::from(rx), f64::from(ry)),
+                straighten,
+            ) {
+                state.invoke_develop_edit("rotation".into(), angle as f32);
+            }
+        });
+    }
+    {
         let app = Rc::clone(app);
         let handle = window.as_weak();
         DevelopState::get(window).on_develop_edit(move |slider, value| {

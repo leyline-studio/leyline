@@ -202,6 +202,9 @@ export global DevelopState {
     // because the guides are read against the photograph *before* the
     // correction (§4); `apply` solves and writes; `clear` drops the guides
     // without touching the revision.
+    // Level (the straighten tool): press and release of one drag, in the
+    // viewer's pixels — only their slope matters, so no letterbox.
+    callback develop-level(float, float, float, float);
     callback develop-keystone-begin();
     callback develop-keystone-drag(float, float, float, float, float, float, float, float);
     callback develop-keystone-apply();

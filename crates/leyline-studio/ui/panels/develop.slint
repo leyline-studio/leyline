@@ -347,8 +347,8 @@ export component DevelopPanel inherits HorizontalLayout {
                 root.spot-pending = false;
             }
             root.expand-local = true;
-        } else if (root.active-tool == "crop" || root.is-retouch-tool(root.active-tool)
-                || root.is-mask-tool(root.active-tool)) {
+        } else if (root.active-tool == "crop" || root.active-tool == "level"
+                || root.is-retouch-tool(root.active-tool) || root.is-mask-tool(root.active-tool)) {
             root.active-tool = "select";
             root.spot-pending = false;
         }
@@ -358,7 +358,7 @@ export component DevelopPanel inherits HorizontalLayout {
     // matches, rather than leave a panel open on a gesture that is not
     // the one the photograph answers.
     changed active-tool => {
-        if (self.active-tool != "crop" && root.rail-entry == "crop") {
+        if (self.active-tool != "crop" && self.active-tool != "level" && root.rail-entry == "crop") {
             root.rail-entry = "edit";
         }
         if (!root.is-retouch-tool(self.active-tool) && root.rail-entry == "retouch") {
@@ -967,6 +967,33 @@ export component DevelopPanel inherits HorizontalLayout {
                     stroke-width: 1px;
                 }
 
+                // Level: one drag along something that ought to be level
+                // or plumb, and the straighten angle is set so it is — the
+                // straighten tool of other editors. One line, then back to
+                // Crop, which is where the tool lives.
+                level-drag := TouchArea {
+                    enabled: root.active-tool == "level";
+                    mouse-cursor: crosshair;
+                    pointer-event(event) => {
+                        if (event.kind == PointerEventKind.up && event.button == PointerEventButton.left) {
+                            DevelopState.develop-level(
+                                self.pressed-x / 1px, self.pressed-y / 1px,
+                                self.mouse-x / 1px, self.mouse-y / 1px);
+                            root.active-tool = "crop";
+                        }
+                    }
+                }
+
+                if level-drag.pressed: Path {
+                    width: 100%;
+                    height: 100%;
+                    viewbox-width: self.width / 1px;
+                    viewbox-height: self.height / 1px;
+                    commands: "M\{level-drag.pressed-x / 1px} \{level-drag.pressed-y / 1px} L\{level-drag.mouse-x / 1px} \{level-drag.mouse-y / 1px}";
+                    stroke: Hues.guide;
+                    stroke-width: 1px;
+                }
+
                 // Keystone (ADR 0119): one drag per guide, drawn along
                 // something that ought to be straight. The tool stays armed
                 // — it takes at least two.
@@ -1488,6 +1515,13 @@ export component DevelopPanel inherits HorizontalLayout {
                     }
                     HorizontalLayout {
                         alignment: start;
+                        FilterChip {
+                            text: @tr("Level");
+                            active: root.active-tool == "level";
+                            clicked => {
+                                root.active-tool = root.active-tool == "level" ? "crop" : "level";
+                            }
+                        }
                         FilterChip {
                             // Names the guide currently drawn, and carries the key
                             // that cycles it: `O` is the gesture, and the chip is

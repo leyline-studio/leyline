@@ -647,6 +647,36 @@ pub fn reset_group(group: &str, current: &Settings) -> Vec<(Param, Value)> {
     changes
 }
 
+/// The straighten angle that makes one drawn line level — or plumb, when it
+/// was drawn steeper than 45°, which is how the straighten tool of other
+/// editors reads it too.
+///
+/// The viewer shows the photograph already turned by `straighten`, so the
+/// line's tilt is added on top of it. Screen y grows downwards, which makes a
+/// line falling to the right a clockwise tilt; rotation is clockwise as well,
+/// so the tilt is taken off. A drag shorter than a few pixels is a click and
+/// changes nothing.
+pub fn level_rotation(press: (f64, f64), release: (f64, f64), straighten: f64) -> Option<f64> {
+    let (dx, dy) = (release.0 - press.0, release.1 - press.1);
+    if dx.hypot(dy) < 4.0 {
+        return None;
+    }
+    // A line has no direction: fold its angle into (-90, 90], then into
+    // (-45, 45] around whichever of level and plumb it is nearer.
+    let mut tilt = dy.atan2(dx).to_degrees();
+    if tilt > 90.0 {
+        tilt -= 180.0;
+    } else if tilt <= -90.0 {
+        tilt += 180.0;
+    }
+    if tilt > 45.0 {
+        tilt -= 90.0;
+    } else if tilt < -45.0 {
+        tilt += 90.0;
+    }
+    Some((straighten - tilt).clamp(-45.0, 45.0))
+}
+
 /// Turns one drag on the develop viewer into a keystone guide (ADR 0119).
 ///
 /// Returns the line twice: in the frame the `perspective` stage sees, which

@@ -5455,3 +5455,7 @@ msgstr "Rallumer les lumières    L"
 msgctxt "ShortcutsDialog"
 msgid "Lights: dimmed, off, on"
 msgstr "Lumières : tamisées, éteintes, allumées"
+
+msgctxt "DevelopPanel"
+msgid "Level"
+msgstr "Niveau"

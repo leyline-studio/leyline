@@ -872,3 +872,26 @@ fn a_red_eye_click_appends_a_disk() {
     // A degenerate radius proposes nothing, matching `validate`.
     assert!(place_red_eye((50.0, 50.0), view, image, (0.0, 0.5, 0.6), &[]).is_none());
 }
+
+#[test]
+fn a_level_line_falling_to_the_right_turns_the_photo_back_anticlockwise() {
+    let turned = level_rotation((0.0, 0.0), (100.0, 10.0), 0.0).unwrap_or_default();
+    assert!((turned + 5.710_593).abs() < 1e-4, "{turned}");
+    // Drawn right to left, the same line gives the same answer.
+    let reversed = level_rotation((100.0, 10.0), (0.0, 0.0), 0.0).unwrap_or_default();
+    assert!((reversed - turned).abs() < 1e-9);
+}
+
+#[test]
+fn a_steep_line_is_made_plumb_and_the_current_angle_is_kept_under_it() {
+    // 10° off vertical, leaning right at the top, on a photo already at 2°.
+    let dx = 10f64.to_radians().tan() * 100.0;
+    let turned = level_rotation((0.0, 100.0), (dx, 0.0), 2.0).unwrap_or_default();
+    assert!((turned - 12.0).abs() < 1e-6, "{turned}");
+}
+
+#[test]
+fn a_click_levels_nothing_and_the_angle_stays_in_the_slider_range() {
+    assert_eq!(level_rotation((5.0, 5.0), (6.0, 6.0), 0.0), None);
+    assert_eq!(level_rotation((0.0, 0.0), (100.0, -80.0), 40.0), Some(45.0));
+}
