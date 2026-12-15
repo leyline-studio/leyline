@@ -23,7 +23,7 @@ mod cache;
 mod image;
 
 pub use cache::{PreviewCache, StoredPreview};
-pub use image::Rgb8;
+pub use image::{Rgb8, Rgb16};
 
 use leyline_core::PreviewKind;
 

@@ -197,13 +197,7 @@ pub fn render_scaled_in(
     scale: f32,
     output: leyline_color::OutputSpace,
 ) -> Result<Rendered> {
-    if settings.schema > CURRENT_SCHEMA {
-        return Err(LeylineError::NewerSettings {
-            schema: settings.schema,
-        });
-    }
-    settings.validate()?;
-    check_source_encoding(settings, source)?;
+    check_renderable(settings, source)?;
     stages::develop_scaled_in(
         image,
         settings,
@@ -216,6 +210,49 @@ pub fn render_scaled_in(
         scale,
         output,
     )
+}
+
+/// [`render_scaled_in`] at full size, kept at 16 bits per sample — the
+/// render a 16-bit export writes, with gradients 8 bits would step.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn render_16_in(
+    image: &RawImage,
+    settings: &Settings,
+    shot: Option<&LensShot>,
+    sensor: Option<&SensorShot>,
+    camera_profile: Option<&leyline_color::DcpProfile>,
+    lut: Option<&leyline_color::CubeLut>,
+    coverages: &crate::mask_coverage::MaskCoverages,
+    source: &Source,
+    output: leyline_color::OutputSpace,
+) -> Result<leyline_preview::Rgb16> {
+    check_renderable(settings, source)?;
+    let px = stages::develop_pixels_in(
+        image,
+        settings,
+        shot,
+        sensor,
+        camera_profile,
+        lut,
+        coverages,
+        source,
+        1.0,
+        output,
+    )?;
+    leyline_preview::Rgb16::new(px.width, px.height, px.to_rgb16())
+        .map_err(|e| LeylineError::InvalidImage(e.to_string()))
+}
+
+/// What every render checks before the first stage: a revision this engine
+/// can read, valid, and agreeing with its file.
+fn check_renderable(settings: &Settings, source: &Source) -> Result<()> {
+    if settings.schema > CURRENT_SCHEMA {
+        return Err(LeylineError::NewerSettings {
+            schema: settings.schema,
+        });
+    }
+    settings.validate()?;
+    check_source_encoding(settings, source)
 }
 
 /// Refuses a revision that claims its file is already in the working space

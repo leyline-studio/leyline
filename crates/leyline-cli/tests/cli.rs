@@ -1671,3 +1671,37 @@ fn a_wide_gamut_export_says_so_in_its_profile() {
     ]);
     assert!(!refused.status.success());
 }
+
+#[test]
+fn a_sixteen_bit_png_says_so_in_its_header_and_jpeg_refuses_it() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = library_with_a_photo(&dir);
+    let dest = dir.path().join("deep");
+    std::fs::create_dir_all(&dest).unwrap();
+    let out = run(&[
+        "export",
+        &root,
+        dest.to_str().unwrap(),
+        "1",
+        "--format",
+        "png",
+        "--bit-depth",
+        "16",
+    ]);
+    assert!(out.status.success(), "{}", stderr(&out));
+    let file = std::fs::read_dir(&dest).unwrap().next().unwrap().unwrap();
+    let bytes = std::fs::read(file.path()).unwrap();
+    // IHDR's bit depth, right after the signature, length, type and size.
+    assert_eq!(bytes[24], 16);
+
+    let jpeg = dir.path().join("jpeg");
+    let refused = run(&[
+        "export",
+        &root,
+        jpeg.to_str().unwrap(),
+        "1",
+        "--bit-depth",
+        "16",
+    ]);
+    assert!(!refused.status.success());
+}

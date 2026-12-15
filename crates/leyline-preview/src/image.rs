@@ -24,18 +24,7 @@ impl Rgb8 {
     /// Wraps a pixel buffer; `data` must hold exactly
     /// `width * height * 3` samples and both dimensions must be non-zero.
     pub fn new(width: u32, height: u32, data: Vec<u8>) -> Result<Rgb8, PreviewError> {
-        if width == 0 || height == 0 {
-            return Err(PreviewError::InvalidImage(format!(
-                "zero dimension: {width}x{height}"
-            )));
-        }
-        let expected = width as usize * height as usize * 3;
-        if data.len() != expected {
-            return Err(PreviewError::InvalidImage(format!(
-                "buffer holds {} bytes, {width}x{height} RGB needs {expected}",
-                data.len()
-            )));
-        }
+        check_size(width, height, data.len())?;
         Ok(Rgb8 {
             width,
             height,
@@ -97,16 +86,10 @@ impl Rgb8 {
     /// preserving aspect ratio. Never upscales: an image already small
     /// enough is returned unchanged.
     pub fn scaled_to_fit(&self, max_edge: u32) -> Rgb8 {
-        let longest = self.width.max(self.height);
-        if longest <= max_edge {
-            return self.clone();
+        match fitted(self.width, self.height, max_edge) {
+            Some((width, height)) => self.box_scaled(width, height),
+            None => self.clone(),
         }
-        let scale = |edge: u32| -> u32 {
-            let rounded = (u64::from(edge) * u64::from(max_edge) + u64::from(longest) / 2)
-                / u64::from(longest);
-            (rounded as u32).max(1)
-        };
-        self.box_scaled(scale(self.width), scale(self.height))
     }
 
     /// Returns the image scaled to fit inside a `max_width` x `max_height`
@@ -131,41 +114,138 @@ impl Rgb8 {
     /// rows are independent integer sums, so they run in parallel with a
     /// result identical to the sequential loop.
     fn box_scaled(&self, out_width: u32, out_height: u32) -> Rgb8 {
-        let (w, h) = (self.width as usize, self.height as usize);
-        let (ow, oh) = (out_width as usize, out_height as usize);
-        let mut data = vec![0u8; ow * oh * 3];
-
-        data.par_chunks_mut(ow * 3)
-            .enumerate()
-            .for_each(|(y, row)| {
-                let sy0 = y * h / oh;
-                let sy1 = ((y + 1) * h).div_ceil(oh).max(sy0 + 1);
-                for (x, out) in row.chunks_exact_mut(3).enumerate() {
-                    let sx0 = x * w / ow;
-                    let sx1 = ((x + 1) * w).div_ceil(ow).max(sx0 + 1);
-
-                    let mut sum = [0u64; 3];
-                    for sy in sy0..sy1 {
-                        for sx in sx0..sx1 {
-                            let offset = (sy * w + sx) * 3;
-                            for (channel, total) in sum.iter_mut().enumerate() {
-                                *total += u64::from(self.data[offset + channel]);
-                            }
-                        }
-                    }
-                    let count = ((sy1 - sy0) * (sx1 - sx0)) as u64;
-                    for (value, total) in out.iter_mut().zip(sum) {
-                        *value = ((total + count / 2) / count) as u8;
-                    }
-                }
-            });
-
         Rgb8 {
             width: out_width,
             height: out_height,
-            data,
+            data: box_scale(
+                &self.data,
+                (self.width, self.height),
+                (out_width, out_height),
+                |mean| mean as u8,
+            ),
         }
     }
+}
+
+/// An owned, tightly packed, interleaved 16-bit RGB image — what a 16-bit
+/// TIFF or PNG export is written from. Same invariant and same box filter as
+/// [`Rgb8`], at a depth a wide-gamut file needs to keep its gradients.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Rgb16 {
+    width: u32,
+    height: u32,
+    data: Vec<u16>,
+}
+
+impl Rgb16 {
+    /// Wraps a pixel buffer; `data` must hold exactly
+    /// `width * height * 3` samples and both dimensions must be non-zero.
+    pub fn new(width: u32, height: u32, data: Vec<u16>) -> Result<Rgb16, PreviewError> {
+        check_size(width, height, data.len())?;
+        Ok(Rgb16 {
+            width,
+            height,
+            data,
+        })
+    }
+
+    /// Width in pixels.
+    pub fn width(&self) -> u32 {
+        self.width
+    }
+
+    /// Height in pixels.
+    pub fn height(&self) -> u32 {
+        self.height
+    }
+
+    /// Pixel data, `width * height * 3` samples.
+    pub fn data(&self) -> &[u16] {
+        &self.data
+    }
+
+    /// [`Rgb8::scaled_to_fit`] at 16 bits.
+    pub fn scaled_to_fit(&self, max_edge: u32) -> Rgb16 {
+        match fitted(self.width, self.height, max_edge) {
+            Some((width, height)) => Rgb16 {
+                width,
+                height,
+                data: box_scale(
+                    &self.data,
+                    (self.width, self.height),
+                    (width, height),
+                    |mean| mean as u16,
+                ),
+            },
+            None => self.clone(),
+        }
+    }
+}
+
+/// Refuses a buffer that is not `width * height` RGB pixels.
+fn check_size(width: u32, height: u32, samples: usize) -> Result<(), PreviewError> {
+    if width == 0 || height == 0 {
+        return Err(PreviewError::InvalidImage(format!(
+            "zero dimension: {width}x{height}"
+        )));
+    }
+    let expected = width as usize * height as usize * 3;
+    if samples != expected {
+        return Err(PreviewError::InvalidImage(format!(
+            "buffer holds {samples} samples, {width}x{height} RGB needs {expected}"
+        )));
+    }
+    Ok(())
+}
+
+/// The size a `width` x `height` image takes so its longest edge is
+/// `max_edge`, aspect kept; `None` when it already fits — never upscales.
+fn fitted(width: u32, height: u32, max_edge: u32) -> Option<(u32, u32)> {
+    let longest = width.max(height);
+    if longest <= max_edge {
+        return None;
+    }
+    let scale = |edge: u32| -> u32 {
+        let rounded =
+            (u64::from(edge) * u64::from(max_edge) + u64::from(longest) / 2) / u64::from(longest);
+        (rounded as u32).max(1)
+    };
+    Some((scale(width), scale(height)))
+}
+
+/// Box-filter downscale of interleaved RGB samples to exactly `to`: each
+/// destination pixel is the rounded mean of its source rectangle. Generic
+/// over the sample depth; `narrow` turns a mean already in range back into
+/// a sample.
+fn box_scale<T>(data: &[T], from: (u32, u32), to: (u32, u32), narrow: fn(u64) -> T) -> Vec<T>
+where
+    T: Copy + Default + Send + Sync + Into<u64>,
+{
+    let (w, h) = (from.0 as usize, from.1 as usize);
+    let (ow, oh) = (to.0 as usize, to.1 as usize);
+    let mut out = vec![T::default(); ow * oh * 3];
+    out.par_chunks_mut(ow * 3).enumerate().for_each(|(y, row)| {
+        let sy0 = y * h / oh;
+        let sy1 = ((y + 1) * h).div_ceil(oh).max(sy0 + 1);
+        for (x, pixel) in row.chunks_exact_mut(3).enumerate() {
+            let sx0 = x * w / ow;
+            let sx1 = ((x + 1) * w).div_ceil(ow).max(sx0 + 1);
+            let mut sum = [0u64; 3];
+            for sy in sy0..sy1 {
+                for sx in sx0..sx1 {
+                    let offset = (sy * w + sx) * 3;
+                    for (channel, total) in sum.iter_mut().enumerate() {
+                        *total += data[offset + channel].into();
+                    }
+                }
+            }
+            let count = ((sy1 - sy0) * (sx1 - sx0)) as u64;
+            for (value, total) in pixel.iter_mut().zip(sum) {
+                *value = narrow((total + count / 2) / count);
+            }
+        }
+    });
+    out
 }
 
 #[cfg(test)]
@@ -267,5 +347,18 @@ mod tests {
         let image = Rgb8::new(2, 1, vec![0, 10, 255, 100, 20, 0]).unwrap();
         let scaled = image.scaled_to_fit(1);
         assert_eq!(scaled.data(), [50, 15, 128]);
+    }
+
+    #[test]
+    fn a_16_bit_image_averages_at_full_depth_and_keeps_its_aspect() {
+        // Two columns, 0 and 65535: their mean is mid-grey at 16 bits, a
+        // value 8 bits cannot hold.
+        let data: Vec<u16> = [0u16, 0, 0, 65535, 65535, 65535].repeat(2);
+        let image = Rgb16::new(2, 2, data).unwrap();
+        let half = image.scaled_to_fit(1);
+        assert_eq!((half.width(), half.height()), (1, 1));
+        assert_eq!(half.data(), &[32768, 32768, 32768]);
+        assert_eq!(image.scaled_to_fit(4), image);
+        assert!(Rgb16::new(2, 2, vec![0; 3]).is_err());
     }
 }

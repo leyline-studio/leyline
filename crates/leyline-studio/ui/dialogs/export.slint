@@ -59,6 +59,19 @@ export component ExportDialog inherits VerticalLayout {
                 }
             }
         }
+        // Depth, where the format has a choice: 16 bits keeps the gradients
+        // of a wide-gamut sky, and a file meant for further editing.
+        if DialogState.export-format == 1 || DialogState.export-format == 2: HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            for name[i] in [@tr("8 bits"), @tr("16 bits")]: FilterChip {
+                text: name;
+                active: DialogState.export-sixteen-bits == (i == 1);
+                clicked => {
+                    DialogState.export-sixteen-bits = i == 1;
+                }
+            }
+        }
         // The colour space (ADR 0027 §1). Adobe RGB holds greens and cyans
         // sRGB clips, for a colour-managed print chain; AVIF has no way to
         // say it, so the chip is greyed there.

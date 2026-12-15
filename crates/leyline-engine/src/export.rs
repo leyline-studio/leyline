@@ -224,44 +224,70 @@ pub(crate) fn render_export_to(
         })?;
     let lut = crate::lut::resolve_from_settings(&plan.library_root, &plan.develop)?;
     let coverages = crate::mask_coverage::resolve_from_settings(&plan.library_root, &plan.develop)?;
-    let rendered = crate::render::render_scaled_in(
-        &decoded,
-        &plan.develop,
-        plan.shot.as_ref(),
-        plan.sensor.as_ref(),
-        camera_profile.as_ref(),
-        lut.as_ref(),
-        &coverages,
-        &crate::source::color(&plan.source),
-        1.0,
-        settings.color_space,
-    )?;
-
-    let scaled;
-    let image = Rgb8::new(rendered.width, rendered.height, rendered.data)
-        .map_err(|e| LeylineError::InvalidImage(e.to_string()))?;
-    let output = match settings.max_edge {
-        Some(edge) if image.width().max(image.height()) > edge => {
-            scaled = image.scaled_to_fit(edge);
-            &scaled
-        }
-        _ => &image,
+    let source_color = crate::source::color(&plan.source);
+    let metadata = leyline_export::PhotoMetadata {
+        provenance: Some(plan.provenance(settings)),
+        ..plan.photo.clone()
     };
-
     if let Some(parent) = destination.parent() {
         std::fs::create_dir_all(parent)?;
     }
-    leyline_export::encode(
-        destination,
-        output.width(),
-        output.height(),
-        output.data(),
-        settings,
-        &leyline_export::PhotoMetadata {
-            provenance: Some(plan.provenance(settings)),
-            ..plan.photo.clone()
-        },
-    )
+    let invalid = |e: leyline_preview::PreviewError| LeylineError::InvalidImage(e.to_string());
+    match settings.bit_depth {
+        leyline_export::SampleDepth::Eight => {
+            let rendered = crate::render::render_scaled_in(
+                &decoded,
+                &plan.develop,
+                plan.shot.as_ref(),
+                plan.sensor.as_ref(),
+                camera_profile.as_ref(),
+                lut.as_ref(),
+                &coverages,
+                &source_color,
+                1.0,
+                settings.color_space,
+            )?;
+            let image =
+                Rgb8::new(rendered.width, rendered.height, rendered.data).map_err(invalid)?;
+            let image = match settings.max_edge {
+                Some(edge) => image.scaled_to_fit(edge),
+                None => image,
+            };
+            leyline_export::encode_samples(
+                destination,
+                image.width(),
+                image.height(),
+                leyline_export::Samples::Eight(image.data()),
+                settings,
+                &metadata,
+            )
+        }
+        leyline_export::SampleDepth::Sixteen => {
+            let image = crate::render::render_16_in(
+                &decoded,
+                &plan.develop,
+                plan.shot.as_ref(),
+                plan.sensor.as_ref(),
+                camera_profile.as_ref(),
+                lut.as_ref(),
+                &coverages,
+                &source_color,
+                settings.color_space,
+            )?;
+            let image = match settings.max_edge {
+                Some(edge) => image.scaled_to_fit(edge),
+                None => image,
+            };
+            leyline_export::encode_samples(
+                destination,
+                image.width(),
+                image.height(),
+                leyline_export::Samples::Sixteen(image.data()),
+                settings,
+                &metadata,
+            )
+        }
+    }
     .map_err(export_err)?;
 
     Ok(())

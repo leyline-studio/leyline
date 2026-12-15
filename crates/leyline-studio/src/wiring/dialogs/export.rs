@@ -12,7 +12,7 @@ use crate::app::{App, report_error, selected_indices, selected_versions};
 use crate::ui::{DialogState, GridState, LibraryState, StudioWindow, Tr};
 use leyline_sdk::{
     ExportFormat, ExportMetadata, ExportRecipe, ExportRequest, ExportSettings, OutputSpace,
-    VersionId, Watermark, WatermarkAnchor,
+    SampleDepth, VersionId, Watermark, WatermarkAnchor,
 };
 use slint::{ComponentHandle, Global, ModelRc, SharedString, VecModel};
 
@@ -114,6 +114,7 @@ pub(crate) fn wire_export(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                         ) {
                             Ok(settings) => ExportSettings {
                                 color_space: color_space_from_state(&window),
+                                bit_depth: depth_from_state(&window),
                                 ..settings
                             },
                             Err(message) => {
@@ -246,6 +247,7 @@ pub(crate) fn wire_export(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                         name,
                         ExportSettings {
                             color_space: color_space_from_state(&window),
+                            bit_depth: depth_from_state(&window),
                             ..settings
                         },
                     ),
@@ -358,6 +360,7 @@ pub(crate) fn export_settings(
         watermark,
         metadata,
         color_space: OutputSpace::Srgb,
+        bit_depth: SampleDepth::Eight,
     };
     // The module's promise, kept: an unusable recipe never reaches the
     // engine. It parsed here and it validates here, so the dialog can say
@@ -390,6 +393,17 @@ fn color_space_from_state(window: &StudioWindow) -> OutputSpace {
         1 => OutputSpace::AdobeRgb,
         2 => OutputSpace::DisplayP3,
         _ => OutputSpace::Srgb,
+    }
+}
+
+/// 16 bits when asked for and the format can hold it (PNG, TIFF); the chip
+/// is only shown for those two.
+fn depth_from_state(window: &StudioWindow) -> SampleDepth {
+    let dialog = DialogState::get(window);
+    if dialog.get_export_sixteen_bits() && matches!(dialog.get_export_format(), 1 | 2) {
+        SampleDepth::Sixteen
+    } else {
+        SampleDepth::Eight
     }
 }
 
@@ -511,6 +525,7 @@ mod tests {
                     watermark: None,
                     metadata: ExportMetadata::WithoutLocation,
                     color_space: OutputSpace::Srgb,
+                    bit_depth: SampleDepth::Eight,
                 }
             );
         }
@@ -674,6 +689,7 @@ mod tests {
                 watermark: None,
                 metadata: ExportMetadata::WithoutLocation,
                 color_space: OutputSpace::Srgb,
+                bit_depth: SampleDepth::Eight,
             }
         );
     }

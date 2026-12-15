@@ -190,12 +190,12 @@ Usage:
                                     only when bit for bit
   leyline export <library> <dest-dir> <version-id>...
                  [--preset <name>] [--format <f>] [--quality <1-100>] [--max-edge <px>]
-                 [--avif-speed <1-10>] [--concurrency <n>] [--metadata <m>] [--color-space <c>]
+                 [--avif-speed <1-10>] [--concurrency <n>] [--metadata <m>] [--color-space <c>] [--bit-depth <8|16>]
                  [--watermark <text>] [--watermark-anchor <a>]
                  [--watermark-size <%>] [--watermark-color <#RRGGBB>]
                  [--watermark-opacity <0-1>]
   leyline preset <library> <name> [--format <f>] [--quality <1-100>] [--max-edge <px>]
-                 [--avif-speed <1-10>] [--concurrency <n>] [--metadata <m>] [--color-space <c>]
+                 [--avif-speed <1-10>] [--concurrency <n>] [--metadata <m>] [--color-space <c>] [--bit-depth <8|16>]
                  [--watermark <text>] [--watermark-anchor <a>]
                  [--watermark-size <%>] [--watermark-color <#RRGGBB>]
                  [--watermark-opacity <0-1>]
@@ -281,6 +281,10 @@ Options:
                 srgb by default; adobe-rgb keeps greens and cyans sRGB would
                 clip, for colour-managed printing; display-p3 is the gamut of
                 recent screens and phones. AVIF is sRGB only
+  --bit-depth <8|16>
+                Bits per sample, 8 by default. 16 for PNG and TIFF only, and
+                without a watermark: smooth gradients in a wide-gamut file or
+                one meant for further editing
   --concurrency <n>
                 Photos an export batch keeps in flight, 4 by default
                 (ADR 0068). Higher is faster up to about 6 and costs ~0.7 GB

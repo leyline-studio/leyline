@@ -97,6 +97,15 @@ impl Pixels {
             .map(|&v| (v.clamp(0.0, 1.0) * 255.0).round() as u8)
             .collect()
     }
+
+    /// [`Pixels::to_rgb8`] at 16 bits: the same clamp and rounding, 65535
+    /// steps instead of 255 — what a 16-bit export keeps.
+    pub fn to_rgb16(&self) -> Vec<u16> {
+        self.data
+            .par_iter()
+            .map(|&v| (v.clamp(0.0, 1.0) * 65535.0).round() as u16)
+            .collect()
+    }
 }
 
 fn bad_length(image: &RawImage, expected: usize) -> LeylineError {

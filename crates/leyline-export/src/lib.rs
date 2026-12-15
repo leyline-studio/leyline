@@ -142,6 +142,55 @@ pub struct ExportSettings {
     /// before the choice existed keeps its exact bytes.
     #[serde(skip_serializing_if = "is_srgb")]
     pub color_space: leyline_color::OutputSpace,
+    /// Bits per sample. Sixteen only for PNG and TIFF, and without a
+    /// watermark; left out of the JSON at eight, so older recipes keep
+    /// their bytes.
+    #[serde(skip_serializing_if = "SampleDepth::is_eight")]
+    pub bit_depth: SampleDepth,
+}
+
+/// Bits per sample of an exported file.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum SampleDepth {
+    /// 8 bits: every format, and what every export was before the choice.
+    #[default]
+    Eight,
+    /// 16 bits: 256 times finer steps, so a wide-gamut sky or a file meant
+    /// for further editing keeps smooth gradients. PNG and TIFF only.
+    Sixteen,
+}
+
+impl SampleDepth {
+    fn is_eight(&self) -> bool {
+        *self == SampleDepth::Eight
+    }
+}
+
+/// Pixels handed to [`encode_samples`]: interleaved RGB, `width * height * 3`
+/// samples, at either depth.
+#[derive(Debug, Clone, Copy)]
+pub enum Samples<'a> {
+    /// 8-bit samples.
+    Eight(&'a [u8]),
+    /// 16-bit samples, native endianness.
+    Sixteen(&'a [u16]),
+}
+
+impl Samples<'_> {
+    fn len(&self) -> usize {
+        match self {
+            Samples::Eight(data) => data.len(),
+            Samples::Sixteen(data) => data.len(),
+        }
+    }
+
+    fn depth(&self) -> SampleDepth {
+        match self {
+            Samples::Eight(_) => SampleDepth::Eight,
+            Samples::Sixteen(_) => SampleDepth::Sixteen,
+        }
+    }
 }
 
 fn is_srgb(space: &leyline_color::OutputSpace) -> bool {
@@ -168,6 +217,7 @@ impl Default for ExportSettings {
             watermark: None,
             metadata: ExportMetadata::WithoutLocation,
             color_space: leyline_color::OutputSpace::Srgb,
+            bit_depth: SampleDepth::Eight,
         }
     }
 }
@@ -220,6 +270,19 @@ impl ExportSettings {
                     .to_owned(),
             ));
         }
+        if self.bit_depth == SampleDepth::Sixteen {
+            if !matches!(self.format, ExportFormat::Png | ExportFormat::Tiff) {
+                return Err(ExportError::InvalidSettings(
+                    "16 bits per sample is for PNG and TIFF only".to_owned(),
+                ));
+            }
+            // The watermark is drawn on 8-bit samples (ADR 0034).
+            if self.watermark.is_some() {
+                return Err(ExportError::InvalidSettings(
+                    "a watermark is drawn at 8 bits; export without it for 16 bits".to_owned(),
+                ));
+            }
+        }
         if self.max_edge == Some(0) {
             return Err(ExportError::InvalidSettings(
                 "max_edge must be strictly positive".to_owned(),
@@ -242,27 +305,57 @@ pub fn encode(
     settings: &ExportSettings,
     photo: &PhotoMetadata,
 ) -> Result<(), ExportError> {
+    encode_samples(path, width, height, Samples::Eight(rgb8), settings, photo)
+}
+
+/// [`encode`] at either depth: `samples` must be at the depth `settings`
+/// asks for, 16 bits only for the PNG and TIFF it allows.
+pub fn encode_samples(
+    path: &Path,
+    width: u32,
+    height: u32,
+    samples: Samples<'_>,
+    settings: &ExportSettings,
+    photo: &PhotoMetadata,
+) -> Result<(), ExportError> {
     settings.validate()?;
     let expected = width as usize * height as usize * 3;
-    if width == 0 || height == 0 || rgb8.len() != expected {
+    if width == 0 || height == 0 || samples.len() != expected {
         return Err(ExportError::InvalidImage(format!(
             "{width}x{height} RGB needs {expected} samples, got {}",
-            rgb8.len()
+            samples.len()
+        )));
+    }
+    if samples.depth() != settings.bit_depth {
+        return Err(ExportError::InvalidImage(format!(
+            "the recipe asks for {:?} samples, the image holds {:?}",
+            settings.bit_depth,
+            samples.depth()
         )));
     }
 
     // The watermark is the last thing that touches the pixels (ADR 0034), and
-    // it touches a copy: `rgb8` is the rendering of a revision, and a
+    // it touches a copy: the samples are the rendering of a revision, and a
     // decoration must not be burned into the caller's buffer (ADR 0051 §3).
+    // `validate` keeps it to 8 bits.
     let watermarked;
-    let rgb8 = match &settings.watermark {
-        Some(mark) => {
+    let samples = match (&settings.watermark, samples) {
+        (Some(mark), Samples::Eight(rgb8)) => {
             let mut pixels = rgb8.to_vec();
             watermark::draw(width, height, &mut pixels, mark)?;
             watermarked = pixels;
-            watermarked.as_slice()
+            Samples::Eight(watermarked.as_slice())
         }
-        None => rgb8,
+        (_, samples) => samples,
+    };
+
+    // JPEG, WebP and AVIF take 8-bit samples only; `validate` already
+    // refused the others, this keeps the refusal at the use.
+    let rgb8 = || match samples {
+        Samples::Eight(data) => Ok(data),
+        Samples::Sixteen(_) => Err(ExportError::InvalidSettings(
+            "16 bits per sample is for PNG and TIFF only".to_owned(),
+        )),
     };
 
     // Both blocks are built before the file is created, so an oversized one
@@ -307,14 +400,17 @@ pub fn encode(
                 .add_icc_profile(settings.color_space.icc_profile())
                 .map_err(|e| ExportError::Encode(e.to_string()))?;
             encoder
-                .encode(rgb8, w, h, jpeg_encoder::ColorType::Rgb)
+                .encode(rgb8()?, w, h, jpeg_encoder::ColorType::Rgb)
                 .map_err(|e| ExportError::Encode(e.to_string()))?;
         }
         ExportFormat::Png => {
             let file = std::fs::File::create(path)?;
             let mut info = png::Info::with_size(width, height);
             info.color_type = png::ColorType::Rgb;
-            info.bit_depth = png::BitDepth::Eight;
+            info.bit_depth = match samples {
+                Samples::Eight(_) => png::BitDepth::Eight,
+                Samples::Sixteen(_) => png::BitDepth::Sixteen,
+            };
             info.icc_profile = Some(settings.color_space.icc_profile().into());
             info.exif_metadata = exif.map(Into::into);
             let mut encoder = png::Encoder::with_info(std::io::BufWriter::new(file), info)
@@ -327,8 +423,20 @@ pub fn encode(
             let mut writer = encoder
                 .write_header()
                 .map_err(|e| ExportError::Encode(e.to_string()))?;
+            // PNG stores 16-bit samples big-endian.
+            let wide;
+            let bytes = match samples {
+                Samples::Eight(data) => data,
+                Samples::Sixteen(data) => {
+                    wide = data
+                        .iter()
+                        .flat_map(|v| v.to_be_bytes())
+                        .collect::<Vec<u8>>();
+                    wide.as_slice()
+                }
+            };
             writer
-                .write_image_data(rgb8)
+                .write_image_data(bytes)
                 .map_err(|e| ExportError::Encode(e.to_string()))?;
         }
         ExportFormat::Tiff => {
@@ -338,22 +446,24 @@ pub fn encode(
                 .with_compression(tiff::encoder::Compression::Deflate(
                     tiff::encoder::DeflateLevel::default(),
                 ));
-            let mut image = encoder
-                .new_image::<tiff::encoder::colortype::RGB8>(width, height)
-                .map_err(|e| ExportError::Encode(e.to_string()))?;
-            image
-                .encoder()
-                .write_tag(
-                    tiff::tags::Tag::IccProfile,
-                    settings.color_space.icc_profile(),
-                )
-                .map_err(|e| ExportError::Encode(e.to_string()))?;
-            if let Some(photo) = &written {
-                write_tiff_tags(image.encoder(), photo, xmp.as_deref())?;
+            let icc = settings.color_space.icc_profile();
+            let tags = written.as_ref().map(|photo| (photo, xmp.as_deref()));
+            match samples {
+                Samples::Eight(data) => write_tiff::<tiff::encoder::colortype::RGB8, _>(
+                    &mut encoder,
+                    (width, height),
+                    data,
+                    icc,
+                    tags,
+                )?,
+                Samples::Sixteen(data) => write_tiff::<tiff::encoder::colortype::RGB16, _>(
+                    &mut encoder,
+                    (width, height),
+                    data,
+                    icc,
+                    tags,
+                )?,
             }
-            image
-                .write_data(rgb8)
-                .map_err(|e| ExportError::Encode(e.to_string()))?;
         }
         ExportFormat::Webp => {
             let file = std::fs::File::create(path)?;
@@ -366,12 +476,12 @@ pub fn encode(
                 encoder.set_xmp_metadata(packet.into_bytes());
             }
             encoder
-                .encode(rgb8, width, height, image_webp::ColorType::Rgb8)
+                .encode(rgb8()?, width, height, image_webp::ColorType::Rgb8)
                 .map_err(|e| ExportError::Encode(e.to_string()))?;
         }
         ExportFormat::Avif => {
             use rgb::FromSlice;
-            let image = ravif::Img::new(rgb8.as_rgb(), width as usize, height as usize);
+            let image = ravif::Img::new(rgb8()?.as_rgb(), width as usize, height as usize);
             let encoded = ravif::Encoder::new()
                 .with_quality(f32::from(settings.quality))
                 .with_speed(settings.avif_speed)
@@ -388,6 +498,32 @@ const JPEG_SEGMENT_LIMIT: usize = 65_533;
 
 /// TIFF carries its metadata in IFD 0 itself: the baseline tags, and the
 /// whole XMP packet as tag 700 (ADR 0157 §5).
+/// One TIFF image at the sample type `C`: the profile, the metadata tags,
+/// then the pixels — the same for 8 and 16 bits.
+fn write_tiff<C, W>(
+    encoder: &mut tiff::encoder::TiffEncoder<W>,
+    (width, height): (u32, u32),
+    data: &[C::Inner],
+    icc: &[u8],
+    tags: Option<(&PhotoMetadata, Option<&str>)>,
+) -> Result<(), ExportError>
+where
+    C: tiff::encoder::colortype::ColorType,
+    [C::Inner]: tiff::encoder::TiffValue,
+    W: std::io::Write + std::io::Seek,
+{
+    let failed = |e: tiff::TiffError| ExportError::Encode(e.to_string());
+    let mut image = encoder.new_image::<C>(width, height).map_err(failed)?;
+    image
+        .encoder()
+        .write_tag(tiff::tags::Tag::IccProfile, icc)
+        .map_err(failed)?;
+    if let Some((photo, xmp)) = tags {
+        write_tiff_tags(image.encoder(), photo, xmp)?;
+    }
+    image.write_data(data).map_err(failed)
+}
+
 fn write_tiff_tags<W: std::io::Write + std::io::Seek, K: tiff::encoder::TiffKind>(
     ifd: &mut tiff::encoder::DirectoryEncoder<'_, W, K>,
     photo: &PhotoMetadata,
@@ -645,6 +781,93 @@ mod tests {
     }
 
     #[test]
+    fn sixteen_bit_png_and_tiff_read_back_at_full_depth() {
+        let dir = tempfile::tempdir().unwrap();
+        // A value 8 bits cannot hold: 1000 / 65535.
+        let samples: Vec<u16> = vec![1000, 32768, 65535, 0, 1, 2];
+        for format in [ExportFormat::Png, ExportFormat::Tiff] {
+            let settings = ExportSettings {
+                format,
+                bit_depth: SampleDepth::Sixteen,
+                ..ExportSettings::default()
+            };
+            let path = dir.path().join(format!("deep.{}", format.extension()));
+            encode_samples(
+                &path,
+                2,
+                1,
+                Samples::Sixteen(&samples),
+                &settings,
+                &PhotoMetadata::default(),
+            )
+            .unwrap();
+            let read: Vec<u16> = match format {
+                ExportFormat::Png => {
+                    let file = std::io::BufReader::new(std::fs::File::open(&path).unwrap());
+                    let mut reader = png::Decoder::new(file).read_info().unwrap();
+                    assert_eq!(reader.info().bit_depth, png::BitDepth::Sixteen);
+                    let mut bytes = vec![0; reader.output_buffer_size().unwrap()];
+                    reader.next_frame(&mut bytes).unwrap();
+                    bytes
+                        .chunks_exact(2)
+                        .map(|b| u16::from_be_bytes([b[0], b[1]]))
+                        .collect()
+                }
+                _ => {
+                    let mut decoder =
+                        tiff::decoder::Decoder::new(std::fs::File::open(&path).unwrap()).unwrap();
+                    match decoder.read_image().unwrap() {
+                        tiff::decoder::DecodingResult::U16(data) => data,
+                        _ => panic!("a 16-bit TIFF reads back as 16 bits"),
+                    }
+                }
+            };
+            assert_eq!(read, samples, "{format:?}");
+        }
+    }
+
+    #[test]
+    fn sixteen_bits_is_refused_where_it_cannot_be_kept() {
+        for settings in [
+            ExportSettings {
+                bit_depth: SampleDepth::Sixteen,
+                ..ExportSettings::default()
+            },
+            ExportSettings {
+                format: ExportFormat::Tiff,
+                bit_depth: SampleDepth::Sixteen,
+                watermark: Some(Watermark {
+                    text: "x".to_owned(),
+                    ..Watermark::default()
+                }),
+                ..ExportSettings::default()
+            },
+        ] {
+            assert!(matches!(
+                settings.validate(),
+                Err(ExportError::InvalidSettings(_))
+            ));
+        }
+        // And an image at the wrong depth for its recipe.
+        let dir = tempfile::tempdir().unwrap();
+        assert!(
+            encode_samples(
+                &dir.path().join("x.png"),
+                1,
+                1,
+                Samples::Eight(&[0, 0, 0]),
+                &ExportSettings {
+                    format: ExportFormat::Png,
+                    bit_depth: SampleDepth::Sixteen,
+                    ..ExportSettings::default()
+                },
+                &PhotoMetadata::default(),
+            )
+            .is_err()
+        );
+    }
+
+    #[test]
     fn avif_refuses_adobe_rgb() {
         let settings = ExportSettings {
             format: ExportFormat::Avif,
@@ -697,6 +920,7 @@ mod tests {
             }),
             metadata: ExportMetadata::Full,
             color_space: leyline_color::OutputSpace::AdobeRgb,
+            bit_depth: SampleDepth::Eight,
         };
         assert_eq!(
             ExportSettings::parse(&settings.to_json()).unwrap(),

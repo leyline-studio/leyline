@@ -293,6 +293,7 @@ fn every_request_is_constructible(
                 max_edge: Some(2048),
                 metadata: leyline_sdk::ExportMetadata::WithoutLocation,
                 color_space: leyline_sdk::OutputSpace::AdobeRgb,
+                bit_depth: leyline_sdk::SampleDepth::Eight,
                 watermark: Some(Watermark {
                     text: "© 2026".to_owned(),
                     font: WatermarkFont::Sans,

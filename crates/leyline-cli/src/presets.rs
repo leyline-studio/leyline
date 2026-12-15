@@ -181,6 +181,7 @@ pub(crate) fn preset(args: &[String]) -> Result<(), String> {
             "max-edge",
             "metadata",
             "color-space",
+            "bit-depth",
             "watermark",
             "watermark-anchor",
             "watermark-size",

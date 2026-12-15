@@ -40,6 +40,13 @@ pub(crate) fn recipe(options: &Options) -> Result<ExportSettings, String> {
             }
         };
     }
+    if let Some(depth) = options.value("bit-depth") {
+        settings.bit_depth = match depth {
+            "8" => leyline_sdk::SampleDepth::Eight,
+            "16" => leyline_sdk::SampleDepth::Sixteen,
+            other => return Err(format!("unknown bit depth {other:?}, expected 8/16")),
+        };
+    }
     if let Some(space) = options.value("color-space") {
         settings.color_space = match space {
             "srgb" => leyline_sdk::OutputSpace::Srgb,
@@ -224,6 +231,7 @@ pub(crate) fn export(args: &[String]) -> Result<(), String> {
             "max-edge",
             "metadata",
             "color-space",
+            "bit-depth",
             "watermark",
             "watermark-anchor",
             "watermark-size",
@@ -251,10 +259,11 @@ pub(crate) fn export(args: &[String]) -> Result<(), String> {
                 || options.value("max-edge").is_some()
                 || options.value("metadata").is_some()
                 || options.value("color-space").is_some()
+                || options.value("bit-depth").is_some()
                 || options.value("watermark").is_some()
             {
                 return Err("--preset already defines the recipe; \
-                     drop --format/--quality/--avif-speed/--max-edge/--metadata/--color-space/--watermark"
+                     drop --format/--quality/--avif-speed/--max-edge/--metadata/--color-space/--bit-depth/--watermark"
                     .to_owned());
             }
             let stored = library

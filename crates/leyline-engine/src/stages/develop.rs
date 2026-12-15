@@ -128,6 +128,40 @@ pub(crate) fn develop_scaled_in(
     scale: f32,
     output: leyline_color::OutputSpace,
 ) -> Result<Rendered> {
+    let px = develop_pixels_in(
+        image,
+        settings,
+        shot,
+        sensor,
+        camera_profile,
+        lut,
+        coverages,
+        source,
+        scale,
+        output,
+    )?;
+    Ok(Rendered {
+        width: px.width,
+        height: px.height,
+        data: px.to_rgb8(),
+    })
+}
+
+/// The whole plan, left as the floating-point buffer rank 900 wrote: what
+/// [`develop_scaled_in`] quantizes to 8 bits, and a 16-bit export to 16.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn develop_pixels_in(
+    image: &RawImage,
+    settings: &Settings,
+    shot: Option<&LensShot>,
+    sensor: Option<&SensorShot>,
+    camera_profile: Option<&DcpProfile>,
+    lut: Option<&leyline_color::CubeLut>,
+    coverages: &crate::mask_coverage::MaskCoverages,
+    source: &Source,
+    scale: f32,
+    output: leyline_color::OutputSpace,
+) -> Result<Pixels> {
     let plan = plan(settings)?;
     let ctx = Context {
         settings,
@@ -145,11 +179,7 @@ pub(crate) fn develop_scaled_in(
     for (_, version) in plan {
         version.run(&mut px, &ctx);
     }
-    Ok(Rendered {
-        width: px.width,
-        height: px.height,
-        data: px.to_rgb8(),
-    })
+    Ok(px)
 }
 
 /// Rank of the local adjustments stage — where a mask's coverage is decided.
