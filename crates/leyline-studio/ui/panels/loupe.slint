@@ -19,6 +19,12 @@ import { PhotoInfo, PhotoKeywords } from "photo_details.slint";
 import { Rail } from "rail.slint";
 
 export component LoupePanel inherits HorizontalLayout {
+    // Where the photographs are, in window coordinates, for Lights Out:
+    // everything around it is dimmed.
+    out property <length> stage-x: stage.absolute-position.x;
+    out property <length> stage-y: stage.absolute-position.y;
+    out property <length> stage-width: stage.width;
+    out property <length> stage-height: stage.height;
     // Panel folding, owned by the window (ADR 0055 §6): the rail's panel
     // with the width, the rail with the side panels, the filmstrip with
     // the chrome.
@@ -66,7 +72,7 @@ export component LoupePanel inherits HorizontalLayout {
             height: Frame.top-bar;
         }
 
-        Rectangle {
+        stage := Rectangle {
             vertical-stretch: 1;
 
             ZoomableImage {

@@ -39,6 +39,8 @@ export component MenuBar inherits Rectangle {
     in property <bool> full-screen;
     in property <bool> panels-folded;
     in property <bool> chrome-folded;
+    // Lights Out (`L`): the window owns it, the View menu cycles it.
+    in-out property <int> lights;
     callback toggle-full-screen();
     callback fold-panels();
     callback fold-everything();
@@ -847,6 +849,15 @@ export component MenuBar inherits Rectangle {
         if root.open-menu == "view": MenuDropdown {
             x: menus.x + view-label.x;
             y: Frame.top-bar;
+            MenuRow {
+                title: root.lights == 0 ? @tr("Dim the Lights    L")
+                    : root.lights == 1 ? @tr("Lights Off    L") : @tr("Lights On    L");
+                activated => {
+                    root.lights = Math.mod(root.lights + 1, 3);
+                    root.open-menu = "";
+                }
+            }
+            MenuSep { }
             MenuRow {
                 title: @tr("Library    G");
                 enabled: DevelopState.develop-mode || GridState.loupe-mode

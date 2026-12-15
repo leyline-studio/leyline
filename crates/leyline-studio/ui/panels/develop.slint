@@ -46,6 +46,12 @@ component CropRatioChip inherits FilterChip {
 }
 
 export component DevelopPanel inherits HorizontalLayout {
+    // Where the photographs are, in window coordinates, for Lights Out:
+    // everything around it is dimmed.
+    out property <length> stage-x: preview.absolute-position.x;
+    out property <length> stage-y: preview.absolute-position.y;
+    out property <length> stage-width: preview.width;
+    out property <length> stage-height: preview.height;
     // Hands keyboard focus back to the window after a field of the Info or
     // Keywords panel is validated, as the browser's detail panel does.
     callback return-focus();

@@ -8,7 +8,7 @@
 // mounted in.
 
 import { Palette } from "std-widgets.slint";
-import { Frame, Theme } from "theme.slint";
+import { Frame, Hues, Theme } from "theme.slint";
 import { Cell, CollectionRow, ColorGradingZoneValues, CurveMarker, DevSettings, FolderRow, HslBandValues, KeywordRow, MapPinMarker, MaskDab, MaskRow, PresetRow, ProfileRow, SurveyCell, TetherControl, Tr } from "types.slint";
 import { CollectionState } from "state/collection.slint";
 import { FolderState } from "state/folder.slint";
@@ -305,6 +305,10 @@ export component StudioWindow inherits Window {
             // because that branch swallows every key it does not know:
             // `F` is one of the three gestures that work in every module,
             // with the two folds under it.
+            if ((event.text == "l" || event.text == "L") && !event.modifiers.control) {
+                root.lights = Math.mod(root.lights + 1, 3);
+                return accept;
+            }
             if (event.text == "f" || event.text == "F") {
                 root.full-screen = !root.full-screen;
                 return accept;
@@ -776,6 +780,51 @@ export component StudioWindow inherits Window {
         }
     }
 
+    // Lights Out (`L`), as Lightroom has it: on, dimmed, off. Only over the
+    // three views that have one place where the photographs are.
+    in-out property <int> lights: 0;
+    property <bool> lights-apply: root.lights > 0 && DialogState.dialog == "" && !MapState.map-mode
+        && !GridState.compare-mode && !GridState.survey-mode;
+    property <length> stage-x: DevelopState.develop-mode ? develop.stage-x
+        : GridState.loupe-mode ? loupe.stage-x : browser.stage-x;
+    property <length> stage-y: DevelopState.develop-mode ? develop.stage-y
+        : GridState.loupe-mode ? loupe.stage-y : browser.stage-y;
+    property <length> stage-width: DevelopState.develop-mode ? develop.stage-width
+        : GridState.loupe-mode ? loupe.stage-width : browser.stage-width;
+    property <length> stage-height: DevelopState.develop-mode ? develop.stage-height
+        : GridState.loupe-mode ? loupe.stage-height : browser.stage-height;
+    property <color> lights-veil: root.lights == 1 ? Hues.lights-dim : Hues.lights-off;
+    // Four bands around the stage. They catch no input: the window stays
+    // usable in the dark, as it does in Lightroom.
+    if root.lights-apply: Rectangle {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.stage-y;
+        background: root.lights-veil;
+    }
+    if root.lights-apply: Rectangle {
+        x: 0;
+        y: root.stage-y + root.stage-height;
+        width: root.width;
+        height: max(0px, root.height - self.y);
+        background: root.lights-veil;
+    }
+    if root.lights-apply: Rectangle {
+        x: 0;
+        y: root.stage-y;
+        width: root.stage-x;
+        height: root.stage-height;
+        background: root.lights-veil;
+    }
+    if root.lights-apply: Rectangle {
+        x: root.stage-x + root.stage-width;
+        y: root.stage-y;
+        width: max(0px, root.width - self.x);
+        height: root.stage-height;
+        background: root.lights-veil;
+    }
+
     menubar := MenuBar {
         // The window owns full screen and the folds; the bar reports the
         // click (ADR 0146 §5). `zoom-to-100` is dispatched here for the
@@ -784,6 +833,7 @@ export component StudioWindow inherits Window {
         full-screen: root.full-screen;
         panels-folded: root.side-panels-hidden;
         chrome-folded: root.chrome-hidden;
+        lights <=> root.lights;
         toggle-full-screen => {
             root.full-screen = !root.full-screen;
         }

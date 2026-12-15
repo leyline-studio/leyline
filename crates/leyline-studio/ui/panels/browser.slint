@@ -27,6 +27,12 @@ import { PreferencesState } from "../state/preferences.slint";
 import { HintState } from "../state/hint.slint";
 
 export component BrowserPanel inherits HorizontalLayout {
+    // Where the photographs are, in window coordinates, for Lights Out:
+    // everything around it is dimmed.
+    out property <length> stage-x: flick.absolute-position.x;
+    out property <length> stage-y: flick.absolute-position.y;
+    out property <length> stage-width: flick.width;
+    out property <length> stage-height: flick.height;
     // Hands keyboard focus back to the window's `FocusScope` after a text
     // field is validated, so the single-key shortcuts start working again
     // instead of typing into the box. A callback rather than a global: this

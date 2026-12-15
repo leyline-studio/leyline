@@ -5439,3 +5439,19 @@ msgstr "Sans note"
 msgctxt "ShortcutsDialog"
 msgid "Select the picks"
 msgstr "Sélectionner les retenues"
+
+msgctxt "MenuBar"
+msgid "Dim the Lights    L"
+msgstr "Tamiser les lumières    L"
+
+msgctxt "MenuBar"
+msgid "Lights Off    L"
+msgstr "Éteindre les lumières    L"
+
+msgctxt "MenuBar"
+msgid "Lights On    L"
+msgstr "Rallumer les lumières    L"
+
+msgctxt "ShortcutsDialog"
+msgid "Lights: dimmed, off, on"
+msgstr "Lumières : tamisées, éteintes, allumées"
