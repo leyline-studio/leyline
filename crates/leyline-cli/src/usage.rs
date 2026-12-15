@@ -190,12 +190,12 @@ Usage:
                                     only when bit for bit
   leyline export <library> <dest-dir> <version-id>...
                  [--preset <name>] [--format <f>] [--quality <1-100>] [--max-edge <px>]
-                 [--avif-speed <1-10>] [--concurrency <n>] [--metadata <m>]
+                 [--avif-speed <1-10>] [--concurrency <n>] [--metadata <m>] [--color-space <c>]
                  [--watermark <text>] [--watermark-anchor <a>]
                  [--watermark-size <%>] [--watermark-color <#RRGGBB>]
                  [--watermark-opacity <0-1>]
   leyline preset <library> <name> [--format <f>] [--quality <1-100>] [--max-edge <px>]
-                 [--avif-speed <1-10>] [--concurrency <n>] [--metadata <m>]
+                 [--avif-speed <1-10>] [--concurrency <n>] [--metadata <m>] [--color-space <c>]
                  [--watermark <text>] [--watermark-anchor <a>]
                  [--watermark-size <%>] [--watermark-color <#RRGGBB>]
                  [--watermark-opacity <0-1>]
@@ -276,6 +276,10 @@ Options:
                 GPS position, city, state and country. without-location by
                 default; none writes only the colour profile. AVIF files
                 carry none of it
+  --color-space <srgb|adobe-rgb>
+                The space the file is written in, with its profile embedded:
+                srgb by default; adobe-rgb keeps greens and cyans sRGB would
+                clip, for colour-managed printing. AVIF is sRGB only
   --concurrency <n>
                 Photos an export batch keeps in flight, 4 by default
                 (ADR 0068). Higher is faster up to about 6 and costs ~0.7 GB

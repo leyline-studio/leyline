@@ -180,6 +180,7 @@ pub(crate) fn preset(args: &[String]) -> Result<(), String> {
             "avif-speed",
             "max-edge",
             "metadata",
+            "color-space",
             "watermark",
             "watermark-anchor",
             "watermark-size",

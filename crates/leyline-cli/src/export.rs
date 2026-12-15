@@ -40,6 +40,17 @@ pub(crate) fn recipe(options: &Options) -> Result<ExportSettings, String> {
             }
         };
     }
+    if let Some(space) = options.value("color-space") {
+        settings.color_space = match space {
+            "srgb" => leyline_sdk::OutputSpace::Srgb,
+            "adobe-rgb" => leyline_sdk::OutputSpace::AdobeRgb,
+            other => {
+                return Err(format!(
+                    "unknown colour space {other:?}, expected srgb/adobe-rgb"
+                ));
+            }
+        };
+    }
     // The line, then its decoration (ADR 0106 §1). The ranges are not
     // restated here: `validate` below owns them, and a client that copied
     // them would be a second place to correct them.
@@ -211,6 +222,7 @@ pub(crate) fn export(args: &[String]) -> Result<(), String> {
             "concurrency",
             "max-edge",
             "metadata",
+            "color-space",
             "watermark",
             "watermark-anchor",
             "watermark-size",
@@ -237,10 +249,11 @@ pub(crate) fn export(args: &[String]) -> Result<(), String> {
                 || options.value("avif-speed").is_some()
                 || options.value("max-edge").is_some()
                 || options.value("metadata").is_some()
+                || options.value("color-space").is_some()
                 || options.value("watermark").is_some()
             {
                 return Err("--preset already defines the recipe; \
-                     drop --format/--quality/--avif-speed/--max-edge/--metadata/--watermark"
+                     drop --format/--quality/--avif-speed/--max-edge/--metadata/--color-space/--watermark"
                     .to_owned());
             }
             let stored = library
