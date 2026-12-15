@@ -25,6 +25,16 @@ pub const REC2020_TO_LINEAR_SRGB: Matrix3 = [
     [-0.018_151, -0.100_579, 1.118_730],
 ];
 
+/// Linear Rec. 2020 (D65) → linear Adobe RGB (1998) (D65), the export
+/// output's other space. Built like [`REC2020_TO_LINEAR_SRGB`], from the two
+/// sets of primaries: rows sum to 1, and greens and cyans sRGB would clip
+/// still fit, since Adobe RGB's green primary sits much further out.
+pub const REC2020_TO_LINEAR_ADOBE_RGB: Matrix3 = [
+    [1.151_978, -0.097_503, -0.054_475],
+    [-0.124_550, 1.132_900, -0.008_349],
+    [-0.022_530, -0.049_807, 1.072_337],
+];
+
 /// Linear sRGB (D65) → linear Rec. 2020 (D65), the inverse of
 /// [`REC2020_TO_LINEAR_SRGB`]. Used on the way *in* for sources that are
 /// already sRGB — JPEG, PNG and TIFF imports.

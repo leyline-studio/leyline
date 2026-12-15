@@ -139,6 +139,7 @@ fn no_stage_panics_on_hostile_pixels() {
                 lut: Some(&look),
                 coverages: &coverages,
                 scale: 1.0,
+                output: leyline_color::OutputSpace::Srgb,
             };
             for px in fixed_pixels() {
                 let shape = format!("{}x{}", px.width, px.height);

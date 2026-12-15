@@ -39,7 +39,8 @@ pub use dcp::{
 pub use display::DisplayTransform;
 pub use icc::{TaggedSource, Transfer, from_chromaticities, read_rgb_profile};
 pub use working_space::{
-    LINEAR_SRGB_TO_REC2020, REC2020_TO_LINEAR_SRGB, apply_matrix, camera_to_rec2020,
+    LINEAR_SRGB_TO_REC2020, REC2020_TO_LINEAR_ADOBE_RGB, REC2020_TO_LINEAR_SRGB, apply_matrix,
+    camera_to_rec2020,
 };
 
 use std::path::Path;
@@ -73,6 +74,82 @@ pub fn srgb_icc_profile() -> &'static [u8] {
             let mut icc = lcms2::Profile::new_srgb()
                 .icc()
                 .expect("LittleCMS's built-in sRGB profile always serializes");
+            icc[ICC_CREATION_DATE].fill(0);
+            icc
+        })
+        .as_slice()
+}
+
+/// The colour space an export is written in — chosen per export, never a
+/// develop setting: the photograph's revision stays the same whatever file
+/// is made of it (ADR 0027 §1).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum OutputSpace {
+    /// sRGB: screens, the web, and most print labs. What every export was
+    /// before the choice existed.
+    #[default]
+    Srgb,
+    /// Adobe RGB (1998): a wider gamut, mostly in greens and cyans, for a
+    /// colour-managed print chain.
+    AdobeRgb,
+}
+
+impl OutputSpace {
+    /// The profile an exported file embeds, so viewers read its numbers in
+    /// the space they were written in.
+    pub fn icc_profile(self) -> &'static [u8] {
+        match self {
+            OutputSpace::Srgb => srgb_icc_profile(),
+            OutputSpace::AdobeRgb => adobe_rgb_icc_profile(),
+        }
+    }
+
+    /// The gamma-2.2 exponent Adobe RGB (1998) encodes with, 563/256.
+    pub const ADOBE_RGB_GAMMA: f64 = 563.0 / 256.0;
+
+    /// Encodes one linear Adobe RGB sample, already in [0, 1].
+    pub fn encode_adobe_rgb(linear: f32) -> f32 {
+        linear.powf((1.0 / Self::ADOBE_RGB_GAMMA) as f32)
+    }
+}
+
+/// Returns an Adobe RGB (1998) ICC profile — its primaries, D65 white and
+/// 563/256 gamma, built by LittleCMS like [`srgb_icc_profile`] and with the
+/// creation date zeroed for the same reason.
+pub fn adobe_rgb_icc_profile() -> &'static [u8] {
+    static PROFILE: OnceLock<Vec<u8>> = OnceLock::new();
+    PROFILE
+        .get_or_init(|| {
+            let xy = |x: f64, y: f64| lcms2::CIExyY { x, y, Y: 1.0 };
+            let curve = lcms2::ToneCurve::new(OutputSpace::ADOBE_RGB_GAMMA);
+            #[allow(
+                clippy::expect_used,
+                reason = "fixed primaries and curve, built and serialized by a test"
+            )]
+            let mut profile = Profile::new_rgb(
+                &xy(0.3127, 0.3290),
+                &lcms2::CIExyYTRIPLE {
+                    Red: xy(0.64, 0.33),
+                    Green: xy(0.21, 0.71),
+                    Blue: xy(0.15, 0.06),
+                },
+                &[&curve, &curve, &curve],
+            )
+            .expect("Adobe RGB primaries always make a profile");
+            let mut description = lcms2::MLU::new(1);
+            description.set_text_ascii("Adobe RGB (1998) compatible", lcms2::Locale::none());
+            profile.write_tag(
+                lcms2::TagSignature::ProfileDescriptionTag,
+                lcms2::Tag::MLU(&description),
+            );
+            #[allow(
+                clippy::expect_used,
+                reason = "fixed primaries and curve, built and serialized by a test"
+            )]
+            let mut icc = profile
+                .icc()
+                .expect("an RGB matrix profile always serializes");
             icc[ICC_CREATION_DATE].fill(0);
             icc
         })
@@ -333,5 +410,40 @@ mod tests {
         let result =
             OutputTransform::from_icc_bytes(b"not an icc profile", RenderingIntent::Perceptual);
         assert!(result.is_err());
+    }
+}
+
+#[cfg(test)]
+mod output_space_tests {
+    use super::*;
+
+    #[test]
+    fn the_adobe_rgb_matrix_keeps_white_and_holds_a_green_srgb_cannot() {
+        for row in REC2020_TO_LINEAR_ADOBE_RGB {
+            assert!((row.iter().sum::<f64>() - 1.0).abs() < 1e-5);
+        }
+        // Rec. 2020's own green: out of both, but far less out of Adobe RGB.
+        let green = [0.0, 1.0, 0.0];
+        let adobe = apply_matrix(REC2020_TO_LINEAR_ADOBE_RGB, green);
+        let srgb = apply_matrix(REC2020_TO_LINEAR_SRGB, green);
+        assert!(adobe[0] > srgb[0], "{adobe:?} vs {srgb:?}");
+    }
+
+    #[test]
+    fn the_adobe_rgb_profile_reads_back_and_carries_no_clock() {
+        let icc = adobe_rgb_icc_profile();
+        assert!(icc[ICC_CREATION_DATE].iter().all(|&b| b == 0));
+        let profile = Profile::new_icc(icc).unwrap();
+        assert_eq!(profile.color_space(), lcms2::ColorSpaceSignature::RgbData);
+        // Its white is sRGB's white: a neutral goes through as a neutral.
+        let transform =
+            OutputTransform::from_icc_bytes(icc, RenderingIntent::RelativeColorimetric).unwrap();
+        let mut grey = [128u8, 128, 128];
+        transform.apply(&mut grey);
+        assert!(
+            grey[0].abs_diff(grey[1]) <= 1 && grey[1].abs_diff(grey[2]) <= 1,
+            "{grey:?}"
+        );
+        assert_eq!(OutputSpace::default().icc_profile(), srgb_icc_profile());
     }
 }

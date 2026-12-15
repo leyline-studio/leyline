@@ -11,8 +11,8 @@ use std::rc::Rc;
 use crate::app::{App, report_error, selected_indices, selected_versions};
 use crate::ui::{DialogState, GridState, LibraryState, StudioWindow, Tr};
 use leyline_sdk::{
-    ExportFormat, ExportMetadata, ExportRecipe, ExportRequest, ExportSettings, VersionId,
-    Watermark, WatermarkAnchor,
+    ExportFormat, ExportMetadata, ExportRecipe, ExportRequest, ExportSettings, OutputSpace,
+    VersionId, Watermark, WatermarkAnchor,
 };
 use slint::{ComponentHandle, Global, ModelRc, SharedString, VecModel};
 
@@ -112,7 +112,10 @@ pub(crate) fn wire_export(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                             watermark,
                             metadata_from_state(&window),
                         ) {
-                            Ok(settings) => settings,
+                            Ok(settings) => ExportSettings {
+                                color_space: color_space_from_state(&window),
+                                ..settings
+                            },
                             Err(message) => {
                                 DialogState::get(&window)
                                     .set_dialog_result(SharedString::from(message));
@@ -239,7 +242,13 @@ pub(crate) fn wire_export(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                     watermark,
                     metadata_from_state(&window),
                 ) {
-                    Ok(request) => request,
+                    Ok((name, settings)) => (
+                        name,
+                        ExportSettings {
+                            color_space: color_space_from_state(&window),
+                            ..settings
+                        },
+                    ),
                     Err(message) => {
                         DialogState::get(&window).set_dialog_result(SharedString::from(message));
                         return;
@@ -348,6 +357,7 @@ pub(crate) fn export_settings(
         max_edge,
         watermark,
         metadata,
+        color_space: OutputSpace::Srgb,
     };
     // The module's promise, kept: an unusable recipe never reaches the
     // engine. It parsed here and it validates here, so the dialog can say
@@ -366,6 +376,17 @@ pub(crate) fn metadata_policy(index: i32) -> ExportMetadata {
         0 => ExportMetadata::Full,
         2 => ExportMetadata::None,
         _ => ExportMetadata::WithoutLocation,
+    }
+}
+
+/// The dialog's colour space. AVIF is written in sRGB only, so with it
+/// chosen the other chip is greyed and this answers sRGB whatever it shows.
+fn color_space_from_state(window: &StudioWindow) -> OutputSpace {
+    let dialog = DialogState::get(window);
+    if dialog.get_export_adobe_rgb() && dialog.get_export_format() != 4 {
+        OutputSpace::AdobeRgb
+    } else {
+        OutputSpace::Srgb
     }
 }
 
@@ -486,6 +507,7 @@ mod tests {
                     max_edge: None,
                     watermark: None,
                     metadata: ExportMetadata::WithoutLocation,
+                    color_space: OutputSpace::Srgb,
                 }
             );
         }
@@ -648,6 +670,7 @@ mod tests {
                 max_edge: Some(2048),
                 watermark: None,
                 metadata: ExportMetadata::WithoutLocation,
+                color_space: OutputSpace::Srgb,
             }
         );
     }

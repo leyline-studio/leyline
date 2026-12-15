@@ -168,14 +168,7 @@ pub fn render_scaled(
     source: &Source,
     scale: f32,
 ) -> Result<Rendered> {
-    if settings.schema > CURRENT_SCHEMA {
-        return Err(LeylineError::NewerSettings {
-            schema: settings.schema,
-        });
-    }
-    settings.validate()?;
-    check_source_encoding(settings, source)?;
-    stages::develop_scaled(
+    render_scaled_in(
         image,
         settings,
         shot,
@@ -185,6 +178,43 @@ pub fn render_scaled(
         coverages,
         source,
         scale,
+        leyline_color::OutputSpace::Srgb,
+    )
+}
+
+/// [`render_scaled`] written in `output` instead of sRGB — what an export to
+/// another colour space renders through (ADR 0027 §1).
+#[allow(clippy::too_many_arguments)]
+pub fn render_scaled_in(
+    image: &RawImage,
+    settings: &Settings,
+    shot: Option<&LensShot>,
+    sensor: Option<&SensorShot>,
+    camera_profile: Option<&leyline_color::DcpProfile>,
+    lut: Option<&leyline_color::CubeLut>,
+    coverages: &crate::mask_coverage::MaskCoverages,
+    source: &Source,
+    scale: f32,
+    output: leyline_color::OutputSpace,
+) -> Result<Rendered> {
+    if settings.schema > CURRENT_SCHEMA {
+        return Err(LeylineError::NewerSettings {
+            schema: settings.schema,
+        });
+    }
+    settings.validate()?;
+    check_source_encoding(settings, source)?;
+    stages::develop_scaled_in(
+        image,
+        settings,
+        shot,
+        sensor,
+        camera_profile,
+        lut,
+        coverages,
+        source,
+        scale,
+        output,
     )
 }
 

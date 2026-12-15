@@ -189,6 +189,7 @@ pub(crate) mod grain {
 }
 pub(crate) mod output_rendering {
     pub(crate) mod v1;
+    pub(crate) mod wide;
 }
 
 use leyline_color::DcpProfile;
@@ -289,6 +290,10 @@ pub(crate) struct Context<'a> {
     /// (ADR 0041). Stages expressing a radius in *pixels* multiply by it;
     /// everything normalized to `[0, 1]` ignores it.
     pub scale: f32,
+    /// The space rank 900 writes (ADR 0027 §1): sRGB for every render but
+    /// an export that asked for another. Not part of the revision, so it
+    /// changes the file and never the photograph's history.
+    pub output: leyline_color::OutputSpace,
 }
 
 /// The pixel encoding a stage version reads and writes — the working
@@ -1367,11 +1372,16 @@ pub(crate) static STAGES: &[Stage] = &[
             version: 1,
             rank: 900,
             space: Space::LinearRec2020,
-            apply: |px, ctx| {
-                output_rendering::v1::render_output(
+            apply: |px, ctx| match ctx.output {
+                // sRGB is v1 exactly, frozen: every render made so far.
+                leyline_color::OutputSpace::Srgb => output_rendering::v1::render_output(
                     px,
                     ctx.settings.output_rendering.highlight_rolloff,
-                );
+                ),
+                leyline_color::OutputSpace::AdobeRgb => output_rendering::wide::render_adobe_rgb(
+                    px,
+                    ctx.settings.output_rendering.highlight_rolloff,
+                ),
             },
         }],
     },

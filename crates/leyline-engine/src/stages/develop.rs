@@ -33,6 +33,7 @@ pub(crate) fn develop_scaled_cached(
         source: source.color,
         profile: source.profile.as_ref(),
         scale,
+        output: leyline_color::OutputSpace::Srgb,
     };
 
     // Where the snapshots go, resolved against *this* plan. A threshold
@@ -81,9 +82,11 @@ pub(crate) fn develop_scaled_cached(
     })
 }
 
-/// Renders a decoded image through the stages its settings record.
+/// Renders a decoded image through the stages its settings record, in sRGB.
 /// `settings` has already been validated and checked against
-/// `CURRENT_SCHEMA` by [`crate::render::render_scaled`].
+/// `CURRENT_SCHEMA` by [`crate::render::render_scaled`]. Only the tests still
+/// call it; the engine goes through [`develop_scaled_in`].
+#[cfg(test)]
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn develop_scaled(
     image: &RawImage,
@@ -96,6 +99,35 @@ pub(crate) fn develop_scaled(
     source: &Source,
     scale: f32,
 ) -> Result<Rendered> {
+    develop_scaled_in(
+        image,
+        settings,
+        shot,
+        sensor,
+        camera_profile,
+        lut,
+        coverages,
+        source,
+        scale,
+        leyline_color::OutputSpace::Srgb,
+    )
+}
+
+/// [`develop_scaled`] written in `output` rather than sRGB — the export
+/// path's (ADR 0027 §1).
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn develop_scaled_in(
+    image: &RawImage,
+    settings: &Settings,
+    shot: Option<&LensShot>,
+    sensor: Option<&SensorShot>,
+    camera_profile: Option<&DcpProfile>,
+    lut: Option<&leyline_color::CubeLut>,
+    coverages: &crate::mask_coverage::MaskCoverages,
+    source: &Source,
+    scale: f32,
+    output: leyline_color::OutputSpace,
+) -> Result<Rendered> {
     let plan = plan(settings)?;
     let ctx = Context {
         settings,
@@ -107,6 +139,7 @@ pub(crate) fn develop_scaled(
         source: source.color,
         profile: source.profile.as_ref(),
         scale,
+        output,
     };
     let mut px = Pixels::from_raw(image)?;
     for (_, version) in plan {
@@ -163,6 +196,7 @@ pub(crate) fn develop_until_rank(
         source: source.color,
         profile: source.profile.as_ref(),
         scale: 1.0,
+        output: leyline_color::OutputSpace::Srgb,
     };
     let mut px = Pixels::from_raw(image)?;
     for (_, version) in &plan {
@@ -217,6 +251,7 @@ pub(crate) fn develop_mask_coverage(
         source: source.color,
         profile: source.profile.as_ref(),
         scale,
+        output: leyline_color::OutputSpace::Srgb,
     };
 
     let mut px = Pixels::from_raw(image)?;

@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-15 21:37+0000\n"
+"POT-Creation-Date: 2026-12-15 21:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -348,137 +348,142 @@ msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/export.slint:66
 msgctxt "ExportDialog"
+msgid "Colour space"
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/export.slint:93
+msgctxt "ExportDialog"
 msgid "Metadata"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:73
+#: crates/leyline-studio/ui/dialogs/export.slint:100
 msgctxt "ExportDialog"
 msgid "Everything"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:73
+#: crates/leyline-studio/ui/dialogs/export.slint:100
 msgctxt "ExportDialog"
 msgid "Without location"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:73
+#: crates/leyline-studio/ui/dialogs/export.slint:100
 msgctxt "ExportDialog"
 msgid "None"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:84
+#: crates/leyline-studio/ui/dialogs/export.slint:111
 msgctxt "ExportDialog"
 msgid "AVIF files cannot carry metadata: nothing is written."
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:86
+#: crates/leyline-studio/ui/dialogs/export.slint:113
 msgctxt "ExportDialog"
 msgid ""
 "Capture, camera, author and keywords, plus the GPS position and place names."
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:88
+#: crates/leyline-studio/ui/dialogs/export.slint:115
 msgctxt "ExportDialog"
 msgid ""
 "Capture, camera, author and keywords. The position and place names stay here."
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:89
+#: crates/leyline-studio/ui/dialogs/export.slint:116
 msgctxt "ExportDialog"
 msgid "Only the colour profile."
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:100
+#: crates/leyline-studio/ui/dialogs/export.slint:127
 msgctxt "ExportDialog"
 msgid "Quality (1-100)"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:128
+#: crates/leyline-studio/ui/dialogs/export.slint:155
 msgctxt "ExportDialog"
 msgid "AVIF speed (1-10)"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:154
+#: crates/leyline-studio/ui/dialogs/export.slint:181
 msgctxt "ExportDialog"
 msgid "Max edge px (blank = full size)"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:180
+#: crates/leyline-studio/ui/dialogs/export.slint:207
 msgctxt "ExportDialog"
 msgid "Watermark text (blank = none)"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:208
+#: crates/leyline-studio/ui/dialogs/export.slint:235
 msgctxt "ExportDialog"
 msgid "Watermark corner"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:219
+#: crates/leyline-studio/ui/dialogs/export.slint:246
 msgctxt "ExportDialog"
 msgid "Top left"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:226
+#: crates/leyline-studio/ui/dialogs/export.slint:253
 msgctxt "ExportDialog"
 msgid "Top right"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:233
+#: crates/leyline-studio/ui/dialogs/export.slint:260
 msgctxt "ExportDialog"
 msgid "Center"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:244
+#: crates/leyline-studio/ui/dialogs/export.slint:271
 msgctxt "ExportDialog"
 msgid "Bottom left"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:251
+#: crates/leyline-studio/ui/dialogs/export.slint:278
 msgctxt "ExportDialog"
 msgid "Bottom right"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:264
+#: crates/leyline-studio/ui/dialogs/export.slint:291
 msgctxt "ExportDialog"
 msgid "Size (% of height)"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:290
+#: crates/leyline-studio/ui/dialogs/export.slint:317
 msgctxt "ExportDialog"
 msgid "Colour (#RRGGBB)"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:316
+#: crates/leyline-studio/ui/dialogs/export.slint:343
 msgctxt "ExportDialog"
 msgid "Opacity (0-1)"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:346
+#: crates/leyline-studio/ui/dialogs/export.slint:373
 msgctxt "ExportDialog"
 msgid "Save as preset (optional name)"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:369
+#: crates/leyline-studio/ui/dialogs/export.slint:396
 msgctxt "ExportDialog"
 msgid "Save as preset"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:384
+#: crates/leyline-studio/ui/dialogs/export.slint:411
 msgctxt "ExportDialog"
 msgid "Destination folder (absolute path)"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:409
+#: crates/leyline-studio/ui/dialogs/export.slint:436
 msgctxt "ExportDialog"
 msgid "Browse…"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:420
+#: crates/leyline-studio/ui/dialogs/export.slint:447
 msgctxt "ExportDialog"
 msgid "Cancel"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/export.slint:427
+#: crates/leyline-studio/ui/dialogs/export.slint:454
 msgctxt "ExportDialog"
 msgid "Export"
 msgstr ""

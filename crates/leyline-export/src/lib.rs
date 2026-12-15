@@ -137,6 +137,15 @@ pub struct ExportSettings {
     /// [`ExportMetadata::None`], so it keeps producing the same bytes.
     #[serde(default = "ExportMetadata::before_adr_0157")]
     pub metadata: ExportMetadata,
+    /// The colour space the file is written in (ADR 0027 §1). Left out of
+    /// the JSON while it is sRGB, so a preset or journal entry written
+    /// before the choice existed keeps its exact bytes.
+    #[serde(skip_serializing_if = "is_srgb")]
+    pub color_space: leyline_color::OutputSpace,
+}
+
+fn is_srgb(space: &leyline_color::OutputSpace) -> bool {
+    *space == leyline_color::OutputSpace::Srgb
 }
 
 /// The AVIF effort the encoder uses unless a recipe says otherwise.
@@ -158,6 +167,7 @@ impl Default for ExportSettings {
             max_edge: None,
             watermark: None,
             metadata: ExportMetadata::WithoutLocation,
+            color_space: leyline_color::OutputSpace::Srgb,
         }
     }
 }
@@ -199,6 +209,15 @@ impl ExportSettings {
                 "avif_speed must be in [1, 10], got {}",
                 self.avif_speed
             )));
+        }
+        // AVIF states its colour in its own `nclx` box, which has no code
+        // for Adobe RGB; refusing beats a file every viewer reads as sRGB.
+        if self.format == ExportFormat::Avif && self.color_space != leyline_color::OutputSpace::Srgb
+        {
+            return Err(ExportError::InvalidSettings(
+                "AVIF is written in sRGB only; choose JPEG, PNG, TIFF or WebP for Adobe RGB"
+                    .to_owned(),
+            ));
         }
         if self.max_edge == Some(0) {
             return Err(ExportError::InvalidSettings(
@@ -284,7 +303,7 @@ pub fn encode(
                     .map_err(|e| ExportError::Encode(e.to_string()))?;
             }
             encoder
-                .add_icc_profile(leyline_color::srgb_icc_profile())
+                .add_icc_profile(settings.color_space.icc_profile())
                 .map_err(|e| ExportError::Encode(e.to_string()))?;
             encoder
                 .encode(rgb8, w, h, jpeg_encoder::ColorType::Rgb)
@@ -295,7 +314,7 @@ pub fn encode(
             let mut info = png::Info::with_size(width, height);
             info.color_type = png::ColorType::Rgb;
             info.bit_depth = png::BitDepth::Eight;
-            info.icc_profile = Some(leyline_color::srgb_icc_profile().into());
+            info.icc_profile = Some(settings.color_space.icc_profile().into());
             info.exif_metadata = exif.map(Into::into);
             let mut encoder = png::Encoder::with_info(std::io::BufWriter::new(file), info)
                 .map_err(|e| ExportError::Encode(e.to_string()))?;
@@ -325,7 +344,7 @@ pub fn encode(
                 .encoder()
                 .write_tag(
                     tiff::tags::Tag::IccProfile,
-                    leyline_color::srgb_icc_profile(),
+                    settings.color_space.icc_profile(),
                 )
                 .map_err(|e| ExportError::Encode(e.to_string()))?;
             if let Some(photo) = &written {
@@ -338,7 +357,7 @@ pub fn encode(
         ExportFormat::Webp => {
             let file = std::fs::File::create(path)?;
             let mut encoder = image_webp::WebPEncoder::new(std::io::BufWriter::new(file));
-            encoder.set_icc_profile(leyline_color::srgb_icc_profile().to_vec());
+            encoder.set_icc_profile(settings.color_space.icc_profile().to_vec());
             if let Some(block) = exif {
                 encoder.set_exif_metadata(block);
             }
@@ -612,6 +631,59 @@ mod tests {
     }
 
     #[test]
+    fn srgb_stays_out_of_the_json_and_adobe_rgb_is_written_by_name() {
+        let srgb = serde_json::to_string(&ExportSettings::default()).unwrap_or_default();
+        assert!(!srgb.contains("color_space"), "{srgb}");
+        let adobe = ExportSettings {
+            color_space: leyline_color::OutputSpace::AdobeRgb,
+            ..ExportSettings::default()
+        };
+        let json = serde_json::to_string(&adobe).unwrap_or_default();
+        assert!(json.contains(r#""color_space":"adobe-rgb""#), "{json}");
+        assert_eq!(ExportSettings::parse(&json).ok(), Some(adobe));
+    }
+
+    #[test]
+    fn avif_refuses_adobe_rgb() {
+        let settings = ExportSettings {
+            format: ExportFormat::Avif,
+            color_space: leyline_color::OutputSpace::AdobeRgb,
+            ..ExportSettings::default()
+        };
+        assert!(matches!(
+            settings.validate(),
+            Err(ExportError::InvalidSettings(_))
+        ));
+    }
+
+    #[test]
+    fn an_adobe_rgb_export_embeds_the_adobe_rgb_profile() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("wide.png");
+        let settings = ExportSettings {
+            format: ExportFormat::Png,
+            color_space: leyline_color::OutputSpace::AdobeRgb,
+            ..ExportSettings::default()
+        };
+        encode(
+            &path,
+            2,
+            1,
+            &[0, 255, 0, 255, 0, 0],
+            &settings,
+            &PhotoMetadata::default(),
+        )
+        .unwrap();
+        let decoder =
+            png::Decoder::new(std::io::BufReader::new(std::fs::File::open(&path).unwrap()));
+        let reader = decoder.read_info().unwrap();
+        assert_eq!(
+            reader.info().icc_profile.as_deref(),
+            Some(leyline_color::adobe_rgb_icc_profile())
+        );
+    }
+
+    #[test]
     fn settings_round_trip_and_refuse_newer_fields() {
         let settings = ExportSettings {
             format: ExportFormat::Png,
@@ -623,6 +695,7 @@ mod tests {
                 ..Watermark::default()
             }),
             metadata: ExportMetadata::Full,
+            color_space: leyline_color::OutputSpace::AdobeRgb,
         };
         assert_eq!(
             ExportSettings::parse(&settings.to_json()).unwrap(),

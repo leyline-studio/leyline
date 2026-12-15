@@ -224,7 +224,7 @@ pub(crate) fn render_export_to(
         })?;
     let lut = crate::lut::resolve_from_settings(&plan.library_root, &plan.develop)?;
     let coverages = crate::mask_coverage::resolve_from_settings(&plan.library_root, &plan.develop)?;
-    let rendered = render(
+    let rendered = crate::render::render_scaled_in(
         &decoded,
         &plan.develop,
         plan.shot.as_ref(),
@@ -233,6 +233,8 @@ pub(crate) fn render_export_to(
         lut.as_ref(),
         &coverages,
         &crate::source::color(&plan.source),
+        1.0,
+        settings.color_space,
     )?;
 
     let scaled;

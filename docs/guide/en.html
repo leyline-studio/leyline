@@ -216,6 +216,12 @@ exports the current selection with the settings and folder of the last export,
 without the dialog — its metadata choice included. Leyline remembers it until
 you close the program; for longer, save a preset.</p>
 
+<p><em>Colour space</em> writes the file in <em>sRGB</em> — screens, the
+web and most print labs — or in <em>Adobe RGB (1998)</em>, a wider gamut
+that keeps greens and cyans sRGB would clip, for a colour-managed print
+chain. The file embeds its profile either way; an Adobe RGB file looks dull
+in a program that ignores profiles. AVIF is written in sRGB only.</p>
+
 <p><em>File ▸ Export with Preset</em> lists the saved presets: picking one
 exports the selection with it into the last export's folder, without the
 dialog. Before any export this session, the dialog opens on that preset to

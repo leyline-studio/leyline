@@ -59,6 +59,33 @@ export component ExportDialog inherits VerticalLayout {
                 }
             }
         }
+        // The colour space (ADR 0027 §1). Adobe RGB holds greens and cyans
+        // sRGB clips, for a colour-managed print chain; AVIF has no way to
+        // say it, so the chip is greyed there.
+        Text {
+            text: @tr("Colour space");
+            color: Theme.text-dim;
+            font-size: 12px;
+        }
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            FilterChip {
+                text: "sRGB";
+                active: !DialogState.export-adobe-rgb || DialogState.export-format == 4;
+                clicked => {
+                    DialogState.export-adobe-rgb = false;
+                }
+            }
+            FilterChip {
+                text: "Adobe RGB (1998)";
+                enabled: DialogState.export-format != 4;
+                active: DialogState.export-adobe-rgb && DialogState.export-format != 4;
+                clicked => {
+                    DialogState.export-adobe-rgb = true;
+                }
+            }
+        }
         // What the file says about the photograph (ADR 0157). Greyed, and
         // said, for AVIF: its encoder cannot write metadata, and a policy
         // that looks applied but is not would be the worse answer.

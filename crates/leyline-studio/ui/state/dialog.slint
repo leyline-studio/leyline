@@ -100,6 +100,8 @@ export global DialogState {
     // rest, which is the one thing a selection must never mean.
     in-out property <int> print-photo-count: 1;
     in-out property <int> export-format: 0;
+    // Adobe RGB (1998) rather than sRGB (ADR 0027 §1); kept between exports.
+    in-out property <bool> export-adobe-rgb: false;
     in-out property <string> export-quality-text: "90";
     // AVIF encoder effort, 1 to 10 (ADR 0067). Only shown, and only read,
     // when the chosen format is AVIF — no other encoder has the notion.

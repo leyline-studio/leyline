@@ -5535,3 +5535,7 @@ msgstr "Après"
 msgctxt "ShortcutsDialog"
 msgid "Before and after, side by side"
 msgstr "Avant et après, côte à côte"
+
+msgctxt "ExportDialog"
+msgid "Colour space"
+msgstr "Espace colorimétrique"
