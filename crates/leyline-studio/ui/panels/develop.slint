@@ -1523,6 +1523,15 @@ export component DevelopPanel inherits HorizontalLayout {
                             }
                         }
                         FilterChip {
+                            // Constrain to image: every straighten also crops
+                            // the black corners away.
+                            text: @tr("Constrain");
+                            active: DevelopState.constrain-crop;
+                            clicked => {
+                                DevelopState.constrain-crop = !DevelopState.constrain-crop;
+                            }
+                        }
+                        FilterChip {
                             // Names the guide currently drawn, and carries the key
                             // that cycles it: `O` is the gesture, and the chip is
                             // what tells anyone it exists.
@@ -1544,7 +1553,8 @@ export component DevelopPanel inherits HorizontalLayout {
                         decimals: 1;
                         value: DevelopState.dev.rotation;
                         edited(v) => {
-                            DevelopState.develop-edit("rotation", v);
+                            DevelopState.develop-straighten(v,
+                                DevelopState.develop-image.width, DevelopState.develop-image.height);
                         }
                         previewing(v) => {
                             DevelopState.develop-preview("rotation", v);

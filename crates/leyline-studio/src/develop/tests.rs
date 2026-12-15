@@ -896,3 +896,47 @@ fn a_click_levels_nothing_and_the_angle_stays_in_the_slider_range() {
     assert_eq!(level_rotation((5.0, 5.0), (6.0, 6.0), 0.0), None);
     assert_eq!(level_rotation((0.0, 0.0), (100.0, -80.0), 40.0), Some(45.0));
 }
+
+/// The farthest a crop corner reaches out of the photograph turned by
+/// `degrees`, as a fraction of the photograph's half-side: at most 1 when
+/// the crop is clear of the black corners.
+fn corner_reach(size: (f64, f64), degrees: f64, crop: &Crop) -> f64 {
+    let (sin, cos) = degrees.to_radians().sin_cos();
+    let (sin, cos) = (sin.abs(), cos.abs());
+    let canvas = (size.0 * cos + size.1 * sin, size.0 * sin + size.1 * cos);
+    let (half_w, half_h) = (crop.width * canvas.0 / 2.0, crop.height * canvas.1 / 2.0);
+    let across = (half_w * cos + half_h * sin) / (size.0 / 2.0);
+    let down = (half_w * sin + half_h * cos) / (size.1 / 2.0);
+    across.max(down)
+}
+
+#[test]
+fn constrain_crops_the_corners_a_straighten_opens_and_keeps_the_shape() {
+    let settings = Settings::default();
+    let Some(Some(crop)) = constrained_crop(&settings, 10.0, (3000.0, 2000.0)) else {
+        panic!("a turned photograph needs a crop");
+    };
+    let (sin, cos) = 10f64.to_radians().sin_cos();
+    let canvas = (3000.0 * cos + 2000.0 * sin, 3000.0 * sin + 2000.0 * cos);
+    let shape = (crop.width * canvas.0) / (crop.height * canvas.1);
+    assert!((shape - 1.5).abs() < 1e-9, "{shape}");
+    assert!((corner_reach((3000.0, 2000.0), 10.0, &crop) - 1.0).abs() < 1e-9);
+    assert!((crop.x + crop.width / 2.0 - 0.5).abs() < 1e-12);
+}
+
+#[test]
+fn constrain_reads_the_photograph_back_out_of_an_already_turned_frame() {
+    // Already at 4°, shown as its bounding box; straightened back to zero
+    // the whole frame is clear again.
+    let settings = Settings {
+        rotation: 4.0,
+        ..Settings::default()
+    };
+    let (sin, cos) = 4f64.to_radians().sin_cos();
+    let canvas = (3000.0 * cos + 2000.0 * sin, 3000.0 * sin + 2000.0 * cos);
+    assert_eq!(constrained_crop(&settings, 0.0, canvas), Some(None));
+    let Some(Some(crop)) = constrained_crop(&settings, -7.0, canvas) else {
+        panic!("a turned photograph needs a crop");
+    };
+    assert!(corner_reach((3000.0, 2000.0), -7.0, &crop) <= 1.0 + 1e-9);
+}

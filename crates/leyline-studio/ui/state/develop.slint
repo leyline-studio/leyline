@@ -205,6 +205,10 @@ export global DevelopState {
     // Level (the straighten tool): press and release of one drag, in the
     // viewer's pixels — only their slope matters, so no letterbox.
     callback develop-level(float, float, float, float);
+    // The Rotation slider's write, and Level's: the angle and the frame the
+    // Crop panel shows, from which *Constrain* works out the crop.
+    callback develop-straighten(float, float, float);
+    in-out property <bool> constrain-crop;
     callback develop-keystone-begin();
     callback develop-keystone-drag(float, float, float, float, float, float, float, float);
     callback develop-keystone-apply();

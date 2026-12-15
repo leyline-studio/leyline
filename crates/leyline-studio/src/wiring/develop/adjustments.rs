@@ -15,8 +15,52 @@ use slint::{ComponentHandle, Global};
 
 pub(super) fn wire_adjustments(app: &Rc<RefCell<App>>, window: &StudioWindow) {
     {
-        // Level: the drawn line becomes a straighten angle, and the slider's
-        // own edit path writes it, so undo and history see a slider move.
+        // The Rotation slider and Level: the angle, and with *Constrain* the
+        // crop that keeps the black corners out, as one revision.
+        let app = Rc::clone(app);
+        let handle = window.as_weak();
+        DevelopState::get(window).on_develop_straighten(
+            move |angle, canvas_width, canvas_height| {
+                let Some(window) = handle.upgrade() else {
+                    return;
+                };
+                let constrain = DevelopState::get(&window).get_constrain_crop();
+                let mut app = app.borrow_mut();
+                let Some((_, version)) = app.develop else {
+                    return;
+                };
+                let committed = (|| {
+                    let mut session = app.library.edit(version)?;
+                    let current = session.settings().clone();
+                    let Some((param, value)) =
+                        develop::action("rotation", f64::from(angle), &current)
+                    else {
+                        return Ok(());
+                    };
+                    session.set(param, value)?;
+                    if constrain
+                        && let Some(crop) = develop::constrained_crop(
+                            &current,
+                            f64::from(angle),
+                            (f64::from(canvas_width), f64::from(canvas_height)),
+                        )
+                    {
+                        session.set(Param::Crop, Value::Crop(crop))?;
+                    }
+                    session.commit().map(|_| ())
+                })();
+                if let Err(error) = committed
+                    .map_err(|e| e.to_string())
+                    .and_then(|()| refresh_develop(&mut app, &window))
+                {
+                    report_error(&window, &error);
+                }
+            },
+        );
+    }
+    {
+        // Level: the drawn line becomes a straighten angle, written the way
+        // the Rotation slider writes one.
         let handle = window.as_weak();
         DevelopState::get(window).on_develop_level(move |px, py, rx, ry| {
             let Some(window) = handle.upgrade() else {
@@ -29,7 +73,12 @@ pub(super) fn wire_adjustments(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                 (f64::from(rx), f64::from(ry)),
                 straighten,
             ) {
-                state.invoke_develop_edit("rotation".into(), angle as f32);
+                let image = state.get_develop_image().size();
+                state.invoke_develop_straighten(
+                    angle as f32,
+                    image.width as f32,
+                    image.height as f32,
+                );
             }
         });
     }

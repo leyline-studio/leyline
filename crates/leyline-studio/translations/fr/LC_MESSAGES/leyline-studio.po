@@ -5459,3 +5459,7 @@ msgstr "Lumières : tamisées, éteintes, allumées"
 msgctxt "DevelopPanel"
 msgid "Level"
 msgstr "Niveau"
+
+msgctxt "DevelopPanel"
+msgid "Constrain"
+msgstr "Contraindre"

@@ -677,6 +677,61 @@ pub fn level_rotation(press: (f64, f64), release: (f64, f64), straighten: f64) -
     Some((straighten - tilt).clamp(-45.0, 45.0))
 }
 
+/// *Constrain to image*: the crop a new straighten angle leaves free of the
+/// black corners the turn opens — the largest rectangle that keeps the
+/// current crop's shape (the photograph's own when uncropped), centred, and
+/// wholly inside the turned frame.
+///
+/// `canvas` is the frame the viewer shows in the Crop panel, the bounding box
+/// of the photograph turned by its *current* straighten; the photograph's
+/// own size is recovered from it, so no dimension has to be looked up. The
+/// outer `None` is "leave the crop alone" — a canvas that cannot be undone,
+/// at ±45°, where its two sides stop telling width from height.
+pub fn constrained_crop(
+    current: &Settings,
+    straighten: f64,
+    canvas: (f64, f64),
+) -> Option<Option<Crop>> {
+    let before = leyline_sdk::split_rotation(current.rotation).1;
+    let (width, height) = unturned_size(canvas, before)?;
+    let aspect = match &current.crop {
+        Some(crop) if crop.height > 0.0 => (crop.width * canvas.0) / (crop.height * canvas.1),
+        _ => width / height,
+    };
+    let (sin, cos) = straighten.to_radians().sin_cos();
+    let (sin, cos) = (sin.abs(), cos.abs());
+    // A centred rectangle of half-sides (a·k, k) stays inside the turned
+    // frame while both of its far corners do, read back in the frame's axes.
+    let half_height = (width / 2.0 / (aspect * cos + sin)).min(height / 2.0 / (aspect * sin + cos));
+    let half_width = aspect * half_height;
+    let (box_width, box_height) = (width * cos + height * sin, width * sin + height * cos);
+    let crop_width = (2.0 * half_width / box_width).min(1.0);
+    let crop_height = (2.0 * half_height / box_height).min(1.0);
+    if crop_width > 0.9999 && crop_height > 0.9999 {
+        return Some(None);
+    }
+    Some(Some(Crop {
+        x: (1.0 - crop_width) / 2.0,
+        y: (1.0 - crop_height) / 2.0,
+        width: crop_width,
+        height: crop_height,
+    }))
+}
+
+/// The photograph's size before a straighten of `degrees` grew it into
+/// `canvas`, its bounding box.
+fn unturned_size(canvas: (f64, f64), degrees: f64) -> Option<(f64, f64)> {
+    let (sin, cos) = degrees.to_radians().sin_cos();
+    let (sin, cos) = (sin.abs(), cos.abs());
+    let determinant = cos * cos - sin * sin;
+    if determinant < 1e-3 {
+        return None;
+    }
+    let width = (canvas.0 * cos - canvas.1 * sin) / determinant;
+    let height = (canvas.1 * cos - canvas.0 * sin) / determinant;
+    (width > 0.0 && height > 0.0).then_some((width, height))
+}
+
 /// Turns one drag on the develop viewer into a keystone guide (ADR 0119).
 ///
 /// Returns the line twice: in the frame the `perspective` stage sees, which
