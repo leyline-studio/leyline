@@ -39,8 +39,8 @@ pub use dcp::{
 pub use display::DisplayTransform;
 pub use icc::{TaggedSource, Transfer, from_chromaticities, read_rgb_profile};
 pub use working_space::{
-    LINEAR_SRGB_TO_REC2020, REC2020_TO_LINEAR_ADOBE_RGB, REC2020_TO_LINEAR_SRGB, apply_matrix,
-    camera_to_rec2020,
+    LINEAR_SRGB_TO_REC2020, REC2020_TO_LINEAR_ADOBE_RGB, REC2020_TO_LINEAR_DISPLAY_P3,
+    REC2020_TO_LINEAR_SRGB, apply_matrix, camera_to_rec2020,
 };
 
 use std::path::Path;
@@ -93,6 +93,9 @@ pub enum OutputSpace {
     /// Adobe RGB (1998): a wider gamut, mostly in greens and cyans, for a
     /// colour-managed print chain.
     AdobeRgb,
+    /// Display P3: about as wide as Adobe RGB but towards reds and greens,
+    /// with sRGB's tone curve — what recent screens and phones show.
+    DisplayP3,
 }
 
 impl OutputSpace {
@@ -102,6 +105,7 @@ impl OutputSpace {
         match self {
             OutputSpace::Srgb => srgb_icc_profile(),
             OutputSpace::AdobeRgb => adobe_rgb_icc_profile(),
+            OutputSpace::DisplayP3 => display_p3_icc_profile(),
         }
     }
 
@@ -115,45 +119,75 @@ impl OutputSpace {
 }
 
 /// Returns an Adobe RGB (1998) ICC profile — its primaries, D65 white and
-/// 563/256 gamma, built by LittleCMS like [`srgb_icc_profile`] and with the
-/// creation date zeroed for the same reason.
+/// 563/256 gamma.
 pub fn adobe_rgb_icc_profile() -> &'static [u8] {
     static PROFILE: OnceLock<Vec<u8>> = OnceLock::new();
-    PROFILE
-        .get_or_init(|| {
-            let xy = |x: f64, y: f64| lcms2::CIExyY { x, y, Y: 1.0 };
-            let curve = lcms2::ToneCurve::new(OutputSpace::ADOBE_RGB_GAMMA);
-            #[allow(
-                clippy::expect_used,
-                reason = "fixed primaries and curve, built and serialized by a test"
-            )]
-            let mut profile = Profile::new_rgb(
-                &xy(0.3127, 0.3290),
-                &lcms2::CIExyYTRIPLE {
-                    Red: xy(0.64, 0.33),
-                    Green: xy(0.21, 0.71),
-                    Blue: xy(0.15, 0.06),
-                },
-                &[&curve, &curve, &curve],
-            )
-            .expect("Adobe RGB primaries always make a profile");
-            let mut description = lcms2::MLU::new(1);
-            description.set_text_ascii("Adobe RGB (1998) compatible", lcms2::Locale::none());
-            profile.write_tag(
-                lcms2::TagSignature::ProfileDescriptionTag,
-                lcms2::Tag::MLU(&description),
-            );
-            #[allow(
-                clippy::expect_used,
-                reason = "fixed primaries and curve, built and serialized by a test"
-            )]
-            let mut icc = profile
-                .icc()
-                .expect("an RGB matrix profile always serializes");
-            icc[ICC_CREATION_DATE].fill(0);
-            icc
-        })
-        .as_slice()
+    PROFILE.get_or_init(|| {
+        matrix_profile(
+            [(0.64, 0.33), (0.21, 0.71), (0.15, 0.06)],
+            &lcms2::ToneCurve::new(OutputSpace::ADOBE_RGB_GAMMA),
+            "Adobe RGB (1998) compatible",
+        )
+    })
+}
+
+/// Returns a Display P3 ICC profile — DCI-P3 primaries, D65 white and the
+/// sRGB tone curve.
+pub fn display_p3_icc_profile() -> &'static [u8] {
+    static PROFILE: OnceLock<Vec<u8>> = OnceLock::new();
+    PROFILE.get_or_init(|| {
+        // IEC 61966-2-1's curve, as LittleCMS's parametric type 4.
+        #[allow(
+            clippy::expect_used,
+            reason = "fixed parameters, built and serialized by a test"
+        )]
+        let curve = lcms2::ToneCurve::new_parametric(
+            4,
+            &[2.4, 1.0 / 1.055, 0.055 / 1.055, 1.0 / 12.92, 0.04045],
+        )
+        .expect("the sRGB curve's parameters are valid");
+        matrix_profile(
+            [(0.680, 0.320), (0.265, 0.690), (0.150, 0.060)],
+            &curve,
+            "Display P3",
+        )
+    })
+}
+
+/// A D65 matrix/curve RGB profile, built by LittleCMS like
+/// [`srgb_icc_profile`] and with its creation date zeroed for the same
+/// reason: the same bytes in every export.
+fn matrix_profile(primaries: [(f64, f64); 3], curve: &lcms2::ToneCurve, name: &str) -> Vec<u8> {
+    let xy = |(x, y): (f64, f64)| lcms2::CIExyY { x, y, Y: 1.0 };
+    #[allow(
+        clippy::expect_used,
+        reason = "fixed primaries and curves, every one built and serialized by a test"
+    )]
+    let mut profile = Profile::new_rgb(
+        &xy((0.3127, 0.3290)),
+        &lcms2::CIExyYTRIPLE {
+            Red: xy(primaries[0]),
+            Green: xy(primaries[1]),
+            Blue: xy(primaries[2]),
+        },
+        &[curve, curve, curve],
+    )
+    .expect("D65 primaries always make a profile");
+    let mut description = lcms2::MLU::new(1);
+    description.set_text_ascii(name, lcms2::Locale::none());
+    profile.write_tag(
+        lcms2::TagSignature::ProfileDescriptionTag,
+        lcms2::Tag::MLU(&description),
+    );
+    #[allow(
+        clippy::expect_used,
+        reason = "fixed primaries and curves, every one built and serialized by a test"
+    )]
+    let mut icc = profile
+        .icc()
+        .expect("an RGB matrix profile always serializes");
+    icc[ICC_CREATION_DATE].fill(0);
+    icc
 }
 
 /// The rendering intent an [`OutputTransform`] is built with — the same
@@ -445,5 +479,20 @@ mod output_space_tests {
             "{grey:?}"
         );
         assert_eq!(OutputSpace::default().icc_profile(), srgb_icc_profile());
+    }
+
+    #[test]
+    fn the_display_p3_profile_reads_back_neutral_and_carries_no_clock() {
+        let icc = display_p3_icc_profile();
+        assert!(icc[ICC_CREATION_DATE].iter().all(|&b| b == 0));
+        for row in REC2020_TO_LINEAR_DISPLAY_P3 {
+            assert!((row.iter().sum::<f64>() - 1.0).abs() < 1e-5);
+        }
+        let transform =
+            OutputTransform::from_icc_bytes(icc, RenderingIntent::RelativeColorimetric).unwrap();
+        // Same curve and white as sRGB: a grey keeps its very numbers.
+        let mut grey = [128u8, 128, 128];
+        transform.apply(&mut grey);
+        assert!(grey.iter().all(|&v| v.abs_diff(128) <= 1), "{grey:?}");
     }
 }

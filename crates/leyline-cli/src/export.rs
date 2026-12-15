@@ -44,9 +44,10 @@ pub(crate) fn recipe(options: &Options) -> Result<ExportSettings, String> {
         settings.color_space = match space {
             "srgb" => leyline_sdk::OutputSpace::Srgb,
             "adobe-rgb" => leyline_sdk::OutputSpace::AdobeRgb,
+            "display-p3" => leyline_sdk::OutputSpace::DisplayP3,
             other => {
                 return Err(format!(
-                    "unknown colour space {other:?}, expected srgb/adobe-rgb"
+                    "unknown colour space {other:?}, expected srgb/adobe-rgb/display-p3"
                 ));
             }
         };

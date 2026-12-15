@@ -276,10 +276,11 @@ Options:
                 GPS position, city, state and country. without-location by
                 default; none writes only the colour profile. AVIF files
                 carry none of it
-  --color-space <srgb|adobe-rgb>
+  --color-space <srgb|adobe-rgb|display-p3>
                 The space the file is written in, with its profile embedded:
                 srgb by default; adobe-rgb keeps greens and cyans sRGB would
-                clip, for colour-managed printing. AVIF is sRGB only
+                clip, for colour-managed printing; display-p3 is the gamut of
+                recent screens and phones. AVIF is sRGB only
   --concurrency <n>
                 Photos an export batch keeps in flight, 4 by default
                 (ADR 0068). Higher is faster up to about 6 and costs ~0.7 GB

@@ -380,13 +380,16 @@ pub(crate) fn metadata_policy(index: i32) -> ExportMetadata {
 }
 
 /// The dialog's colour space. AVIF is written in sRGB only, so with it
-/// chosen the other chip is greyed and this answers sRGB whatever it shows.
+/// chosen the other chips are greyed and this answers sRGB.
 fn color_space_from_state(window: &StudioWindow) -> OutputSpace {
     let dialog = DialogState::get(window);
-    if dialog.get_export_adobe_rgb() && dialog.get_export_format() != 4 {
-        OutputSpace::AdobeRgb
-    } else {
-        OutputSpace::Srgb
+    if dialog.get_export_format() == 4 {
+        return OutputSpace::Srgb;
+    }
+    match dialog.get_export_color_space() {
+        1 => OutputSpace::AdobeRgb,
+        2 => OutputSpace::DisplayP3,
+        _ => OutputSpace::Srgb,
     }
 }
 

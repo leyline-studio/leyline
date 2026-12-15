@@ -35,6 +35,14 @@ pub const REC2020_TO_LINEAR_ADOBE_RGB: Matrix3 = [
     [-0.022_530, -0.049_807, 1.072_337],
 ];
 
+/// Linear Rec. 2020 (D65) → linear Display P3 (D65): the gamut of recent
+/// screens and phones, built from its primaries like the two above.
+pub const REC2020_TO_LINEAR_DISPLAY_P3: Matrix3 = [
+    [1.343_578, -0.282_180, -0.061_399],
+    [-0.065_297, 1.075_788, -0.010_490],
+    [0.002_822, -0.019_598, 1.016_777],
+];
+
 /// Linear sRGB (D65) → linear Rec. 2020 (D65), the inverse of
 /// [`REC2020_TO_LINEAR_SRGB`]. Used on the way *in* for sources that are
 /// already sRGB — JPEG, PNG and TIFF imports.

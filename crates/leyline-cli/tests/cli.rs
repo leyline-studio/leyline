@@ -1634,35 +1634,40 @@ fn diff_names_what_two_states_hold_differently() {
 }
 
 #[test]
-fn an_adobe_rgb_export_says_so_in_its_profile() {
+fn a_wide_gamut_export_says_so_in_its_profile() {
     let dir = tempfile::tempdir().unwrap();
     let root = library_with_a_photo(&dir);
-    let dest = dir.path().join("wide");
-    std::fs::create_dir_all(&dest).unwrap();
-    let out = run(&[
-        "export",
-        &root,
-        dest.to_str().unwrap(),
-        "1",
-        "--color-space",
-        "adobe-rgb",
-    ]);
-    assert!(out.status.success(), "{}", stderr(&out));
-    let file = std::fs::read_dir(&dest).unwrap().next().unwrap().unwrap();
-    let bytes = std::fs::read(file.path()).unwrap();
-    let profile = leyline_sdk::OutputSpace::AdobeRgb.icc_profile();
-    assert!(
-        bytes.windows(profile.len()).any(|w| w == profile),
-        "the Adobe RGB profile is embedded"
-    );
-
+    for (flag, space) in [
+        ("adobe-rgb", leyline_sdk::OutputSpace::AdobeRgb),
+        ("display-p3", leyline_sdk::OutputSpace::DisplayP3),
+    ] {
+        let dest = dir.path().join(flag);
+        std::fs::create_dir_all(&dest).unwrap();
+        let out = run(&[
+            "export",
+            &root,
+            dest.to_str().unwrap(),
+            "1",
+            "--color-space",
+            flag,
+        ]);
+        assert!(out.status.success(), "{}", stderr(&out));
+        let file = std::fs::read_dir(&dest).unwrap().next().unwrap().unwrap();
+        let bytes = std::fs::read(file.path()).unwrap();
+        let profile = space.icc_profile();
+        assert!(
+            bytes.windows(profile.len()).any(|w| w == profile),
+            "{flag}: its profile is embedded"
+        );
+    }
+    let dest = dir.path().join("refused");
     let refused = run(&[
         "export",
         &root,
         dest.to_str().unwrap(),
         "1",
         "--color-space",
-        "p3",
+        "rec2020",
     ]);
     assert!(!refused.status.success());
 }

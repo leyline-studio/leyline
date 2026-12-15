@@ -210,12 +210,13 @@ impl ExportSettings {
                 self.avif_speed
             )));
         }
-        // AVIF states its colour in its own `nclx` box, which has no code
-        // for Adobe RGB; refusing beats a file every viewer reads as sRGB.
+        // AVIF states its colour in its own `nclx` box, and this encoder
+        // writes only sRGB there; refusing beats a file every viewer reads
+        // as sRGB.
         if self.format == ExportFormat::Avif && self.color_space != leyline_color::OutputSpace::Srgb
         {
             return Err(ExportError::InvalidSettings(
-                "AVIF is written in sRGB only; choose JPEG, PNG, TIFF or WebP for Adobe RGB"
+                "AVIF is written in sRGB only; choose JPEG, PNG, TIFF or WebP for a wider space"
                     .to_owned(),
             ));
         }

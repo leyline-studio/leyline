@@ -70,19 +70,12 @@ export component ExportDialog inherits VerticalLayout {
         HorizontalLayout {
             spacing: 8px;
             alignment: start;
-            FilterChip {
-                text: "sRGB";
-                active: !DialogState.export-adobe-rgb || DialogState.export-format == 4;
+            for name[i] in ["sRGB", "Adobe RGB (1998)", "Display P3"]: FilterChip {
+                text: name;
+                enabled: i == 0 || DialogState.export-format != 4;
+                active: DialogState.export-format == 4 ? i == 0 : DialogState.export-color-space == i;
                 clicked => {
-                    DialogState.export-adobe-rgb = false;
-                }
-            }
-            FilterChip {
-                text: "Adobe RGB (1998)";
-                enabled: DialogState.export-format != 4;
-                active: DialogState.export-adobe-rgb && DialogState.export-format != 4;
-                clicked => {
-                    DialogState.export-adobe-rgb = true;
+                    DialogState.export-color-space = i;
                 }
             }
         }

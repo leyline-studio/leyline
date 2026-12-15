@@ -1378,9 +1378,10 @@ pub(crate) static STAGES: &[Stage] = &[
                     px,
                     ctx.settings.output_rendering.highlight_rolloff,
                 ),
-                leyline_color::OutputSpace::AdobeRgb => output_rendering::wide::render_adobe_rgb(
+                space => output_rendering::wide::render_wide(
                     px,
                     ctx.settings.output_rendering.highlight_rolloff,
+                    space,
                 ),
             },
         }],
