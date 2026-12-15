@@ -841,6 +841,13 @@ export component MenuBar inherits Rectangle {
                 }
             }
             MenuRow {
+                title: @tr("Auto White Balance    Ctrl+Shift+U");
+                activated => {
+                    DevelopState.run-auto-wb();
+                    root.open-menu = "";
+                }
+            }
+            MenuRow {
                 title: DevelopState.dev.monochrome ? @tr("Convert to Colour    V") : @tr("Convert to Black & White    V");
                 activated => {
                     DevelopState.develop-edit("monochrome", DevelopState.dev.monochrome ? 0 : 1);

@@ -5519,3 +5519,11 @@ msgstr "Renommer les photos…    F2"
 msgctxt "ShortcutsDialog"
 msgid "Rename the selected files"
 msgstr "Renommer les fichiers sélectionnés"
+
+msgctxt "MenuBar"
+msgid "Auto White Balance    Ctrl+Shift+U"
+msgstr "Blancs automatiques    Ctrl+Maj+U"
+
+msgctxt "ShortcutsDialog"
+msgid "Auto white balance"
+msgstr "Balance des blancs automatique"
