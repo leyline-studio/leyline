@@ -5463,3 +5463,39 @@ msgstr "Niveau"
 msgctxt "DevelopPanel"
 msgid "Constrain"
 msgstr "Contraindre"
+
+msgctxt "MenuBar"
+msgid "Reset All Settings    Ctrl+Shift+R"
+msgstr "Tout réinitialiser    Ctrl+Maj+R"
+
+msgctxt "MenuBar"
+msgid "Auto Tone    Ctrl+U"
+msgstr "Tons automatiques    Ctrl+U"
+
+msgctxt "MenuBar"
+msgid "Convert to Colour    V"
+msgstr "Convertir en couleur    V"
+
+msgctxt "MenuBar"
+msgid "Convert to Black & White    V"
+msgstr "Convertir en noir et blanc    V"
+
+msgctxt "MenuBar"
+msgid "New Version    Ctrl+'"
+msgstr "Nouvelle version    Ctrl+'"
+
+msgctxt "ShortcutsDialog"
+msgid "Auto Tone"
+msgstr "Tons automatiques"
+
+msgctxt "ShortcutsDialog"
+msgid "Black & white, or back to colour"
+msgstr "Noir et blanc, ou retour à la couleur"
+
+msgctxt "ShortcutsDialog"
+msgid "Reset all settings"
+msgstr "Réinitialiser tous les réglages"
+
+msgctxt "ShortcutsDialog"
+msgid "New version of the photo"
+msgstr "Nouvelle version de la photo"

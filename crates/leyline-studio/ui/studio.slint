@@ -434,6 +434,27 @@ export component StudioWindow inherits Window {
                     DevelopState.develop-redo();
                     return accept;
                 }
+                // The Develop menu's other Lightroom keys: Auto Tone, black
+                // and white, reset everything, and a new version (the
+                // virtual copy of the references). Before the bare `R`
+                // below, which would otherwise take Ctrl+Shift+R.
+                if (event.modifiers.control && (event.text == "u" || event.text == "U")) {
+                    DevelopState.run-auto-tone();
+                    return accept;
+                }
+                if (event.modifiers.control && event.modifiers.shift
+                    && (event.text == "r" || event.text == "R")) {
+                    DevelopState.reset-group("all");
+                    return accept;
+                }
+                if (event.modifiers.control && event.text == "'") {
+                    DevelopState.create-version();
+                    return accept;
+                }
+                if (!event.modifiers.control && (event.text == "v" || event.text == "V")) {
+                    DevelopState.develop-edit("monochrome", DevelopState.dev.monochrome ? 0 : 1);
+                    return accept;
+                }
                 if (event.text == "s" || event.text == "S") {
                     DevelopState.open-preset-dialog();
                     return accept;

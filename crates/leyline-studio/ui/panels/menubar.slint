@@ -788,9 +788,31 @@ export component MenuBar inherits Rectangle {
             // (ADR 0124 §4). Under Undo/Redo because that is what takes it
             // back, and the same call the `Reset All` chip makes.
             MenuRow {
-                title: @tr("Reset All Settings");
+                title: @tr("Reset All Settings    Ctrl+Shift+R");
                 activated => {
                     DevelopState.reset-group("all");
+                    root.open-menu = "";
+                }
+            }
+            MenuSep { }
+            MenuRow {
+                title: @tr("Auto Tone    Ctrl+U");
+                activated => {
+                    DevelopState.run-auto-tone();
+                    root.open-menu = "";
+                }
+            }
+            MenuRow {
+                title: DevelopState.dev.monochrome ? @tr("Convert to Colour    V") : @tr("Convert to Black & White    V");
+                activated => {
+                    DevelopState.develop-edit("monochrome", DevelopState.dev.monochrome ? 0 : 1);
+                    root.open-menu = "";
+                }
+            }
+            MenuRow {
+                title: @tr("New Version    Ctrl+'");
+                activated => {
+                    DevelopState.create-version();
                     root.open-menu = "";
                 }
             }
