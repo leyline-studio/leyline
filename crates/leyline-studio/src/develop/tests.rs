@@ -887,7 +887,8 @@ fn a_steep_line_is_made_plumb_and_the_current_angle_is_kept_under_it() {
     // 10° off vertical, leaning right at the top, on a photo already at 2°.
     let dx = 10f64.to_radians().tan() * 100.0;
     let turned = level_rotation((0.0, 100.0), (dx, 0.0), 2.0).unwrap_or_default();
-    assert!((turned - 12.0).abs() < 1e-6, "{turned}");
+    // Leaning right at the top is a clockwise tilt, taken back off.
+    assert!((turned + 8.0).abs() < 1e-6, "{turned}");
 }
 
 #[test]
