@@ -5,12 +5,12 @@ use std::cell::RefCell;
 use std::collections::VecDeque;
 use std::rc::Rc;
 
-use crate::app::{App, desired_window, item_at};
+use crate::app::{App, desired_window, item_at, report_error};
 use crate::format;
 use crate::models::label_color;
 use crate::ui::{Cell, DetailState, DevelopState, GridState, LibraryState, StudioWindow, Tr};
 use crate::wiring::keywords::keyword_rows;
-use leyline_sdk::{PickState, Preview, PreviewKind, VersionId};
+use leyline_sdk::{GridItem, GridQuery, PickState, Preview, PreviewKind, VersionId};
 use slint::{ComponentHandle, Global, Model, ModelRc, SharedString, VecModel};
 
 /// Fills the side panel when a cell is clicked or reached with the arrows.
@@ -76,6 +76,52 @@ pub(crate) fn wire_select(app: &Rc<RefCell<App>>, window: &StudioWindow) {
             }
             refresh_multi_selected_cells(&app, &window);
             refresh_status_line(&app, &window);
+        });
+    }
+    {
+        let app = Rc::clone(app);
+        let handle = window.as_weak();
+        GridState::get(window).on_select_by(move |kind| {
+            let Some(window) = handle.upgrade() else {
+                return;
+            };
+            let mut app = app.borrow_mut();
+            let Some(keep) = SelectBy::parse(&kind) else {
+                return;
+            };
+            // One query over the whole grid, under the query it shows: the
+            // photographs off screen are part of what is selected, as with
+            // Select All (ADR 0141 §1).
+            let query = GridQuery {
+                range: 0..u32::try_from(app.total).unwrap_or(u32::MAX),
+                ..app.query.clone()
+            };
+            let rows = match app.library.catalog().grid(&query) {
+                Ok(rows) => rows,
+                Err(error) => {
+                    report_error(&window, &error.to_string());
+                    return;
+                }
+            };
+            app.multi_selected = rows
+                .iter()
+                .enumerate()
+                .filter(|(_, row)| keep.matches(row))
+                .map(|(index, _)| index)
+                .collect();
+            // The focus moves onto the first match, so a lone match is the
+            // photograph every command acts on, and none leaves none.
+            let first = app.multi_selected.first().copied();
+            if app.multi_selected.len() < 2 {
+                app.multi_selected.clear();
+            }
+            let focus = first.and_then(|i| i32::try_from(i).ok()).unwrap_or(-1);
+            GridState::get(&window).set_selected(focus);
+            refresh_multi_selected_cells(&app, &window);
+            refresh_status_line(&app, &window);
+            // The details and the loupe follow the focus as after a click —
+            // not through `select`, which would drop the selection made.
+            show_details(&mut app, &window, focus);
         });
     }
     {
@@ -550,5 +596,58 @@ mod hint_tests {
         assert_eq!(said(Some("      ")), None);
         assert_eq!(said(Some("")), None);
         assert_eq!(said(None), None);
+    }
+}
+
+/// Which photographs Lightroom's Edit ▸ Select by keeps.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum SelectBy {
+    Picks,
+    Rejects,
+    Unflagged,
+    /// This many stars or more.
+    RatedAtLeast(u8),
+    Unrated,
+}
+
+impl SelectBy {
+    fn parse(kind: &str) -> Option<SelectBy> {
+        Some(match kind {
+            "picks" => SelectBy::Picks,
+            "rejects" => SelectBy::Rejects,
+            "unflagged" => SelectBy::Unflagged,
+            "unrated" => SelectBy::Unrated,
+            other => SelectBy::RatedAtLeast(
+                other
+                    .strip_prefix("rated-")?
+                    .parse()
+                    .ok()
+                    .filter(|n| (1..=5).contains(n))?,
+            ),
+        })
+    }
+
+    fn matches(self, row: &GridItem) -> bool {
+        match self {
+            SelectBy::Picks => row.pick == PickState::Pick,
+            SelectBy::Rejects => row.pick == PickState::Reject,
+            SelectBy::Unflagged => row.pick == PickState::None,
+            SelectBy::RatedAtLeast(stars) => row.rating.is_some_and(|r| r >= stars),
+            SelectBy::Unrated => row.rating.is_none_or(|r| r == 0),
+        }
+    }
+}
+
+#[cfg(test)]
+mod select_by_tests {
+    use super::SelectBy;
+
+    #[test]
+    fn the_menu_names_parse_and_nothing_else_does() {
+        assert_eq!(SelectBy::parse("picks"), Some(SelectBy::Picks));
+        assert_eq!(SelectBy::parse("rated-3"), Some(SelectBy::RatedAtLeast(3)));
+        assert_eq!(SelectBy::parse("rated-0"), None);
+        assert_eq!(SelectBy::parse("rated-6"), None);
+        assert_eq!(SelectBy::parse("stars"), None);
     }
 }

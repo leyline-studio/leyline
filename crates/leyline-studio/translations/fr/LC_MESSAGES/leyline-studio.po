@@ -5395,3 +5395,47 @@ msgstr "Coller la précédente    Ctrl+Alt+V"
 msgctxt "ShortcutsDialog"
 msgid "Paste settings from the previous photo"
 msgstr "Coller les réglages de la photo précédente"
+
+msgctxt "MenuBar"
+msgid "Select by"
+msgstr "Sélectionner par"
+
+msgctxt "MenuBar"
+msgid "Picks    Ctrl+Alt+A"
+msgstr "Retenues    Ctrl+Alt+A"
+
+msgctxt "MenuBar"
+msgid "Rejected"
+msgstr "Rejetées"
+
+msgctxt "MenuBar"
+msgid "Unflagged"
+msgstr "Sans drapeau"
+
+msgctxt "MenuBar"
+msgid "1 star and more"
+msgstr "1 étoile et plus"
+
+msgctxt "MenuBar"
+msgid "2 stars and more"
+msgstr "2 étoiles et plus"
+
+msgctxt "MenuBar"
+msgid "3 stars and more"
+msgstr "3 étoiles et plus"
+
+msgctxt "MenuBar"
+msgid "4 stars and more"
+msgstr "4 étoiles et plus"
+
+msgctxt "MenuBar"
+msgid "5 stars"
+msgstr "5 étoiles"
+
+msgctxt "MenuBar"
+msgid "Unrated"
+msgstr "Sans note"
+
+msgctxt "ShortcutsDialog"
+msgid "Select the picks"
+msgstr "Sélectionner les retenues"

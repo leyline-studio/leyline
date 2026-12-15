@@ -58,6 +58,7 @@ export component MenuBar inherits Rectangle {
     property <bool> rate-submenu-open: false;
     property <bool> label-submenu-open: false;
     property <bool> flag-submenu-open: false;
+    property <bool> select-by-submenu-open: false;
     property <bool> apply-preset-submenu-open: false;
     property <bool> delete-preset-submenu-open: false;
     property <bool> open-recent-submenu-open: false;
@@ -93,6 +94,7 @@ export component MenuBar inherits Rectangle {
         root.rate-submenu-open = false;
         root.label-submenu-open = false;
         root.flag-submenu-open = false;
+        root.select-by-submenu-open = false;
         root.apply-preset-submenu-open = false;
         root.delete-preset-submenu-open = false;
         root.open-recent-submenu-open = false;
@@ -275,6 +277,84 @@ export component MenuBar inherits Rectangle {
                 activated => {
                     GridState.select-none();
                     root.open-menu = "";
+                }
+            }
+            SubmenuHeader {
+                title: @tr("Select by");
+                expanded <=> root.select-by-submenu-open;
+            }
+            if root.select-by-submenu-open: VerticalLayout {
+                MenuRow {
+                    title: @tr("Picks    Ctrl+Alt+A");
+                    activated => {
+                        GridState.select-by("picks");
+                        root.open-menu = "";
+                        root.reset-submenus();
+                    }
+                }
+                MenuRow {
+                    title: @tr("Rejected");
+                    activated => {
+                        GridState.select-by("rejects");
+                        root.open-menu = "";
+                        root.reset-submenus();
+                    }
+                }
+                MenuRow {
+                    title: @tr("Unflagged");
+                    activated => {
+                        GridState.select-by("unflagged");
+                        root.open-menu = "";
+                        root.reset-submenus();
+                    }
+                }
+                MenuRow {
+                    title: @tr("1 star and more");
+                    activated => {
+                        GridState.select-by("rated-1");
+                        root.open-menu = "";
+                        root.reset-submenus();
+                    }
+                }
+                MenuRow {
+                    title: @tr("2 stars and more");
+                    activated => {
+                        GridState.select-by("rated-2");
+                        root.open-menu = "";
+                        root.reset-submenus();
+                    }
+                }
+                MenuRow {
+                    title: @tr("3 stars and more");
+                    activated => {
+                        GridState.select-by("rated-3");
+                        root.open-menu = "";
+                        root.reset-submenus();
+                    }
+                }
+                MenuRow {
+                    title: @tr("4 stars and more");
+                    activated => {
+                        GridState.select-by("rated-4");
+                        root.open-menu = "";
+                        root.reset-submenus();
+                    }
+                }
+                MenuRow {
+                    title: @tr("5 stars");
+                    activated => {
+                        GridState.select-by("rated-5");
+                        root.open-menu = "";
+                        root.reset-submenus();
+                    }
+                }
+                MenuRow {
+                    title: @tr("Unrated");
+                    activated => {
+                        GridState.select-by("unrated");
+                        root.open-menu = "";
+                        root.reset-submenus();
+                    }
                 }
             }
             MenuSep { }
