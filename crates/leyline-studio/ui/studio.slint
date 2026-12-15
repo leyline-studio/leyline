@@ -380,6 +380,10 @@ export component StudioWindow inherits Window {
                 DevelopState.quarter-turn(event.text == "]");
                 return accept;
             }
+            if (!DevelopState.develop-mode && event.text == Key.F2 && GridState.selected >= 0) {
+                DialogState.open-rename();
+                return accept;
+            }
             if (event.modifiers.control && !event.modifiers.shift
                 && (event.text == "r" || event.text == "R")) {
                 GridState.show-in-folder();

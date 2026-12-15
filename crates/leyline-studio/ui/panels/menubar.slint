@@ -427,6 +427,16 @@ export component MenuBar inherits Rectangle {
                     root.open-menu = "";
                 }
             }
+            // Lightroom's Library ▸ Rename Photo, on its key: the same
+            // template dialog the grid's context menu opens (ADR 0100).
+            MenuRow {
+                title: @tr("Rename Photos…    F2");
+                enabled: GridState.selected >= 0;
+                activated => {
+                    DialogState.open-rename();
+                    root.open-menu = "";
+                }
+            }
             MenuRow {
                 title: @tr("Pair RAW+JPEG…");
                 activated => {

@@ -5511,3 +5511,11 @@ msgstr "Afficher l'original dans son dossier"
 msgctxt "MenuBar"
 msgid "Export with Preset"
 msgstr "Exporter avec un preset"
+
+msgctxt "MenuBar"
+msgid "Rename Photos…    F2"
+msgstr "Renommer les photos…    F2"
+
+msgctxt "ShortcutsDialog"
+msgid "Rename the selected files"
+msgstr "Renommer les fichiers sélectionnés"
