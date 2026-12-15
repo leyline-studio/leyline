@@ -439,6 +439,10 @@ export component StudioWindow inherits Window {
                     develop.cycle-guide();
                     return accept;
                 }
+                if ((event.text == "x" || event.text == "X") && !event.modifiers.control
+                    && develop.turn-crop()) {
+                    return accept;
+                }
                 if (event.modifiers.control && (event.text == "y" || event.text == "Y")) {
                     DevelopState.develop-redo();
                     return accept;

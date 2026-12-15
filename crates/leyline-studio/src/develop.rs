@@ -718,6 +718,35 @@ pub fn constrained_crop(
     }))
 }
 
+/// The crop turned between landscape and portrait (`X` in the Crop tool):
+/// the same rectangle in pixels with its sides swapped, on the same centre,
+/// shrunk if it no longer fits and slid back inside the frame. With no crop
+/// yet, the whole frame is what turns. `canvas` is the frame the Crop panel
+/// shows; a crop is normalized to it, so its pixel shape needs it.
+pub fn turned_crop(crop: Option<&Crop>, canvas: (f64, f64)) -> Option<Crop> {
+    if canvas.0 <= 0.0 || canvas.1 <= 0.0 {
+        return None;
+    }
+    let crop = crop.cloned().unwrap_or(Crop {
+        x: 0.0,
+        y: 0.0,
+        width: 1.0,
+        height: 1.0,
+    });
+    let (pixels_wide, pixels_high) = (crop.width * canvas.0, crop.height * canvas.1);
+    let (mut width, mut height) = (pixels_high / canvas.0, pixels_wide / canvas.1);
+    let fit = (1.0 / width).min(1.0 / height).min(1.0);
+    width *= fit;
+    height *= fit;
+    let centre = (crop.x + crop.width / 2.0, crop.y + crop.height / 2.0);
+    Some(Crop {
+        x: (centre.0 - width / 2.0).clamp(0.0, 1.0 - width),
+        y: (centre.1 - height / 2.0).clamp(0.0, 1.0 - height),
+        width,
+        height,
+    })
+}
+
 /// The photograph's size before a straighten of `degrees` grew it into
 /// `canvas`, its bounding box.
 fn unturned_size(canvas: (f64, f64), degrees: f64) -> Option<(f64, f64)> {

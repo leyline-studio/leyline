@@ -148,6 +148,19 @@ export component DevelopPanel inherits HorizontalLayout {
     // (ADR 0160 §1): cycling a guide one cannot see is a keystroke that
     // appears to do nothing, and the only reason to press it is to place a
     // crop.
+    // `X` while cropping turns the crop and the chosen ratio with it, and
+    // answers whether it did: elsewhere the key is the reject flag.
+    public function turn-crop() -> bool {
+        if (root.active-tool != "crop") {
+            return false;
+        }
+        if (root.crop-ratio > 0) {
+            root.crop-ratio = 1 / root.crop-ratio;
+        }
+        DevelopState.develop-crop-turn(DevelopState.develop-image.width, DevelopState.develop-image.height);
+        return true;
+    }
+
     public function cycle-guide() {
         root.rail-entry = "crop";
         root.crop-guide = root.next-guide(root.crop-guide);

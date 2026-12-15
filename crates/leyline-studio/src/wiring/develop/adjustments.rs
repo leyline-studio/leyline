@@ -15,6 +15,38 @@ use slint::{ComponentHandle, Global};
 
 pub(super) fn wire_adjustments(app: &Rc<RefCell<App>>, window: &StudioWindow) {
     {
+        // `X` in the Crop tool: the crop turned between landscape and
+        // portrait, one revision.
+        let app = Rc::clone(app);
+        let handle = window.as_weak();
+        DevelopState::get(window).on_develop_crop_turn(move |canvas_width, canvas_height| {
+            let Some(window) = handle.upgrade() else {
+                return;
+            };
+            let mut app = app.borrow_mut();
+            let Some((_, version)) = app.develop else {
+                return;
+            };
+            let committed = (|| {
+                let mut session = app.library.edit(version)?;
+                let Some(turned) = develop::turned_crop(
+                    session.settings().crop.as_ref(),
+                    (f64::from(canvas_width), f64::from(canvas_height)),
+                ) else {
+                    return Ok(());
+                };
+                session.set(Param::Crop, Value::Crop(Some(turned)))?;
+                session.commit().map(|_| ())
+            })();
+            if let Err(error) = committed
+                .map_err(|e| e.to_string())
+                .and_then(|()| refresh_develop(&mut app, &window))
+            {
+                report_error(&window, &error);
+            }
+        });
+    }
+    {
         // The Rotation slider and Level: the angle, and with *Constrain* the
         // crop that keeps the black corners out, as one revision.
         let app = Rc::clone(app);

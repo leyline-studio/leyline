@@ -940,3 +940,34 @@ fn constrain_reads_the_photograph_back_out_of_an_already_turned_frame() {
     };
     assert!(corner_reach((3000.0, 2000.0), -7.0, &crop) <= 1.0 + 1e-9);
 }
+
+#[test]
+fn x_turns_the_whole_frame_into_the_largest_portrait_of_the_same_shape() {
+    let Some(crop) = turned_crop(None, (3000.0, 2000.0)) else {
+        panic!("a frame always turns");
+    };
+    // 2000 high, 2000·2/3 wide, centred.
+    assert!((crop.height - 1.0).abs() < 1e-12);
+    assert!((crop.width * 3000.0 - 2000.0 * 2.0 / 3.0).abs() < 1e-6);
+    assert!((crop.x + crop.width / 2.0 - 0.5).abs() < 1e-12);
+    // And back: the shape returns, as large as the frame allows.
+    let Some(back) = turned_crop(Some(&crop), (3000.0, 2000.0)) else {
+        panic!("a crop always turns");
+    };
+    assert!(((back.width * 3000.0) / (back.height * 2000.0) - 1.5).abs() < 1e-9);
+}
+
+#[test]
+fn a_turned_crop_near_the_edge_is_slid_back_inside() {
+    let crop = Crop {
+        x: 0.8,
+        y: 0.0,
+        width: 0.2,
+        height: 0.1,
+    };
+    let Some(turned) = turned_crop(Some(&crop), (1000.0, 1000.0)) else {
+        panic!("a crop always turns");
+    };
+    assert!((turned.width - 0.1).abs() < 1e-12 && (turned.height - 0.2).abs() < 1e-12);
+    assert!(turned.x + turned.width <= 1.0 && turned.y >= 0.0);
+}

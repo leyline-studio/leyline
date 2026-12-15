@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-15 21:48+0000\n"
+"POT-Creation-Date: 2026-12-15 22:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1189,225 +1189,230 @@ msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:85
 msgctxt "ShortcutsDialog"
-msgid "Before and after, side by side"
+msgid "In the Crop tool, turn the crop to portrait or landscape"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:89
 msgctxt "ShortcutsDialog"
-msgid "Auto Tone"
+msgid "Before and after, side by side"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:93
 msgctxt "ShortcutsDialog"
-msgid "Auto white balance"
+msgid "Auto Tone"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:97
 msgctxt "ShortcutsDialog"
-msgid "Black & white, or back to colour"
+msgid "Auto white balance"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:101
 msgctxt "ShortcutsDialog"
-msgid "Reset all settings"
+msgid "Black & white, or back to colour"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:105
 msgctxt "ShortcutsDialog"
-msgid "New version of the photo"
+msgid "Reset all settings"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:109
 msgctxt "ShortcutsDialog"
-msgid "Export again, same settings"
+msgid "New version of the photo"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:113
 msgctxt "ShortcutsDialog"
-msgid "Print"
+msgid "Export again, same settings"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:117
 msgctxt "ShortcutsDialog"
-msgid "Copy / paste develop settings"
+msgid "Print"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:121
 msgctxt "ShortcutsDialog"
-msgid "Library"
+msgid "Copy / paste develop settings"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:125
 msgctxt "ShortcutsDialog"
-msgid "Develop the selected photo"
+msgid "Library"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:129
 msgctxt "ShortcutsDialog"
-msgid "Loupe (large view)"
+msgid "Develop the selected photo"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:133
 msgctxt "ShortcutsDialog"
-msgid "Compare two photos"
+msgid "Loupe (large view)"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:137
 msgctxt "ShortcutsDialog"
-msgid "Survey the selection"
+msgid "Compare two photos"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:141
 msgctxt "ShortcutsDialog"
-msgid "Map of the geotagged photos"
+msgid "Survey the selection"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:145
 msgctxt "ShortcutsDialog"
-msgid "Import"
+msgid "Map of the geotagged photos"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:149
 msgctxt "ShortcutsDialog"
-msgid "Tethered capture"
+msgid "Import"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:153
 msgctxt "ShortcutsDialog"
-msgid "Select all / none"
+msgid "Tethered capture"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:157
 msgctxt "ShortcutsDialog"
-msgid "Lights: dimmed, off, on"
+msgid "Select all / none"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:161
 msgctxt "ShortcutsDialog"
-msgid "Select the picks"
+msgid "Lights: dimmed, off, on"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:165
 msgctxt "ShortcutsDialog"
-msgid "New collection"
+msgid "Select the picks"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:169
 msgctxt "ShortcutsDialog"
-msgid "Add / remove from collection"
+msgid "New collection"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:173
 msgctxt "ShortcutsDialog"
-msgid "Reprocess library"
+msgid "Add / remove from collection"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:177
 msgctxt "ShortcutsDialog"
-msgid "Undo / redo the last library change"
-msgstr ""
-
-#: crates/leyline-studio/ui/dialogs/shortcuts.slint:180
-msgctxt "ShortcutsDialog"
-msgid "Arrows"
+msgid "Reprocess library"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:181
 msgctxt "ShortcutsDialog"
-msgid "Move the selection"
+msgid "Undo / redo the last library change"
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/shortcuts.slint:184
+msgctxt "ShortcutsDialog"
+msgid "Arrows"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:185
 msgctxt "ShortcutsDialog"
-msgid "Rate"
+msgid "Move the selection"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:189
 msgctxt "ShortcutsDialog"
-msgid "Color label"
+msgid "Rate"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:193
 msgctxt "ShortcutsDialog"
-msgid "Pick / reject / clear"
+msgid "Color label"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:197
 msgctxt "ShortcutsDialog"
-msgid "Larger / smaller thumbnails"
+msgid "Pick / reject / clear"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:201
 msgctxt "ShortcutsDialog"
-msgid "Develop"
+msgid "Larger / smaller thumbnails"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:205
 msgctxt "ShortcutsDialog"
-msgid "Back to the library"
+msgid "Develop"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:209
 msgctxt "ShortcutsDialog"
-msgid "Undo / redo"
+msgid "Back to the library"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:213
 msgctxt "ShortcutsDialog"
-msgid "Before / after"
+msgid "Undo / redo"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:217
 msgctxt "ShortcutsDialog"
-msgid "Clipping warnings"
+msgid "Before / after"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:221
 msgctxt "ShortcutsDialog"
-msgid "Zoom to 100%"
+msgid "Clipping warnings"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:225
 msgctxt "ShortcutsDialog"
-msgid "Composition guide, while cropping"
+msgid "Zoom to 100%"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:229
 msgctxt "ShortcutsDialog"
-msgid "Save preset"
+msgid "Composition guide, while cropping"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:233
 msgctxt "ShortcutsDialog"
-msgid "Reprocess this photo"
+msgid "Save preset"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:237
 msgctxt "ShortcutsDialog"
+msgid "Reprocess this photo"
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/shortcuts.slint:241
+msgctxt "ShortcutsDialog"
 msgid "Previous / next photo"
-msgstr ""
-
-#: crates/leyline-studio/ui/dialogs/shortcuts.slint:243
-msgctxt "ShortcutsDialog"
-msgid "Wheel"
-msgstr ""
-
-#: crates/leyline-studio/ui/dialogs/shortcuts.slint:244
-msgctxt "ShortcutsDialog"
-msgid "Over a slider's track: adjust it"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:247
 msgctxt "ShortcutsDialog"
-msgid "Shift + drag"
+msgid "Wheel"
 msgstr ""
 
 #: crates/leyline-studio/ui/dialogs/shortcuts.slint:248
 msgctxt "ShortcutsDialog"
+msgid "Over a slider's track: adjust it"
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/shortcuts.slint:251
+msgctxt "ShortcutsDialog"
+msgid "Shift + drag"
+msgstr ""
+
+#: crates/leyline-studio/ui/dialogs/shortcuts.slint:252
+msgctxt "ShortcutsDialog"
 msgid "Fine adjustment, five times slower"
 msgstr ""
 
-#: crates/leyline-studio/ui/dialogs/shortcuts.slint:255
+#: crates/leyline-studio/ui/dialogs/shortcuts.slint:259
 msgctxt "ShortcutsDialog"
 msgid "Close"
 msgstr ""
@@ -2076,311 +2081,311 @@ msgctxt "ComparePanel"
 msgid "{} (candidate)"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:269
+#: crates/leyline-studio/ui/panels/develop.slint:282
 msgctxt "DevelopPanel"
 msgid "Red"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:269
+#: crates/leyline-studio/ui/panels/develop.slint:282
 msgctxt "DevelopPanel"
 msgid "Orange"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:269
+#: crates/leyline-studio/ui/panels/develop.slint:282
 msgctxt "DevelopPanel"
 msgid "Yellow"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:269
+#: crates/leyline-studio/ui/panels/develop.slint:282
 msgctxt "DevelopPanel"
 msgid "Green"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:270
+#: crates/leyline-studio/ui/panels/develop.slint:283
 msgctxt "DevelopPanel"
 msgid "Aqua"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:270
+#: crates/leyline-studio/ui/panels/develop.slint:283
 msgctxt "DevelopPanel"
 msgid "Blue"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:270
+#: crates/leyline-studio/ui/panels/develop.slint:283
 msgctxt "DevelopPanel"
 msgid "Purple"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:270
+#: crates/leyline-studio/ui/panels/develop.slint:283
 msgctxt "DevelopPanel"
 msgid "Magenta"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:667 crates/leyline-studio/ui/panels/develop.slint:1377
+#: crates/leyline-studio/ui/panels/develop.slint:680 crates/leyline-studio/ui/panels/develop.slint:1390
 msgctxt "DevelopPanel"
 msgid "Before"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1308
+#: crates/leyline-studio/ui/panels/develop.slint:1321
 msgctxt "DevelopPanel"
 msgid "Reset Crop"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1314
+#: crates/leyline-studio/ui/panels/develop.slint:1327
 msgctxt "DevelopPanel"
 msgid "Undo Last Spot"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1321
+#: crates/leyline-studio/ui/panels/develop.slint:1334
 msgctxt "DevelopPanel"
 msgid "Clear All Spots"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1328
+#: crates/leyline-studio/ui/panels/develop.slint:1341
 msgctxt "DevelopPanel"
 msgid "Show After    \\"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1328
+#: crates/leyline-studio/ui/panels/develop.slint:1341
 msgctxt "DevelopPanel"
 msgid "Compare Before/After    \\"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1335
+#: crates/leyline-studio/ui/panels/develop.slint:1348
 msgctxt "DevelopPanel"
 msgid "Reprocess    R"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1342
+#: crates/leyline-studio/ui/panels/develop.slint:1355
 msgctxt "DevelopPanel"
 msgid "Back to Library    G"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1378
+#: crates/leyline-studio/ui/panels/develop.slint:1391
 msgctxt "DevelopPanel"
 msgid "After"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1530
+#: crates/leyline-studio/ui/panels/develop.slint:1543
 msgctxt "DevelopPanel"
 msgid "Free"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1547
+#: crates/leyline-studio/ui/panels/develop.slint:1560
 msgctxt "DevelopPanel"
 msgid "Turn"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1558
+#: crates/leyline-studio/ui/panels/develop.slint:1571
 msgctxt "DevelopPanel"
 msgid "Level"
 msgstr ""
 
 #. the black corners away.
-#: crates/leyline-studio/ui/panels/develop.slint:1567
+#: crates/leyline-studio/ui/panels/develop.slint:1580
 msgctxt "DevelopPanel"
 msgid "Constrain"
 msgstr ""
 
 #. what tells anyone it exists.
-#: crates/leyline-studio/ui/panels/develop.slint:1577
+#: crates/leyline-studio/ui/panels/develop.slint:1590
 msgctxt "DevelopPanel"
 msgid "Guide    O"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1578
+#: crates/leyline-studio/ui/panels/develop.slint:1591
 msgctxt "DevelopPanel"
 msgid "Thirds    O"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1579
+#: crates/leyline-studio/ui/panels/develop.slint:1592
 msgctxt "DevelopPanel"
 msgid "Golden    O"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1580
+#: crates/leyline-studio/ui/panels/develop.slint:1593
 msgctxt "DevelopPanel"
 msgid "Diagonals    O"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1581
+#: crates/leyline-studio/ui/panels/develop.slint:1594
 msgctxt "DevelopPanel"
 msgid "Grid    O"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1589
+#: crates/leyline-studio/ui/panels/develop.slint:1602
 msgctxt "DevelopPanel"
 msgid "Rotation"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1603
+#: crates/leyline-studio/ui/panels/develop.slint:1616
 msgctxt "DevelopPanel"
 msgid "Crop"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1606
+#: crates/leyline-studio/ui/panels/develop.slint:1619
 msgctxt "DevelopPanel"
 msgid "Left"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1618
+#: crates/leyline-studio/ui/panels/develop.slint:1631
 msgctxt "DevelopPanel"
 msgid "Top"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1630
+#: crates/leyline-studio/ui/panels/develop.slint:1643
 msgctxt "DevelopPanel"
 msgid "Width"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1642
+#: crates/leyline-studio/ui/panels/develop.slint:1655
 msgctxt "DevelopPanel"
 msgid "Height"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1656
+#: crates/leyline-studio/ui/panels/develop.slint:1669
 msgctxt "DevelopPanel"
 msgid "Reset crop"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1684 crates/leyline-studio/ui/panels/develop.slint:1713
+#: crates/leyline-studio/ui/panels/develop.slint:1697 crates/leyline-studio/ui/panels/develop.slint:1726
 msgctxt "DevelopPanel"
 msgid "Spot Removal"
 msgstr ""
 
 #. removal takes two.
-#: crates/leyline-studio/ui/panels/develop.slint:1694 crates/leyline-studio/ui/panels/develop.slint:1726
+#: crates/leyline-studio/ui/panels/develop.slint:1707 crates/leyline-studio/ui/panels/develop.slint:1739
 msgctxt "DevelopPanel"
 msgid "Red Eye"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1703 crates/leyline-studio/ui/panels/develop.slint:1739
+#: crates/leyline-studio/ui/panels/develop.slint:1716 crates/leyline-studio/ui/panels/develop.slint:1752
 msgctxt "DevelopPanel"
 msgid "Reshape"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1772
+#: crates/leyline-studio/ui/panels/develop.slint:1785
 msgctxt "DevelopPanel"
 msgid "Radial"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1782
+#: crates/leyline-studio/ui/panels/develop.slint:1795
 msgctxt "DevelopPanel"
 msgid "Gradient"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1792
+#: crates/leyline-studio/ui/panels/develop.slint:1805
 msgctxt "DevelopPanel"
 msgid "Brush"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1803
+#: crates/leyline-studio/ui/panels/develop.slint:1816
 msgctxt "DevelopPanel"
 msgid "Local Adjustments"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1904 crates/leyline-studio/ui/panels/develop.slint:1907
+#: crates/leyline-studio/ui/panels/develop.slint:1917 crates/leyline-studio/ui/panels/develop.slint:1920
 msgctxt "DevelopPanel"
 msgid "Show crushed shadows    J"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1930 crates/leyline-studio/ui/panels/develop.slint:1933
+#: crates/leyline-studio/ui/panels/develop.slint:1943 crates/leyline-studio/ui/panels/develop.slint:1946
 msgctxt "DevelopPanel"
 msgid "Show clipped highlights    J"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1983 crates/leyline-studio/ui/panels/develop.slint:2045
+#: crates/leyline-studio/ui/panels/develop.slint:1996 crates/leyline-studio/ui/panels/develop.slint:2058
 msgctxt "DevelopPanel"
 msgid "Basic"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:1994
+#: crates/leyline-studio/ui/panels/develop.slint:2007
 msgctxt "DevelopPanel"
 msgid "Full"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2010
+#: crates/leyline-studio/ui/panels/develop.slint:2023
 msgctxt "DevelopPanel"
 msgid "Auto"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2017
+#: crates/leyline-studio/ui/panels/develop.slint:2030
 msgctxt "DevelopPanel"
 msgid "B&W"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2032
+#: crates/leyline-studio/ui/panels/develop.slint:2045
 msgctxt "DevelopPanel"
 msgid "Reset All"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2058
+#: crates/leyline-studio/ui/panels/develop.slint:2071
 msgctxt "DevelopPanel"
 msgid "Target"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2076
+#: crates/leyline-studio/ui/panels/develop.slint:2089
 msgctxt "DevelopPanel"
 msgid "Camera profile"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2089
+#: crates/leyline-studio/ui/panels/develop.slint:2102
 msgctxt "DevelopPanel"
 msgid "Creative LUT"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2105
+#: crates/leyline-studio/ui/panels/develop.slint:2118
 msgctxt "DevelopPanel"
 msgid "Lens correction"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2118
+#: crates/leyline-studio/ui/panels/develop.slint:2131
 msgctxt "DevelopPanel"
 msgid "Detail"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2138
+#: crates/leyline-studio/ui/panels/develop.slint:2151
 msgctxt "DevelopPanel"
 msgid "Effects"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2151
+#: crates/leyline-studio/ui/panels/develop.slint:2164
 msgctxt "DevelopPanel"
 msgid "Tone Curve"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2169
+#: crates/leyline-studio/ui/panels/develop.slint:2182
 msgctxt "DevelopPanel"
 msgid "Levels"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2182
+#: crates/leyline-studio/ui/panels/develop.slint:2195
 msgctxt "DevelopPanel"
 msgid "HSL Mixer"
 msgstr ""
 
 #. greying them out would suggest they were broken.
-#: crates/leyline-studio/ui/panels/develop.slint:2197
+#: crates/leyline-studio/ui/panels/develop.slint:2210
 msgctxt "DevelopPanel"
 msgid "In black and white, only Luminance acts: it is the B&W mix."
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2207
+#: crates/leyline-studio/ui/panels/develop.slint:2220
 msgctxt "DevelopPanel"
 msgid "Color Grading"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2220
+#: crates/leyline-studio/ui/panels/develop.slint:2233
 msgctxt "DevelopPanel"
 msgid "Soft Proof"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2229
+#: crates/leyline-studio/ui/panels/develop.slint:2242
 msgctxt "DevelopPanel"
 msgid "Geometry"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/develop.slint:2244
+#: crates/leyline-studio/ui/panels/develop.slint:2257
 msgctxt "DevelopPanel"
 msgid "Keystone"
 msgstr ""
@@ -4748,12 +4753,12 @@ msgctxt "StartupErrorWindow"
 msgid "Close"
 msgstr ""
 
-#: crates/leyline-studio/ui/studio.slint:919
+#: crates/leyline-studio/ui/studio.slint:923
 msgctxt "StudioWindow"
 msgid "Drop to import"
 msgstr ""
 
-#: crates/leyline-studio/ui/studio.slint:927
+#: crates/leyline-studio/ui/studio.slint:931
 msgctxt "StudioWindow"
 msgid "The import dialog opens — nothing is imported until you say so."
 msgstr ""

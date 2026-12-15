@@ -5539,3 +5539,7 @@ msgstr "Avant et après, côte à côte"
 msgctxt "ExportDialog"
 msgid "Colour space"
 msgstr "Espace colorimétrique"
+
+msgctxt "ShortcutsDialog"
+msgid "In the Crop tool, turn the crop to portrait or landscape"
+msgstr "Dans l'outil Recadrage, tourner le cadre en portrait ou paysage"
