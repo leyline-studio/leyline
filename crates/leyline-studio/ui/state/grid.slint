@@ -38,6 +38,8 @@ export global GridState {
     // "rated-N" (N stars and more) or "unrated", among the photographs the
     // grid shows, filters included.
     callback select-by(string);
+    // Photo ▸ Show in Folder (Ctrl+R).
+    callback show-in-folder();
     callback classify(string);
     // Drops every criterion at once and shows the whole library again: the
     // way out of a grid narrowed to nothing, where no single chip is the one

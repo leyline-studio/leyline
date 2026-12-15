@@ -5499,3 +5499,11 @@ msgstr "Réinitialiser tous les réglages"
 msgctxt "ShortcutsDialog"
 msgid "New version of the photo"
 msgstr "Nouvelle version de la photo"
+
+msgctxt "MenuBar"
+msgid "Show in Folder    Ctrl+R"
+msgstr "Afficher dans le dossier    Ctrl+R"
+
+msgctxt "ShortcutsDialog"
+msgid "Show the original in its folder"
+msgstr "Afficher l'original dans son dossier"

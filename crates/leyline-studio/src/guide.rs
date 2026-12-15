@@ -75,6 +75,32 @@ pub(crate) fn open_externally(path: &Path) {
     let _ = std::process::Command::new(command).arg(path).spawn();
 }
 
+/// Shows a file in the desktop's file manager: picked out in its folder
+/// where the platform can do that, its folder opened where it cannot.
+/// Best-effort, like [`open_externally`].
+pub(crate) fn reveal(path: &Path) {
+    #[cfg(target_os = "windows")]
+    {
+        // Explorer reads `/select,` itself and does not survive the quoting
+        // `arg` would add around the whole switch.
+        use std::os::windows::process::CommandExt;
+        let _ = std::process::Command::new("explorer")
+            .raw_arg(format!("/select,\"{}\"", path.display()))
+            .spawn();
+    }
+    #[cfg(target_os = "macos")]
+    {
+        let _ = std::process::Command::new("open")
+            .arg("-R")
+            .arg(path)
+            .spawn();
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    if let Some(folder) = path.parent() {
+        open_externally(folder);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

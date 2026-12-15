@@ -79,6 +79,31 @@ pub(crate) fn wire_select(app: &Rc<RefCell<App>>, window: &StudioWindow) {
         });
     }
     {
+        // Photo ▸ Show in Folder: the original where the desktop keeps it —
+        // the photograph on screen in Develop, the focused one elsewhere.
+        let app = Rc::clone(app);
+        let handle = window.as_weak();
+        GridState::get(window).on_show_in_folder(move || {
+            let Some(window) = handle.upgrade() else {
+                return;
+            };
+            let app = app.borrow();
+            let asset = match app.develop {
+                Some((asset, _)) if DevelopState::get(&window).get_develop_mode() => Some(asset),
+                _ => crate::app::selected_assets(&app, GridState::get(&window).get_selected())
+                    .first()
+                    .copied(),
+            };
+            let Some(asset) = asset else {
+                return;
+            };
+            match app.library.locate(asset) {
+                Ok(path) => crate::guide::reveal(&path),
+                Err(error) => report_error(&window, &error.to_string()),
+            }
+        });
+    }
+    {
         let app = Rc::clone(app);
         let handle = window.as_weak();
         GridState::get(window).on_select_by(move |kind| {

@@ -380,6 +380,11 @@ export component StudioWindow inherits Window {
                 DevelopState.quarter-turn(event.text == "]");
                 return accept;
             }
+            if (event.modifiers.control && !event.modifiers.shift
+                && (event.text == "r" || event.text == "R")) {
+                GridState.show-in-folder();
+                return accept;
+            }
             // Select all / select none, on the library's keys (ADR 0141 §1)
             // and only where a selection means something: Develop shows one
             // photograph at a time.

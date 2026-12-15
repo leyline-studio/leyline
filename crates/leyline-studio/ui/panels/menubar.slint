@@ -630,6 +630,15 @@ export component MenuBar inherits Rectangle {
                 }
             }
             MenuSep { }
+            MenuRow {
+                title: @tr("Show in Folder    Ctrl+R");
+                enabled: GridState.selected >= 0 || DevelopState.develop-mode;
+                activated => {
+                    GridState.show-in-folder();
+                    root.open-menu = "";
+                }
+            }
+            MenuSep { }
             // Copy/paste of develop settings had no menu bar entry at all
             // until ADR 0132 — only the grid's context menu and two
             // shortcuts nobody was told about. Three rows, because the two
