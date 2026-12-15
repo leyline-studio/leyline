@@ -562,6 +562,8 @@ fn run() -> Result<(), Startup> {
         refresh_collections(&mut app, &window)?;
         refresh_folders(&mut app, &window)?;
         refresh_presets(&mut app, &window)?;
+        // File ▸ Export with Preset lists them before the dialog ever opens.
+        wiring::dialogs::export::refresh_export_presets(&mut app, &window)?;
         refresh_shot_facets(&app, &window)?;
         reload(&mut app, &window)?;
         // After the reload, so the tree's `tagged` dots agree with whatever

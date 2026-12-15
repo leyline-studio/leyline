@@ -74,6 +74,9 @@ export global DialogState {
     // same folder, no dialog.
     in property <bool> can-export-again;
     callback export-again();
+    // File ▸ Export with Preset: that preset, the last destination; with no
+    // destination yet, the dialog opens on the preset instead.
+    callback export-with-preset(int);
     // preset index (-1 = ad-hoc), destination, format index, quality text,
     // avif-speed text, max-edge text. Everything after the destination is
     // ignored when a stored preset is chosen.

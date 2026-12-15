@@ -62,6 +62,7 @@ export component MenuBar inherits Rectangle {
     property <bool> flag-submenu-open: false;
     property <bool> select-by-submenu-open: false;
     property <bool> apply-preset-submenu-open: false;
+    property <bool> export-preset-submenu-open: false;
     property <bool> delete-preset-submenu-open: false;
     property <bool> open-recent-submenu-open: false;
 
@@ -98,6 +99,7 @@ export component MenuBar inherits Rectangle {
         root.flag-submenu-open = false;
         root.select-by-submenu-open = false;
         root.apply-preset-submenu-open = false;
+        root.export-preset-submenu-open = false;
         root.delete-preset-submenu-open = false;
         root.open-recent-submenu-open = false;
         root.process-submenu-open = false;
@@ -141,6 +143,23 @@ export component MenuBar inherits Rectangle {
                 activated => {
                     DialogState.export-again();
                     root.open-menu = "";
+                }
+            }
+            // A saved export preset straight to the last destination, the
+            // dialog skipped — Lightroom's File ▸ Export with Preset.
+            SubmenuHeader {
+                title: @tr("Export with Preset");
+                expanded <=> root.export-preset-submenu-open;
+                enabled: DialogState.export-presets.length > 0 && GridState.selected >= 0;
+            }
+            if root.export-preset-submenu-open: VerticalLayout {
+                for name[index] in DialogState.export-presets: MenuRow {
+                    title: name;
+                    activated => {
+                        DialogState.export-with-preset(index);
+                        root.open-menu = "";
+                        root.reset-submenus();
+                    }
                 }
             }
             MenuRow {

@@ -163,6 +163,56 @@ pub(crate) fn wire_export(app: &Rc<RefCell<App>>, window: &StudioWindow) {
     {
         let app = Rc::clone(app);
         let handle = window.as_weak();
+        DialogState::get(window).on_export_with_preset(move |index| {
+            let Some(window) = handle.upgrade() else {
+                return;
+            };
+            let mut app = app.borrow_mut();
+            let Some(preset) = usize::try_from(index)
+                .ok()
+                .and_then(|i| app.presets.get(i))
+                .map(|preset| preset.preset)
+            else {
+                return;
+            };
+            let dialog = DialogState::get(&window);
+            let typed = dialog.get_export_destination_text();
+            let destination = app
+                .last_export
+                .as_ref()
+                .map(|(_, destination)| destination.clone())
+                .or_else(|| (!typed.is_empty()).then(|| PathBuf::from(typed.as_str())));
+            // No folder yet this session: the dialog asks for one, already on
+            // the preset that was picked.
+            let Some(destination) = destination else {
+                drop(app);
+                dialog.invoke_open_export();
+                dialog.set_export_preset(index);
+                return;
+            };
+            let status = LibraryState::get(&window);
+            if app.export_job.is_some() {
+                status.set_status_line(Tr::get(&window).invoke_export_already_running());
+                return;
+            }
+            let versions = selected_versions(&app, GridState::get(&window).get_selected());
+            if versions.is_empty() {
+                status.set_status_line(Tr::get(&window).invoke_select_photo_first());
+                return;
+            }
+            start_export(
+                &mut app,
+                &window,
+                versions,
+                ExportRecipe::Preset(preset),
+                destination,
+            );
+            status.set_status_line(Tr::get(&window).invoke_exporting_ellipsis());
+        });
+    }
+    {
+        let app = Rc::clone(app);
+        let handle = window.as_weak();
         DialogState::get(window).on_run_save_export_preset(
             move |name, format, quality, avif_speed, max_edge| {
                 let Some(window) = handle.upgrade() else {

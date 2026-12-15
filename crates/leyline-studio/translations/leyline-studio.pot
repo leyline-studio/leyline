@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-15 21:04+0000\n"
+"POT-Creation-Date: 2026-12-15 21:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3818,648 +3818,653 @@ msgid ""
 "network for one."
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:76
+#: crates/leyline-studio/ui/panels/menubar.slint:77
 msgctxt "MenuBar"
 msgid "Undo Rating    Ctrl+Z"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:77
+#: crates/leyline-studio/ui/panels/menubar.slint:78
 msgctxt "MenuBar"
 msgid "Undo Colour Label    Ctrl+Z"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:78
+#: crates/leyline-studio/ui/panels/menubar.slint:79
 msgctxt "MenuBar"
 msgid "Undo Flag    Ctrl+Z"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:79
+#: crates/leyline-studio/ui/panels/menubar.slint:80
 msgctxt "MenuBar"
 msgid "Undo Keyword    Ctrl+Z"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:80
+#: crates/leyline-studio/ui/panels/menubar.slint:81
 msgctxt "MenuBar"
 msgid "Undo Collection Change    Ctrl+Z"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:81
+#: crates/leyline-studio/ui/panels/menubar.slint:82
 msgctxt "MenuBar"
 msgid "Undo Description    Ctrl+Z"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:82 crates/leyline-studio/ui/panels/menubar.slint:780 crates/leyline-studio/ui/panels/menubar.slint:1169
+#: crates/leyline-studio/ui/panels/menubar.slint:83 crates/leyline-studio/ui/panels/menubar.slint:799 crates/leyline-studio/ui/panels/menubar.slint:1188
 msgctxt "MenuBar"
 msgid "Undo    Ctrl+Z"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:83
+#: crates/leyline-studio/ui/panels/menubar.slint:84
 msgctxt "MenuBar"
 msgid "Redo Rating    Ctrl+Y"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:84
+#: crates/leyline-studio/ui/panels/menubar.slint:85
 msgctxt "MenuBar"
 msgid "Redo Colour Label    Ctrl+Y"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:85
+#: crates/leyline-studio/ui/panels/menubar.slint:86
 msgctxt "MenuBar"
 msgid "Redo Flag    Ctrl+Y"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:86
+#: crates/leyline-studio/ui/panels/menubar.slint:87
 msgctxt "MenuBar"
 msgid "Redo Keyword    Ctrl+Y"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:87
+#: crates/leyline-studio/ui/panels/menubar.slint:88
 msgctxt "MenuBar"
 msgid "Redo Collection Change    Ctrl+Y"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:88
+#: crates/leyline-studio/ui/panels/menubar.slint:89
 msgctxt "MenuBar"
 msgid "Redo Description    Ctrl+Y"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:89 crates/leyline-studio/ui/panels/menubar.slint:788 crates/leyline-studio/ui/panels/menubar.slint:1182
+#: crates/leyline-studio/ui/panels/menubar.slint:90 crates/leyline-studio/ui/panels/menubar.slint:807 crates/leyline-studio/ui/panels/menubar.slint:1201
 msgctxt "MenuBar"
 msgid "Redo    Ctrl+Y"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:124
+#: crates/leyline-studio/ui/panels/menubar.slint:126
 msgctxt "MenuBar"
 msgid "Import…    I"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:132
+#: crates/leyline-studio/ui/panels/menubar.slint:134
 msgctxt "MenuBar"
 msgid "Export…    Ctrl+E"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:139
+#: crates/leyline-studio/ui/panels/menubar.slint:141
 msgctxt "MenuBar"
 msgid "Export Again    Ctrl+Shift+E"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:147
+#: crates/leyline-studio/ui/panels/menubar.slint:151
+msgctxt "MenuBar"
+msgid "Export with Preset"
+msgstr ""
+
+#: crates/leyline-studio/ui/panels/menubar.slint:166
 msgctxt "MenuBar"
 msgid "Verify an Export…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:155
+#: crates/leyline-studio/ui/panels/menubar.slint:174
 msgctxt "MenuBar"
 msgid "Open Library…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:162
+#: crates/leyline-studio/ui/panels/menubar.slint:181
 msgctxt "MenuBar"
 msgid "Open Recent"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:178
+#: crates/leyline-studio/ui/panels/menubar.slint:197
 msgctxt "MenuBar"
 msgid "Print…    Ctrl+P"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:185
+#: crates/leyline-studio/ui/panels/menubar.slint:204
 msgctxt "MenuBar"
 msgid "Contact Sheet…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:192
+#: crates/leyline-studio/ui/panels/menubar.slint:211
 msgctxt "MenuBar"
 msgid "Tethered Capture…    T"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:199
+#: crates/leyline-studio/ui/panels/menubar.slint:218
 msgctxt "MenuBar"
 msgid "Auto Import…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:206
+#: crates/leyline-studio/ui/panels/menubar.slint:225
 msgctxt "MenuBar"
 msgid "Roots…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:213
+#: crates/leyline-studio/ui/panels/menubar.slint:232
 msgctxt "MenuBar"
 msgid "Map…    M"
 msgstr ""
 
 #. installation.
-#: crates/leyline-studio/ui/panels/menubar.slint:227
+#: crates/leyline-studio/ui/panels/menubar.slint:246
 msgctxt "MenuBar"
 msgid "Preferences…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:235
+#: crates/leyline-studio/ui/panels/menubar.slint:254
 msgctxt "MenuBar"
 msgid "Quit"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:271
+#: crates/leyline-studio/ui/panels/menubar.slint:290
 msgctxt "MenuBar"
 msgid "Select All    Ctrl+A"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:278
+#: crates/leyline-studio/ui/panels/menubar.slint:297
 msgctxt "MenuBar"
 msgid "Select None    Ctrl+D"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:285
+#: crates/leyline-studio/ui/panels/menubar.slint:304
 msgctxt "MenuBar"
 msgid "Select by"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:290
+#: crates/leyline-studio/ui/panels/menubar.slint:309
 msgctxt "MenuBar"
 msgid "Picks    Ctrl+Alt+A"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:298
+#: crates/leyline-studio/ui/panels/menubar.slint:317
 msgctxt "MenuBar"
 msgid "Rejected"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:306
+#: crates/leyline-studio/ui/panels/menubar.slint:325
 msgctxt "MenuBar"
 msgid "Unflagged"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:314
+#: crates/leyline-studio/ui/panels/menubar.slint:333
 msgctxt "MenuBar"
 msgid "1 star and more"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:322
+#: crates/leyline-studio/ui/panels/menubar.slint:341
 msgctxt "MenuBar"
 msgid "2 stars and more"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:330
+#: crates/leyline-studio/ui/panels/menubar.slint:349
 msgctxt "MenuBar"
 msgid "3 stars and more"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:338
+#: crates/leyline-studio/ui/panels/menubar.slint:357
 msgctxt "MenuBar"
 msgid "4 stars and more"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:346
+#: crates/leyline-studio/ui/panels/menubar.slint:365
 msgctxt "MenuBar"
 msgid "5 stars"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:354
+#: crates/leyline-studio/ui/panels/menubar.slint:373
 msgctxt "MenuBar"
 msgid "Unrated"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:364
+#: crates/leyline-studio/ui/panels/menubar.slint:383
 msgctxt "MenuBar"
 msgid "New Collection…    Ctrl+N"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:372
+#: crates/leyline-studio/ui/panels/menubar.slint:391
 msgctxt "MenuBar"
 msgid "Add to Collection    B"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:380
+#: crates/leyline-studio/ui/panels/menubar.slint:399
 msgctxt "MenuBar"
 msgid "Remove from Collection    Shift+B"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:390
+#: crates/leyline-studio/ui/panels/menubar.slint:409
 msgctxt "MenuBar"
 msgid "Import Keyword List…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:397
+#: crates/leyline-studio/ui/panels/menubar.slint:416
 msgctxt "MenuBar"
 msgid "Export Keyword List…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:405
+#: crates/leyline-studio/ui/panels/menubar.slint:424
 msgctxt "MenuBar"
 msgid "Reprocess Library…    Shift+R"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:412
+#: crates/leyline-studio/ui/panels/menubar.slint:431
 msgctxt "MenuBar"
 msgid "Pair RAW+JPEG…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:421
+#: crates/leyline-studio/ui/panels/menubar.slint:440
 msgctxt "MenuBar"
 msgid "Synchronise Folder…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:431
+#: crates/leyline-studio/ui/panels/menubar.slint:450
 msgctxt "MenuBar"
 msgid "Show Missing Photos"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:443
+#: crates/leyline-studio/ui/panels/menubar.slint:462
 msgctxt "MenuBar"
 msgid "Assisted Culling…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:451
+#: crates/leyline-studio/ui/panels/menubar.slint:470
 msgctxt "MenuBar"
 msgid "Discard Proposal"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:464
+#: crates/leyline-studio/ui/panels/menubar.slint:483
 msgctxt "MenuBar"
 msgid "Rate"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:469
+#: crates/leyline-studio/ui/panels/menubar.slint:488
 msgctxt "MenuBar"
 msgid "1 star    1"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:478
+#: crates/leyline-studio/ui/panels/menubar.slint:497
 msgctxt "MenuBar"
 msgid "2 stars    2"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:487
+#: crates/leyline-studio/ui/panels/menubar.slint:506
 msgctxt "MenuBar"
 msgid "3 stars    3"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:496
+#: crates/leyline-studio/ui/panels/menubar.slint:515
 msgctxt "MenuBar"
 msgid "4 stars    4"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:505
+#: crates/leyline-studio/ui/panels/menubar.slint:524
 msgctxt "MenuBar"
 msgid "5 stars    5"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:515
+#: crates/leyline-studio/ui/panels/menubar.slint:534
 msgctxt "MenuBar"
 msgid "Clear Rating    0"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:525
+#: crates/leyline-studio/ui/panels/menubar.slint:544
 msgctxt "MenuBar"
 msgid "Label"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:530
+#: crates/leyline-studio/ui/panels/menubar.slint:549
 msgctxt "MenuBar"
 msgid "Red    6"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:539
+#: crates/leyline-studio/ui/panels/menubar.slint:558
 msgctxt "MenuBar"
 msgid "Yellow    7"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:548
+#: crates/leyline-studio/ui/panels/menubar.slint:567
 msgctxt "MenuBar"
 msgid "Green    8"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:557
+#: crates/leyline-studio/ui/panels/menubar.slint:576
 msgctxt "MenuBar"
 msgid "Blue    9"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:567
+#: crates/leyline-studio/ui/panels/menubar.slint:586
 msgctxt "MenuBar"
 msgid "Flag"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:572
+#: crates/leyline-studio/ui/panels/menubar.slint:591
 msgctxt "MenuBar"
 msgid "Pick    P"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:581
+#: crates/leyline-studio/ui/panels/menubar.slint:600
 msgctxt "MenuBar"
 msgid "Reject    X"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:590
+#: crates/leyline-studio/ui/panels/menubar.slint:609
 msgctxt "MenuBar"
 msgid "Clear    U"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:605
+#: crates/leyline-studio/ui/panels/menubar.slint:624
 msgctxt "MenuBar"
 msgid "Advance after rating"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:617
+#: crates/leyline-studio/ui/panels/menubar.slint:636
 msgctxt "MenuBar"
 msgid "Rotate Left    Ctrl+["
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:625
+#: crates/leyline-studio/ui/panels/menubar.slint:644
 msgctxt "MenuBar"
 msgid "Rotate Right    Ctrl+]"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:634
+#: crates/leyline-studio/ui/panels/menubar.slint:653
 msgctxt "MenuBar"
 msgid "Show in Folder    Ctrl+R"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:648
+#: crates/leyline-studio/ui/panels/menubar.slint:667
 msgctxt "MenuBar"
 msgid "Copy Settings    Ctrl+C"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:656
+#: crates/leyline-studio/ui/panels/menubar.slint:675
 msgctxt "MenuBar"
 msgid "Copy Settings…    Ctrl+Shift+C"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:664
+#: crates/leyline-studio/ui/panels/menubar.slint:683
 msgctxt "MenuBar"
 msgid "Paste from Previous    Ctrl+Alt+V"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:672
+#: crates/leyline-studio/ui/panels/menubar.slint:691
 msgctxt "MenuBar"
 msgid "Paste Settings    Ctrl+V"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:681 crates/leyline-studio/ui/panels/menubar.slint:949
+#: crates/leyline-studio/ui/panels/menubar.slint:700 crates/leyline-studio/ui/panels/menubar.slint:968
 msgctxt "MenuBar"
 msgid "Develop    D"
 msgstr ""
 
 #. something else.
-#: crates/leyline-studio/ui/panels/menubar.slint:693
+#: crates/leyline-studio/ui/panels/menubar.slint:712
 msgctxt "MenuBar"
 msgid "Reprocess    R"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:706
+#: crates/leyline-studio/ui/panels/menubar.slint:725
 msgctxt "MenuBar"
 msgid "Process"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:723
+#: crates/leyline-studio/ui/panels/menubar.slint:742
 msgctxt "MenuBar"
 msgid "Geotag from GPX Track…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:732
+#: crates/leyline-studio/ui/panels/menubar.slint:751
 msgctxt "MenuBar"
 msgid "Clear GPX Positions"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:742
+#: crates/leyline-studio/ui/panels/menubar.slint:761
 msgctxt "MenuBar"
 msgid "Fill Places from Position…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:756
+#: crates/leyline-studio/ui/panels/menubar.slint:775
 msgctxt "MenuBar"
 msgid "Remove from Catalog…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:764
+#: crates/leyline-studio/ui/panels/menubar.slint:783
 msgctxt "MenuBar"
 msgid "Delete from Disk…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:800
+#: crates/leyline-studio/ui/panels/menubar.slint:819
 msgctxt "MenuBar"
 msgid "Reset All Settings    Ctrl+Shift+R"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:808
+#: crates/leyline-studio/ui/panels/menubar.slint:827
 msgctxt "MenuBar"
 msgid "Auto Tone    Ctrl+U"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:815
+#: crates/leyline-studio/ui/panels/menubar.slint:834
 msgctxt "MenuBar"
 msgid "Convert to Colour    V"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:815
+#: crates/leyline-studio/ui/panels/menubar.slint:834
 msgctxt "MenuBar"
 msgid "Convert to Black & White    V"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:822
+#: crates/leyline-studio/ui/panels/menubar.slint:841
 msgctxt "MenuBar"
 msgid "New Version    Ctrl+'"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:830
+#: crates/leyline-studio/ui/panels/menubar.slint:849
 msgctxt "MenuBar"
 msgid "Save Preset…    S"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:837
+#: crates/leyline-studio/ui/panels/menubar.slint:856
 msgctxt "MenuBar"
 msgid "Apply Preset"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:856
+#: crates/leyline-studio/ui/panels/menubar.slint:875
 msgctxt "MenuBar"
 msgid "Delete Preset"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:872
+#: crates/leyline-studio/ui/panels/menubar.slint:891
 msgctxt "MenuBar"
 msgid "Back to Library    G"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:884
+#: crates/leyline-studio/ui/panels/menubar.slint:903
 msgctxt "MenuBar"
 msgid "Dim the Lights    L"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:885
+#: crates/leyline-studio/ui/panels/menubar.slint:904
 msgctxt "MenuBar"
 msgid "Lights Off    L"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:885
+#: crates/leyline-studio/ui/panels/menubar.slint:904
 msgctxt "MenuBar"
 msgid "Lights On    L"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:893
+#: crates/leyline-studio/ui/panels/menubar.slint:912
 msgctxt "MenuBar"
 msgid "Library    G"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:912
+#: crates/leyline-studio/ui/panels/menubar.slint:931
 msgctxt "MenuBar"
 msgid "Loupe    E"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:925
+#: crates/leyline-studio/ui/panels/menubar.slint:944
 msgctxt "MenuBar"
 msgid "Compare    C"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:937
+#: crates/leyline-studio/ui/panels/menubar.slint:956
 msgctxt "MenuBar"
 msgid "Survey    N"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:958
+#: crates/leyline-studio/ui/panels/menubar.slint:977
 msgctxt "MenuBar"
 msgid "Map    M"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:976
+#: crates/leyline-studio/ui/panels/menubar.slint:995
 msgctxt "MenuBar"
 msgid "Full screen    F"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:984
+#: crates/leyline-studio/ui/panels/menubar.slint:1003
 msgctxt "MenuBar"
 msgid "Fold the panels    Tab"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:992
+#: crates/leyline-studio/ui/panels/menubar.slint:1011
 msgctxt "MenuBar"
 msgid "Fold everything    Shift+Tab"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1001
+#: crates/leyline-studio/ui/panels/menubar.slint:1020
 msgctxt "MenuBar"
 msgid "Larger thumbnails    +"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1010
+#: crates/leyline-studio/ui/panels/menubar.slint:1029
 msgctxt "MenuBar"
 msgid "Smaller thumbnails    -"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1019
+#: crates/leyline-studio/ui/panels/menubar.slint:1038
 msgctxt "MenuBar"
 msgid "Zoom to 100%    Z"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1038
+#: crates/leyline-studio/ui/panels/menubar.slint:1057
 msgctxt "MenuBar"
 msgid "Update to {}…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1039
+#: crates/leyline-studio/ui/panels/menubar.slint:1058
 msgctxt "MenuBar"
 msgid "Check for Updates…"
 msgstr ""
 
 #. Help for the first time is looking for the second.
-#: crates/leyline-studio/ui/panels/menubar.slint:1050
+#: crates/leyline-studio/ui/panels/menubar.slint:1069
 msgctxt "MenuBar"
 msgid "User Guide…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1057
+#: crates/leyline-studio/ui/panels/menubar.slint:1076
 msgctxt "MenuBar"
 msgid "Keyboard Shortcuts…"
 msgstr ""
 
 #. version number (ADR 0123).
-#: crates/leyline-studio/ui/panels/menubar.slint:1068
+#: crates/leyline-studio/ui/panels/menubar.slint:1087
 msgctxt "MenuBar"
 msgid "Report a Problem…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1076
+#: crates/leyline-studio/ui/panels/menubar.slint:1095
 msgctxt "MenuBar"
 msgid "About Leyline"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1158
+#: crates/leyline-studio/ui/panels/menubar.slint:1177
 msgctxt "MenuBar"
 msgid "Show the side panels    Tab"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1158
+#: crates/leyline-studio/ui/panels/menubar.slint:1177
 msgctxt "MenuBar"
 msgid "Hide the side panels    Tab"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1198
+#: crates/leyline-studio/ui/panels/menubar.slint:1217
 msgctxt "MenuBar"
 msgid "File"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1206
+#: crates/leyline-studio/ui/panels/menubar.slint:1225
 msgctxt "MenuBar"
 msgid "Library"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1214
+#: crates/leyline-studio/ui/panels/menubar.slint:1233
 msgctxt "MenuBar"
 msgid "Photo"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1222
+#: crates/leyline-studio/ui/panels/menubar.slint:1241
 msgctxt "MenuBar"
 msgid "Develop"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1231
+#: crates/leyline-studio/ui/panels/menubar.slint:1250
 msgctxt "MenuBar"
 msgid "View"
 msgstr ""
 
 #. `@tr(...)` so no translation has to carry the mark.
-#: crates/leyline-studio/ui/panels/menubar.slint:1244
+#: crates/leyline-studio/ui/panels/menubar.slint:1263
 msgctxt "MenuBar"
 msgid "Help"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1295
+#: crates/leyline-studio/ui/panels/menubar.slint:1314
 msgctxt "MenuBar"
 msgid "Search…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1356
+#: crates/leyline-studio/ui/panels/menubar.slint:1375
 msgctxt "MenuBar"
 msgid "Filter"
 msgstr ""
 
 #. left from here, by `M`, or by the View menu.
-#: crates/leyline-studio/ui/panels/menubar.slint:1372
+#: crates/leyline-studio/ui/panels/menubar.slint:1391
 msgctxt "MenuBar"
 msgid "Map"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1390
+#: crates/leyline-studio/ui/panels/menubar.slint:1409
 msgctxt "MenuBar"
 msgid "Export…"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1392
+#: crates/leyline-studio/ui/panels/menubar.slint:1411
 msgctxt "MenuBar"
 msgid "Export the selected photos    Ctrl+E"
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1405
+#: crates/leyline-studio/ui/panels/menubar.slint:1424
 msgctxt "MenuBar"
 msgid "Theme: dark. Click for light."
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1407
+#: crates/leyline-studio/ui/panels/menubar.slint:1426
 msgctxt "MenuBar"
 msgid "Theme: light. Click to follow the system."
 msgstr ""
 
-#: crates/leyline-studio/ui/panels/menubar.slint:1408
+#: crates/leyline-studio/ui/panels/menubar.slint:1427
 msgctxt "MenuBar"
 msgid "Theme: follows the system. Click for dark."
 msgstr ""

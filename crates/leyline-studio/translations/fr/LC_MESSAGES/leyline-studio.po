@@ -5507,3 +5507,7 @@ msgstr "Afficher dans le dossier    Ctrl+R"
 msgctxt "ShortcutsDialog"
 msgid "Show the original in its folder"
 msgstr "Afficher l'original dans son dossier"
+
+msgctxt "MenuBar"
+msgid "Export with Preset"
+msgstr "Exporter avec un preset"
