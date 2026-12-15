@@ -8,7 +8,7 @@ use std::rc::Rc;
 use crate::app::{App, desired_window, item_at};
 use crate::format;
 use crate::models::label_color;
-use crate::ui::{Cell, DetailState, GridState, LibraryState, StudioWindow, Tr};
+use crate::ui::{Cell, DetailState, DevelopState, GridState, LibraryState, StudioWindow, Tr};
 use crate::wiring::keywords::keyword_rows;
 use leyline_sdk::{PickState, Preview, PreviewKind, VersionId};
 use slint::{ComponentHandle, Global, Model, ModelRc, SharedString, VecModel};
@@ -417,9 +417,14 @@ pub(crate) fn loupe_preview_ready(
 
 /// Reads and formats everything the side panel shows for one grid row.
 pub(crate) fn show_details(app: &mut App, window: &StudioWindow, index: i32) {
-    let Some(asset) = item_at(app, index).map(|item| item.asset_id) else {
+    let Some((asset, version)) = item_at(app, index).map(|item| (item.asset_id, item.version_id))
+    else {
         return;
     };
+    if app.shown_version != Some(version) {
+        app.previous_version = app.shown_version.replace(version);
+        DevelopState::get(window).set_has_previous(app.previous_version.is_some());
+    }
     // The loupe follows the selection rather than holding one of its own
     // (ADR 0055 §3), so moving through the filmstrip or the arrows changes
     // the photo it shows.

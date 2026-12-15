@@ -570,6 +570,14 @@ export component MenuBar inherits Rectangle {
                 }
             }
             MenuRow {
+                title: @tr("Paste from Previous    Ctrl+Alt+V");
+                enabled: DevelopState.has-previous && GridState.selected >= 0;
+                activated => {
+                    DevelopState.paste-from-previous();
+                    root.open-menu = "";
+                }
+            }
+            MenuRow {
                 title: @tr("Paste Settings    Ctrl+V");
                 enabled: DevelopState.has-settings-clipboard && GridState.selected >= 0;
                 activated => {

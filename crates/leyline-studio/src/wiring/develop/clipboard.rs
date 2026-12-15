@@ -19,7 +19,7 @@ use crate::preferences::SharedPreferences;
 use crate::ui::{DevelopState, DialogState, GridState, PreferencesState, StudioWindow, Tr};
 use crate::wiring::dialogs::preferences::with_preferences;
 use crate::wiring::grid::reload;
-use leyline_sdk::QuarterTurn;
+use leyline_sdk::{PresetSettings, QuarterTurn, VersionId};
 use slint::{ComponentHandle, Global, SharedString};
 
 /// Copy/paste develop settings between photos (distinct from named
@@ -82,6 +82,33 @@ pub(crate) fn wire_settings_clipboard(
     {
         let app = Rc::clone(app);
         let handle = window.as_weak();
+        DevelopState::get(window).on_paste_from_previous(move || {
+            let Some(window) = handle.upgrade() else {
+                return;
+            };
+            let mut app = app.borrow_mut();
+            let Some(previous) = app.previous_version else {
+                return;
+            };
+            let mask = PreferencesState::get(&window).get_copy_groups();
+            let settings = match app
+                .library
+                .capture_settings(previous, &crate::groups::from_mask(mask))
+            {
+                Ok(settings) => settings,
+                Err(error) => {
+                    report_error(&window, &error.to_string());
+                    return;
+                }
+            };
+            let versions = target_versions(&app, &window);
+            let versions: Vec<_> = versions.into_iter().filter(|v| *v != previous).collect();
+            paste(&mut app, &window, &settings, &versions);
+        });
+    }
+    {
+        let app = Rc::clone(app);
+        let handle = window.as_weak();
         DevelopState::get(window).on_quarter_turn(move |right| {
             let Some(window) = handle.upgrade() else {
                 return;
@@ -89,12 +116,7 @@ pub(crate) fn wire_settings_clipboard(
             let mut app = app.borrow_mut();
             // In Develop the photograph on screen, in the library the
             // selection, like every other photo command.
-            let versions = match app.develop {
-                Some((_, version)) if DevelopState::get(&window).get_develop_mode() => {
-                    vec![version]
-                }
-                _ => selected_versions(&app, GridState::get(&window).get_selected()),
-            };
+            let versions = target_versions(&app, &window);
             if versions.is_empty() {
                 return;
             }
@@ -134,35 +156,7 @@ pub(crate) fn wire_settings_clipboard(
             if versions.is_empty() {
                 return;
             }
-            let applied = app
-                .library
-                .apply_settings(&clipboard, &versions, |_, _| {})
-                .map_err(|e| e.to_string())
-                .and_then(|report| {
-                    if report.failed.is_empty() {
-                        Ok(())
-                    } else {
-                        Err(report
-                            .failed
-                            .iter()
-                            .map(|f| f.reason.as_str())
-                            .collect::<Vec<_>>()
-                            .join("; "))
-                    }
-                })
-                .and_then(|()| reload(&mut app, &window));
-            if let Err(error) = applied {
-                report_error(&window, &error);
-            }
-            // Re-render the develop canvas too when the pasted-onto set
-            // includes the photo currently open there.
-            if app
-                .develop
-                .is_some_and(|(_, version)| versions.contains(&version))
-                && let Err(error) = refresh_develop(&mut app, &window)
-            {
-                report_error(&window, &error);
-            }
+            paste(&mut app, &window, &clipboard, &versions);
         });
     }
 }
@@ -189,5 +183,51 @@ fn copy(app: &Rc<RefCell<App>>, window: &StudioWindow, mask: i32) -> bool {
             report_error(window, &error.to_string());
             false
         }
+    }
+}
+
+/// What a photo command acts on: in Develop the photograph on screen, in the
+/// library the selection.
+fn target_versions(app: &App, window: &StudioWindow) -> Vec<VersionId> {
+    match app.develop {
+        Some((_, version)) if DevelopState::get(window).get_develop_mode() => vec![version],
+        _ => selected_versions(app, GridState::get(window).get_selected()),
+    }
+}
+
+/// Writes `settings` onto `versions`, then shows the result where it is
+/// on screen.
+fn paste(app: &mut App, window: &StudioWindow, settings: &PresetSettings, versions: &[VersionId]) {
+    if versions.is_empty() {
+        return;
+    }
+    let applied = app
+        .library
+        .apply_settings(settings, versions, |_, _| {})
+        .map_err(|e| e.to_string())
+        .and_then(|report| {
+            if report.failed.is_empty() {
+                Ok(())
+            } else {
+                Err(report
+                    .failed
+                    .iter()
+                    .map(|f| f.reason.as_str())
+                    .collect::<Vec<_>>()
+                    .join("; "))
+            }
+        })
+        .and_then(|()| reload(app, window));
+    if let Err(error) = applied {
+        report_error(window, &error);
+    }
+    // Re-render the develop canvas too when the pasted-onto set
+    // includes the photo currently open there.
+    if app
+        .develop
+        .is_some_and(|(_, version)| versions.contains(&version))
+        && let Err(error) = refresh_develop(app, window)
+    {
+        report_error(window, &error);
     }
 }

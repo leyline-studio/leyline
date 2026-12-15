@@ -5387,3 +5387,11 @@ msgstr "Pivoter à droite    Ctrl+]"
 msgctxt "ShortcutsDialog"
 msgid "Rotate left / right"
 msgstr "Pivoter à gauche / à droite"
+
+msgctxt "MenuBar"
+msgid "Paste from Previous    Ctrl+Alt+V"
+msgstr "Coller la précédente    Ctrl+Alt+V"
+
+msgctxt "ShortcutsDialog"
+msgid "Paste settings from the previous photo"
+msgstr "Coller les réglages de la photo précédente"

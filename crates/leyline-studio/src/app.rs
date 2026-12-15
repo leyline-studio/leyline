@@ -330,6 +330,10 @@ pub(crate) struct App {
     pub(crate) drop_picks: Vec<std::path::PathBuf>,
     /// What is being typed in a description field, as (photograph, field,
     /// text), until it is written.
+    /// The photograph shown before the one shown now, for *Paste Settings
+    /// from Previous*: the last one looked at, not the neighbour in the grid.
+    pub(crate) previous_version: Option<VersionId>,
+    pub(crate) shown_version: Option<VersionId>,
     pub(crate) description_draft: Option<(AssetId, String, String)>,
     /// The export job the dialog is waiting on, when one runs.
     pub(crate) export_job: Option<JobId>,

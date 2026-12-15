@@ -129,6 +129,10 @@ export global DevelopState {
     // Rotate Right (`true`) or Left, on the selection — or on the photograph
     // open here.
     callback quarter-turn(bool);
+    // The settings of the photograph shown before this one, in the set Copy
+    // Settings remembers, onto the selection.
+    in property <bool> has-previous;
+    callback paste-from-previous();
     // Shows the photograph without one group — exactly what that group's
     // reset would write, rendered and not committed (ADR 0163); an empty
     // identifier brings the photograph back.

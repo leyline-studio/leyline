@@ -358,6 +358,11 @@ export component StudioWindow inherits Window {
                 DevelopState.copy-settings();
                 return accept;
             }
+            if (event.modifiers.control && event.modifiers.alt
+                && (event.text == "v" || event.text == "V")) {
+                DevelopState.paste-from-previous();
+                return accept;
+            }
             if (event.modifiers.control && (event.text == "v" || event.text == "V")) {
                 DevelopState.paste-settings();
                 return accept;

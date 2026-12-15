@@ -475,6 +475,8 @@ fn run() -> Result<(), Startup> {
         export_job: None,
         last_export: None,
         description_draft: None,
+        previous_version: None,
+        shown_version: None,
         print_job: None,
         sheet_job: None,
         derive_job: None,
