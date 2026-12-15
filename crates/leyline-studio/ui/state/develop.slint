@@ -35,6 +35,9 @@ export global DevelopState {
         ? root.dev-trial-image
         : (root.dev-compare ? root.develop-image-before : root.develop-image);
     callback toggle-compare();
+    // Before | After side by side (`Y`); needs the same before image.
+    callback toggle-side-by-side();
+    in-out property <bool> dev-side-by-side;
     in property <DevSettings> dev;
     // Filled-area SVG paths, one per channel, in a 256x90 viewbox — see
     // `develop::histogram_layout` in main.rs.

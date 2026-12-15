@@ -477,6 +477,10 @@ export component StudioWindow inherits Window {
                     DevelopState.develop-reprocess();
                     return accept;
                 }
+                if ((event.text == "y" || event.text == "Y") && !event.modifiers.control) {
+                    DevelopState.toggle-side-by-side();
+                    return accept;
+                }
                 if (event.text == "\\") {
                     DevelopState.toggle-compare();
                     return accept;

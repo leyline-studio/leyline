@@ -317,6 +317,7 @@ pub(crate) fn refresh_develop(app: &mut App, window: &StudioWindow) -> Result<()
     // now, and Compare Before/After starts back on "after" each time.
     app.dev_before = None;
     DevelopState::get(window).set_dev_compare(false);
+    DevelopState::get(window).set_dev_side_by_side(false);
     DevelopState::get(window).set_develop_image_before(slint::Image::default());
     Ok(())
 }

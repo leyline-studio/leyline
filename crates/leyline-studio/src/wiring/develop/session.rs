@@ -51,24 +51,26 @@ pub(super) fn wire_session(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                 return;
             };
             let mut app = app.borrow_mut();
-            let Some((asset, _version)) = app.develop else {
-                return;
-            };
             let showing_before = !DevelopState::get(&window).get_dev_compare();
-            if showing_before && app.dev_before.is_none() {
-                match app.library.preview_before(asset, PreviewKind::Small) {
-                    Ok(rendered) => {
-                        let image = rgb8_to_slint_image(&rendered);
-                        DevelopState::get(&window).set_develop_image_before(image.clone());
-                        app.dev_before = Some(image);
-                    }
-                    Err(error) => {
-                        report_error(&window, &error.to_string());
-                        return;
-                    }
-                }
+            if showing_before && !load_before(&mut app, &window) {
+                return;
             }
             DevelopState::get(&window).set_dev_compare(showing_before);
+        });
+    }
+    {
+        let app = Rc::clone(app);
+        let handle = window.as_weak();
+        DevelopState::get(window).on_toggle_side_by_side(move || {
+            let Some(window) = handle.upgrade() else {
+                return;
+            };
+            let mut app = app.borrow_mut();
+            let side_by_side = !DevelopState::get(&window).get_dev_side_by_side();
+            if side_by_side && !load_before(&mut app, &window) {
+                return;
+            }
+            DevelopState::get(&window).set_dev_side_by_side(side_by_side);
         });
     }
     {
@@ -166,5 +168,28 @@ pub(crate) fn develop_switch_to(app: &mut App, window: &StudioWindow, next: i32)
             DevelopState::get(window).set_develop_filename(SharedString::from(filename.as_str()))
         }
         Err(error) => report_error(window, &error),
+    }
+}
+
+/// Renders the photograph as it was before any setting, once per photo, for
+/// `\` and `Y` alike. False when it could not be rendered (and said so).
+fn load_before(app: &mut App, window: &StudioWindow) -> bool {
+    let Some((asset, _)) = app.develop else {
+        return false;
+    };
+    if app.dev_before.is_some() {
+        return true;
+    }
+    match app.library.preview_before(asset, PreviewKind::Small) {
+        Ok(rendered) => {
+            let image = rgb8_to_slint_image(&rendered);
+            DevelopState::get(window).set_develop_image_before(image.clone());
+            app.dev_before = Some(image);
+            true
+        }
+        Err(error) => {
+            report_error(window, &error.to_string());
+            false
+        }
     }
 }

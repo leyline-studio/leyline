@@ -1362,6 +1362,45 @@ export component DevelopPanel inherits HorizontalLayout {
                         root.dev-center-y = y;
                     }
                 }
+            
+                // Before | After side by side (`Y`, Lightroom's key): a
+                // way of looking, laid over the stage and every tool under
+                // it — the gestures need the single view, and `Y` gives it
+                // back.
+                if DevelopState.dev-side-by-side: Rectangle {
+                    background: PreferencesState.viewer-ground;
+                    TouchArea { }
+                    HorizontalLayout {
+                        padding: 8px;
+                        spacing: 8px;
+                        for pane in [
+                            { label: @tr("Before"), source: DevelopState.develop-image-before },
+                            { label: @tr("After"), source: DevelopState.develop-image },
+                        ]: Rectangle {
+                            Image {
+                                source: pane.source;
+                                image-fit: contain;
+                                width: 100%;
+                                height: 100%;
+                            }
+                            Rectangle {
+                                x: 8px;
+                                y: 8px;
+                                width: pane-label.preferred-width + 16px;
+                                height: pane-label.preferred-height + 8px;
+                                background: Hues.photo-scrim;
+                                border-radius: 4px;
+                                pane-label := Text {
+                                    text: pane.label;
+                                    color: Hues.on-photo-text;
+                                    font-size: 11px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
             // Filmstrip: the loaded grid window's thumbnails, so switching

@@ -5527,3 +5527,11 @@ msgstr "Blancs automatiques    Ctrl+Maj+U"
 msgctxt "ShortcutsDialog"
 msgid "Auto white balance"
 msgstr "Balance des blancs automatique"
+
+msgctxt "DevelopPanel"
+msgid "After"
+msgstr "Après"
+
+msgctxt "ShortcutsDialog"
+msgid "Before and after, side by side"
+msgstr "Avant et après, côte à côte"
