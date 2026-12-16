@@ -105,6 +105,9 @@ export global DialogState {
     in-out property <int> export-color-space: 0;
     // 16 bits per sample, for PNG and TIFF; kept between exports.
     in-out property <bool> export-sixteen-bits: false;
+    // Output sharpening: 0 none, 1 screen, 2 matte paper, 3 glossy paper;
+    // kept between exports.
+    in-out property <int> export-sharpening: 0;
     in-out property <string> export-quality-text: "90";
     // AVIF encoder effort, 1 to 10 (ADR 0067). Only shown, and only read,
     // when the chosen format is AVIF — no other encoder has the notion.

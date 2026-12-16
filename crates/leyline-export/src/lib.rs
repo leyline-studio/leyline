@@ -37,12 +37,14 @@ use serde::{Deserialize, Serialize};
 mod contact_sheet;
 mod metadata;
 mod print;
+mod sharpen;
 mod watermark;
 pub use contact_sheet::{
     CaptionSource, ContactSheetSettings, SheetCell, compose_page, encode_contact_sheet,
 };
 pub use metadata::{CaptureTime, ExportMetadata, GpsPosition, PhotoMetadata, Provenance, Ratio};
 pub use print::{Margins, Orientation, PaperSize, PrintSettings, encode_print};
+pub use sharpen::OutputSharpening;
 pub use watermark::{Watermark, WatermarkAnchor, WatermarkFont};
 
 /// Errors produced while encoding an export file.
@@ -147,6 +149,10 @@ pub struct ExportSettings {
     /// their bytes.
     #[serde(skip_serializing_if = "SampleDepth::is_eight")]
     pub bit_depth: SampleDepth,
+    /// The medium the file is sharpened for, after any resize and before
+    /// the watermark; left out of the JSON when there is none.
+    #[serde(skip_serializing_if = "OutputSharpening::is_none")]
+    pub output_sharpening: OutputSharpening,
 }
 
 /// Bits per sample of an exported file.
@@ -218,6 +224,7 @@ impl Default for ExportSettings {
             metadata: ExportMetadata::WithoutLocation,
             color_space: leyline_color::OutputSpace::Srgb,
             bit_depth: SampleDepth::Eight,
+            output_sharpening: OutputSharpening::None,
         }
     }
 }
@@ -334,19 +341,33 @@ pub fn encode_samples(
         )));
     }
 
-    // The watermark is the last thing that touches the pixels (ADR 0034), and
-    // it touches a copy: the samples are the rendering of a revision, and a
-    // decoration must not be burned into the caller's buffer (ADR 0051 §3).
-    // `validate` keeps it to 8 bits.
-    let watermarked;
-    let samples = match (&settings.watermark, samples) {
-        (Some(mark), Samples::Eight(rgb8)) => {
+    // Output sharpening, then the watermark, the last thing that touches the
+    // pixels (ADR 0034) — both on a copy: the samples are the rendering of
+    // a revision, and neither may be burned into the caller's buffer
+    // (ADR 0051 §3). `validate` keeps the watermark to 8 bits.
+    let (w, h) = (width as usize, height as usize);
+    let finished: Option<Finished> = match samples {
+        Samples::Eight(rgb8)
+            if settings.watermark.is_some() || !settings.output_sharpening.is_none() =>
+        {
             let mut pixels = rgb8.to_vec();
-            watermark::draw(width, height, &mut pixels, mark)?;
-            watermarked = pixels;
-            Samples::Eight(watermarked.as_slice())
+            sharpen::sharpen(&mut pixels, w, h, settings.output_sharpening);
+            if let Some(mark) = &settings.watermark {
+                watermark::draw(width, height, &mut pixels, mark)?;
+            }
+            Some(Finished::Eight(pixels))
         }
-        (_, samples) => samples,
+        Samples::Sixteen(rgb16) if !settings.output_sharpening.is_none() => {
+            let mut pixels = rgb16.to_vec();
+            sharpen::sharpen(&mut pixels, w, h, settings.output_sharpening);
+            Some(Finished::Sixteen(pixels))
+        }
+        _ => None,
+    };
+    let samples = match &finished {
+        Some(Finished::Eight(pixels)) => Samples::Eight(pixels),
+        Some(Finished::Sixteen(pixels)) => Samples::Sixteen(pixels),
+        None => samples,
     };
 
     // JPEG, WebP and AVIF take 8-bit samples only; `validate` already
@@ -498,6 +519,12 @@ const JPEG_SEGMENT_LIMIT: usize = 65_533;
 
 /// TIFF carries its metadata in IFD 0 itself: the baseline tags, and the
 /// whole XMP packet as tag 700 (ADR 0157 §5).
+/// The owned copy [`encode_samples`] sharpens and marks.
+enum Finished {
+    Eight(Vec<u8>),
+    Sixteen(Vec<u16>),
+}
+
 /// One TIFF image at the sample type `C`: the profile, the metadata tags,
 /// then the pixels — the same for 8 and 16 bits.
 fn write_tiff<C, W>(
@@ -827,6 +854,47 @@ mod tests {
     }
 
     #[test]
+    fn output_sharpening_reaches_the_file_at_both_depths() {
+        let dir = tempfile::tempdir().unwrap();
+        // A vertical edge, 8x4: dark left, light right.
+        let edge = |dark: u16, light: u16| -> Vec<u16> {
+            (0..32)
+                .flat_map(|i| [if i % 8 < 4 { dark } else { light }; 3])
+                .collect()
+        };
+        let read_png = |path: &Path| -> Vec<u8> {
+            let file = std::io::BufReader::new(std::fs::File::open(path).unwrap());
+            let mut reader = png::Decoder::new(file).read_info().unwrap();
+            let mut bytes = vec![0; reader.output_buffer_size().unwrap()];
+            reader.next_frame(&mut bytes).unwrap();
+            bytes
+        };
+        let eight: Vec<u8> = edge(60, 180).into_iter().map(|v| v as u8).collect();
+        let sixteen = edge(20_000, 40_000);
+        for (depth, samples) in [
+            (SampleDepth::Eight, Samples::Eight(&eight)),
+            (SampleDepth::Sixteen, Samples::Sixteen(&sixteen)),
+        ] {
+            let path = dir.path().join(format!("{depth:?}.png"));
+            let write = |medium| {
+                let settings = ExportSettings {
+                    format: ExportFormat::Png,
+                    bit_depth: depth,
+                    output_sharpening: medium,
+                    ..ExportSettings::default()
+                };
+                encode_samples(&path, 8, 4, samples, &settings, &PhotoMetadata::default()).unwrap();
+                read_png(&path)
+            };
+            let plain = write(OutputSharpening::None);
+            let sharpened = write(OutputSharpening::Matte);
+            assert_ne!(plain, sharpened, "{depth:?}");
+            // The caller's pixels are the rendering of a revision: untouched.
+            assert_eq!(write(OutputSharpening::None), plain, "{depth:?}");
+        }
+    }
+
+    #[test]
     fn sixteen_bits_is_refused_where_it_cannot_be_kept() {
         for settings in [
             ExportSettings {
@@ -921,6 +989,7 @@ mod tests {
             metadata: ExportMetadata::Full,
             color_space: leyline_color::OutputSpace::AdobeRgb,
             bit_depth: SampleDepth::Eight,
+            output_sharpening: OutputSharpening::Matte,
         };
         assert_eq!(
             ExportSettings::parse(&settings.to_json()).unwrap(),

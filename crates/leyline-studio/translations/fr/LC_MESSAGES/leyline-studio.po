@@ -5551,3 +5551,19 @@ msgstr "8 bits"
 msgctxt "ExportDialog"
 msgid "16 bits"
 msgstr "16 bits"
+
+msgctxt "ExportDialog"
+msgid "Sharpen for"
+msgstr "Accentuer pour"
+
+msgctxt "ExportDialog"
+msgid "Screen"
+msgstr "Écran"
+
+msgctxt "ExportDialog"
+msgid "Matte paper"
+msgstr "Papier mat"
+
+msgctxt "ExportDialog"
+msgid "Glossy paper"
+msgstr "Papier brillant"

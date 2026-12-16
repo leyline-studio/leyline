@@ -11,8 +11,8 @@ use std::rc::Rc;
 use crate::app::{App, report_error, selected_indices, selected_versions};
 use crate::ui::{DialogState, GridState, LibraryState, StudioWindow, Tr};
 use leyline_sdk::{
-    ExportFormat, ExportMetadata, ExportRecipe, ExportRequest, ExportSettings, OutputSpace,
-    SampleDepth, VersionId, Watermark, WatermarkAnchor,
+    ExportFormat, ExportMetadata, ExportRecipe, ExportRequest, ExportSettings, OutputSharpening,
+    OutputSpace, SampleDepth, VersionId, Watermark, WatermarkAnchor,
 };
 use slint::{ComponentHandle, Global, ModelRc, SharedString, VecModel};
 
@@ -115,6 +115,7 @@ pub(crate) fn wire_export(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                             Ok(settings) => ExportSettings {
                                 color_space: color_space_from_state(&window),
                                 bit_depth: depth_from_state(&window),
+                                output_sharpening: sharpening_from_state(&window),
                                 ..settings
                             },
                             Err(message) => {
@@ -248,6 +249,7 @@ pub(crate) fn wire_export(app: &Rc<RefCell<App>>, window: &StudioWindow) {
                         ExportSettings {
                             color_space: color_space_from_state(&window),
                             bit_depth: depth_from_state(&window),
+                            output_sharpening: sharpening_from_state(&window),
                             ..settings
                         },
                     ),
@@ -361,6 +363,7 @@ pub(crate) fn export_settings(
         metadata,
         color_space: OutputSpace::Srgb,
         bit_depth: SampleDepth::Eight,
+        output_sharpening: OutputSharpening::None,
     };
     // The module's promise, kept: an unusable recipe never reaches the
     // engine. It parsed here and it validates here, so the dialog can say
@@ -393,6 +396,16 @@ fn color_space_from_state(window: &StudioWindow) -> OutputSpace {
         1 => OutputSpace::AdobeRgb,
         2 => OutputSpace::DisplayP3,
         _ => OutputSpace::Srgb,
+    }
+}
+
+/// The dialog's output-sharpening chips, in their order.
+fn sharpening_from_state(window: &StudioWindow) -> OutputSharpening {
+    match DialogState::get(window).get_export_sharpening() {
+        1 => OutputSharpening::Screen,
+        2 => OutputSharpening::Matte,
+        3 => OutputSharpening::Glossy,
+        _ => OutputSharpening::None,
     }
 }
 
@@ -526,6 +539,7 @@ mod tests {
                     metadata: ExportMetadata::WithoutLocation,
                     color_space: OutputSpace::Srgb,
                     bit_depth: SampleDepth::Eight,
+                    output_sharpening: OutputSharpening::None,
                 }
             );
         }
@@ -690,6 +704,7 @@ mod tests {
                 metadata: ExportMetadata::WithoutLocation,
                 color_space: OutputSpace::Srgb,
                 bit_depth: SampleDepth::Eight,
+                output_sharpening: OutputSharpening::None,
             }
         );
     }

@@ -81,8 +81,8 @@ pub use leyline_catalog::{
 pub use leyline_color::{DisplayTransform, OutputSpace, RenderingIntent};
 pub use leyline_export::{
     CaptionSource, ContactSheetSettings, DEFAULT_AVIF_SPEED, ExportFormat, ExportMetadata,
-    ExportSettings, Margins, Orientation, PaperSize, PrintSettings, SampleDepth, Watermark,
-    WatermarkAnchor, WatermarkFont,
+    ExportSettings, Margins, Orientation, OutputSharpening, PaperSize, PrintSettings, SampleDepth,
+    Watermark, WatermarkAnchor, WatermarkFont,
 };
 pub use leyline_map::TilePackInfo;
 

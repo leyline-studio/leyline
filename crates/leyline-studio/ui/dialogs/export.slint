@@ -92,6 +92,24 @@ export component ExportDialog inherits VerticalLayout {
                 }
             }
         }
+        // Output sharpening, for the medium the file is going to: a resize
+        // softens, and so does ink on paper.
+        Text {
+            text: @tr("Sharpen for");
+            color: Theme.text-dim;
+            font-size: 12px;
+        }
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            for name[i] in [@tr("None"), @tr("Screen"), @tr("Matte paper"), @tr("Glossy paper")]: FilterChip {
+                text: name;
+                active: DialogState.export-sharpening == i;
+                clicked => {
+                    DialogState.export-sharpening = i;
+                }
+            }
+        }
         // What the file says about the photograph (ADR 0157). Greyed, and
         // said, for AVIF: its encoder cannot write metadata, and a policy
         // that looks applied but is not would be the worse answer.

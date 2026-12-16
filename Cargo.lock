@@ -3640,6 +3640,7 @@ dependencies = [
  "png 0.18.1",
  "printpdf",
  "ravif 0.11.20",
+ "rayon",
  "rgb",
  "roxmltree 0.21.1",
  "serde",

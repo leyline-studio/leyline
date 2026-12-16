@@ -18,6 +18,8 @@ leyline-color.workspace = true
 png.workspace = true
 printpdf.workspace = true
 ravif.workspace = true
+# Output sharpening runs per row, like every other pixel pass.
+rayon.workspace = true
 rgb.workspace = true
 tiff.workspace = true
 serde.workspace = true
